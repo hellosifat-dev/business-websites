@@ -3,697 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Studio Ostra · Architecture & Interiors</title>
-<meta name="description" content="Studio Ostra is a small architecture and interiors practice designing houses, workplaces and rooms shaped by daylight, mass and time.">
+<title>Studio Ostra | Architecture and interiors in Porto and New York</title>
+<meta name="description" content="Studio Ostra is a small architecture and interiors practice in Porto and New York, designing houses, workplaces and rooms shaped by daylight, mass and time.">
 <link rel="canonical" href="https://studio-ostra.sifat.codes/">
-<meta name="theme-color" content="#e6e0d4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23000000%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20text-anchor%3D%27middle%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2738%27%20font-weight%3D%27700%27%20fill%3D%27%23e6e0d4%27%3ES%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#E6E0D4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23000000%27%2F%3E%3Cpath%20d%3D%27M14%2050V30a18%2018%200%200%201%2036%200v20M24%2050V31a8%208%200%200%201%2016%200v19%27%20fill%3D%27none%27%20stroke%3D%27%23e6e0d4%27%20stroke-width%3D%274%27%2F%3E%3C%2Fsvg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Studio Ostra">
-<meta property="og:title" content="Studio Ostra · Architecture &amp; Interiors">
-<meta property="og:description" content="Studio Ostra is a small architecture and interiors practice designing houses, workplaces and rooms shaped by daylight, mass and time.">
+<meta property="og:title" content="Studio Ostra | Architecture and interiors in Porto and New York">
+<meta property="og:description" content="Studio Ostra is a small architecture and interiors practice in Porto and New York, designing houses, workplaces and rooms shaped by daylight, mass and time.">
 <meta property="og:url" content="https://studio-ostra.sifat.codes/">
 <meta property="og:image" content="https://studio-ostra.sifat.codes/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Studio Ostra website preview">
+<meta property="og:image:alt" content="Studio Ostra: rooms shaped by daylight, mass and time">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Studio Ostra · Architecture &amp; Interiors">
-<meta name="twitter:description" content="Studio Ostra is a small architecture and interiors practice designing houses, workplaces and rooms shaped by daylight, mass and time.">
+<meta name="twitter:title" content="Studio Ostra | Architecture and interiors in Porto and New York">
+<meta name="twitter:description" content="Studio Ostra is a small architecture and interiors practice in Porto and New York, designing houses, workplaces and rooms shaped by daylight, mass and time.">
 <meta name="twitter:image" content="https://studio-ostra.sifat.codes/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Studio Ostra","url":"https://studio-ostra.sifat.codes/","description":"Studio Ostra is a small architecture and interiors practice designing houses, workplaces and rooms shaped by daylight, mass and time.","image":"https://studio-ostra.sifat.codes/og.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Studio Ostra","url":"https://studio-ostra.sifat.codes/","description":"Studio Ostra is a small architecture and interiors practice in Porto and New York, designing houses, workplaces and rooms shaped by daylight, mass and time.","image":"https://studio-ostra.sifat.codes/og.jpg","email":"office@studio-ostra.com","telephone":"+351 220 140 229","address":{"@type":"PostalAddress","streetAddress":"Rua do Almada 214","postalCode":"4050-031","addressLocality":"Porto","addressCountry":"PT"},"openingHours":"Mo-Fr 09:00-18:00"}</script>
+<script>try{if(location.search.indexOf('reel')>-1||!sessionStorage.getItem('ostra:intro')){document.documentElement.classList.add('intro','home-intro');sessionStorage.setItem('ostra:intro','1')}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bone:#E6E0D4;
-    --paper:#EFEBE3;
-    --stone:#CFC7B8;
-    --ink:#000000;
-    --mute:#6F6A60;
-    --lichen:#5C6343;
-    --line:rgba(0,0,0,.16);
-    --gutter:clamp(16px,2.2vw,32px);
-    --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px; --s7:160px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bone);color:var(--ink);
-    font-family:"Archivo",system-ui,sans-serif;font-stretch:100%;font-weight:400;
-    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  }
-  img{display:block;width:100%;height:100%;object-fit:cover}
-  a{color:inherit;text-decoration:none}
-  :focus-visible{outline:2px solid var(--lichen);outline-offset:3px}
-  .skip-link{position:absolute;left:var(--gutter);top:12px;z-index:200;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:500;transform:translateY(-200%)}
-  .skip-link:focus,.skip-link:focus-visible{transform:none}
-  main:focus{outline:none}
-  header.wrap{z-index:30}
-
-  /* paper grain */
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.33;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.27 0 0 0 0 0.22 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  /* the 12-column grid, drawn */
-  .gridlines{
-    position:fixed;inset:0 var(--gutter);pointer-events:none;z-index:1;
-    display:grid;grid-template-columns:repeat(12,1fr);
-  }
-  .gridlines span{border-left:1px solid var(--line)}
-  .gridlines span:last-child{border-right:1px solid var(--line)}
-
-  .wrap{position:relative;z-index:2;padding:0 var(--gutter)}
-  .g12{display:grid;grid-template-columns:repeat(12,1fr)}
-
-  .display{font-stretch:125%;font-weight:500;letter-spacing:-.035em;line-height:.92}
-  .meta{font-size:13px;line-height:1.4;color:var(--mute);font-stretch:100%}
-  .num{font-variant-numeric:tabular-nums;font-stretch:87%}
-
-  /* ---------- NAV ---------- */
-  .nav{
-    position:relative;z-index:20;height:72px;align-items:center;
-    border-bottom:1px solid var(--ink);
-  }
-  .brand{grid-column:1/4;justify-self:start;display:flex;align-items:center;gap:12px;min-height:44px;padding-left:12px;padding-right:12px;font-stretch:125%;font-weight:700;font-size:17px;letter-spacing:-.02em}
-  .brand svg{width:26px;height:26px;flex:none}
-  .links{grid-column:5/10;display:flex;gap:0;list-style:none}
-  .links li{flex:1}
-  .links a{display:block;font-size:14px;padding:12px;position:relative}
-  .links a::after{content:"";position:absolute;left:12px;right:100%;bottom:8px;height:1px;background:var(--ink);transition:right .35s cubic-bezier(.2,.7,.2,1)}
-  .links a:hover::after{right:12px}
-  .nav-cta{grid-column:10/13;justify-self:end;display:flex;align-items:center;gap:18px}
-  .nav-cta .meta{white-space:nowrap}
-  .btn{
-    display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);
-    font-size:14px;font-weight:500;padding:12px 18px;border:1px solid var(--ink);
-    transition:background .25s,color .25s;
-  }
-  .btn svg{width:14px;height:14px;transition:transform .3s}
-  .btn:hover{background:var(--lichen);border-color:var(--lichen)}
-  .btn:hover svg{transform:translate(3px,-3px)}
-  .btn.ghost{background:transparent;color:var(--ink)}
-  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
-  .burger{display:none;grid-column:12/13;justify-self:end;width:48px;height:48px;border:1px solid var(--ink);background:transparent;cursor:pointer;position:relative}
-  .burger span{position:absolute;left:11px;right:11px;height:1.5px;background:var(--ink);transition:transform .3s}
-  .burger span:nth-child(1){top:19px}.burger span:nth-child(2){top:27px}
-  .nav.open .burger span:nth-child(1){transform:translateY(4px) rotate(45deg)}
-  .nav.open .burger span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
-  .drawer{display:none}
-
-  /* ---------- HERO ---------- */
-  .hero{height:calc(100vh - 72px);min-height:720px;max-height:1000px;grid-template-rows:1fr auto;border-bottom:1px solid var(--ink)}
-  .hero-copy{grid-column:1/7;grid-row:1/3;display:grid;grid-template-rows:1fr auto;padding:var(--s4) 12px var(--s3)}
-  .hero h1{font-size:clamp(56px,8.5vw,136px);max-width:7.2em}
-  .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-  .hero h1 .ln span{display:block;animation:rise 1s cubic-bezier(.2,.8,.15,1) both}
-  .hero h1 .ln:nth-child(2) span{animation-delay:.08s}
-  .hero h1 .ln:nth-child(3) span{animation-delay:.16s}
-  @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
-
-  .hero-foot{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:end}
-  .hero-intro{padding-right:var(--s4)}
-  .hero-intro p{font-size:17px;line-height:1.5;max-width:30ch;margin-bottom:var(--s3)}
-  .hero-intro .row{display:flex;gap:10px;flex-wrap:wrap}
-
-  .index{list-style:none;border-top:1px solid var(--ink)}
-  .index-head{display:flex;justify-content:space-between;padding:10px 0 8px;font-size:12px;color:var(--mute)}
-  .index li{border-bottom:1px solid var(--line)}
-  .index button{
-    all:unset;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;width:100%;
-    padding:9px 0;font-size:15px;transition:padding .3s,color .3s;box-sizing:border-box;
-  }
-  .index button .n{font-size:12px;color:var(--mute)}
-  .index button .y{font-size:12px;color:var(--mute)}
-  .index button:hover,.index button.on{padding-left:10px}
-  .index button.on .t{font-weight:600}
-  .index button.on .n{color:var(--lichen)}
-  .index button:focus-visible{outline:2px solid var(--lichen)}
-
-  .hero-media{grid-column:7/13;grid-row:1/3;position:relative;overflow:hidden;border-left:1px solid var(--ink);
-    animation:wipe 1.1s cubic-bezier(.7,0,.2,1) .1s both}
-  @keyframes wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
-  .hero-media figure{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
-  .hero-media figure.on{opacity:1}
-  .hero-media img{transform:scale(1.04);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-  .hero-media figure.on img{transform:scale(1)}
-  .cap{
-    position:absolute;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);
-    background:var(--bone);border-top:1px solid var(--ink);font-size:13px;
-  }
-  .cap div{padding:12px 14px;border-right:1px solid var(--line)}
-  .cap div:last-child{border-right:0}
-  .cap b{display:block;font-weight:600;font-stretch:110%;font-size:14px}
-  .cap span{color:var(--mute)}
-  .coord{position:absolute;top:16px;right:16px;z-index:3;background:var(--bone);font-size:12px;padding:6px 10px;border:1px solid var(--ink)}
-
-  /* ---------- SECTIONS ---------- */
-  section{position:relative}
-  .sec-head{padding:var(--s6) 12px var(--s5);align-items:end;row-gap:var(--s3)}
-  .sec-head h2{grid-column:1/8;font-size:clamp(40px,4.6vw,72px)}
-  .sec-head p{grid-column:9/13;max-width:38ch;font-size:16px}
-  .sec-tag{grid-column:1/13;display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-top:1px solid var(--ink);padding-top:10px;margin-bottom:var(--s4)}
-
-  /* work grid */
-  .work{row-gap:var(--s5);padding:0 0 var(--s5)}
-  .proj{position:relative;display:block}
-  .proj .ph{overflow:hidden;background:var(--stone)}
-  .proj img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
-  .proj:hover img{transform:scale(1.035)}
-  .proj .pc{display:grid;grid-template-columns:40px 1fr auto;gap:8px;padding:12px 12px 0;font-size:14px;align-items:baseline}
-  .proj .pc .n{color:var(--lichen);font-size:12px}
-  .proj .pc b{font-weight:600;font-stretch:112%}
-  .proj .pc span{color:var(--mute);font-size:13px}
-  .p1{grid-column:1/8}.p1 .ph{height:clamp(380px,46vw,700px)}
-  .p2{grid-column:9/13;align-self:end}.p2 .ph{height:clamp(380px,36vw,540px)}
-  .p3{grid-column:1/5}.p3 .ph{height:clamp(300px,28vw,420px)}
-  .p4{grid-column:6/13}.p4 .ph{height:clamp(300px,32vw,500px)}
-
-  /* index table */
-  .table{grid-column:1/13;padding:var(--s5) 0 var(--s6)}
-  .trow{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;border-bottom:1px solid var(--line);
-    padding:18px 0;font-size:15px;position:relative;transition:background .3s,color .3s}
-  .trow > *{padding:0 12px}
-  .trow.th{font-size:12px;color:var(--mute);border-bottom:1px solid var(--ink);padding:10px 0}
-  .trow .c1{grid-column:1/2}.trow .c2{grid-column:2/6;font-stretch:118%;font-weight:500;font-size:22px;letter-spacing:-.02em}
-  .trow.th .c2{font-size:12px;font-stretch:100%;font-weight:400;letter-spacing:0}
-  .trow .c3{grid-column:6/9}.trow .c4{grid-column:9/11}.trow .c5{grid-column:11/12}.trow .c6{grid-column:12/13;text-align:right}
-  .trow:not(.th):hover{background:var(--ink);color:var(--paper)}
-  .trow:not(.th):hover .c1{color:#B9BF97}
-  .peek{position:fixed;z-index:50;width:260px;height:180px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .25s;border:1px solid var(--ink)}
-  .peek.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-
-  /* practice */
-  .practice{background:var(--ink);color:var(--paper);--line:rgba(239,235,227,.18)}
-  .practice .wrap{padding-bottom:var(--s6)}
-  .practice .sec-tag{border-color:var(--paper);color:#A7A195}
-  .statement{grid-column:1/11;font-size:clamp(30px,3.4vw,52px);font-stretch:112%;font-weight:400;letter-spacing:-.025em;line-height:1.12;padding:var(--s6) 12px var(--s5)}
-  .statement em{font-style:normal;color:#B9BF97}
-  .principles{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-  .pr{padding:var(--s4) 12px var(--s4);border-right:1px solid var(--line)}
-  .pr:last-child{border-right:0}
-  .pr svg{width:56px;height:56px;margin-bottom:var(--s4);stroke:#B9BF97;fill:none;stroke-width:1.2}
-  .pr h3{font-stretch:118%;font-weight:600;font-size:22px;letter-spacing:-.02em;margin-bottom:12px}
-  .pr p{color:#C6C0B4;max-width:36ch;font-size:15px}
-  .facts{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:var(--s5)}
-  .facts div{padding:var(--s3) 12px;border-right:1px solid var(--line)}
-  .facts div:last-child{border-right:0}
-  .facts b{display:block;font-size:clamp(36px,3.6vw,56px);font-stretch:125%;font-weight:400;letter-spacing:-.04em;line-height:1}
-  .facts span{font-size:13px;color:#A7A195}
-  .practice-img{grid-column:7/13;height:420px;margin-top:var(--s5);overflow:hidden}
-  .practice-note{grid-column:1/6;margin-top:var(--s5);padding:0 12px;align-self:end}
-  .practice-note p{font-size:15px;color:#C6C0B4;max-width:40ch}
-  .practice-note b{display:block;font-weight:600;font-stretch:112%;color:var(--paper);margin-top:var(--s3)}
-
-  /* process */
-  .process{padding-bottom:var(--s6)}
-  .proc-img{grid-column:1/6;position:relative;height:100%;min-height:560px;overflow:hidden}
-  .proc-img .meta{position:absolute;left:0;bottom:0;background:var(--bone);padding:10px 14px;color:var(--ink);border-top:1px solid var(--ink);border-right:1px solid var(--ink)}
-  .steps{grid-column:7/13;list-style:none;border-top:1px solid var(--ink)}
-  .step{display:grid;grid-template-columns:84px 1fr;padding:var(--s4) 12px var(--s4) 0;border-bottom:1px solid var(--line);transition:background .3s}
-  .step:hover{background:var(--paper)}
-  .step .k{font-size:44px;font-stretch:125%;font-weight:300;line-height:1;padding-left:12px;color:var(--lichen)}
-  .step h3{font-size:24px;font-stretch:118%;font-weight:600;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
-  .step h3 small{font-size:13px;font-weight:400;font-stretch:100%;color:var(--mute);letter-spacing:0;white-space:nowrap}
-  .step p{color:#3A3732;max-width:44ch;font-size:15px}
-
-  /* recognition */
-  .recog{background:var(--paper);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-  .awards{grid-column:1/13;padding-bottom:var(--s6)}
-  .aw{display:grid;grid-template-columns:repeat(12,1fr);padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .3s}
-  .aw > *{padding:0 12px}
-  .aw .y{grid-column:1/2;font-size:14px;color:var(--mute)}
-  .aw .a{grid-column:2/7;font-size:22px;font-stretch:115%;font-weight:500;letter-spacing:-.02em}
-  .aw .r{grid-column:7/9;font-size:14px}
-  .aw .r i{font-style:normal;display:inline-block;padding:3px 9px;border:1px solid var(--ink);border-radius:20px;font-size:12px}
-  .aw .r i.win{background:var(--lichen);border-color:var(--lichen);color:var(--paper)}
-  .aw .p{grid-column:9/13;font-size:15px;color:#3A3732;text-align:right}
-  .aw:hover{padding-left:12px}
-  .press{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-bottom:var(--s6)}
-  .press div{padding:var(--s3) 12px;border-right:1px solid var(--line);font-size:15px}
-  .press div:last-child{border-right:0}
-  .press q{display:block;font-stretch:110%;font-size:18px;line-height:1.35;margin-bottom:12px;quotes:none}
-  .press span{font-size:13px;color:var(--mute)}
-
-  /* contact */
-  .contact{padding-top:var(--s6)}
-  .contact h2{grid-column:1/13;padding:0 12px;font-size:clamp(44px,6.4vw,104px)}
-  .mail{grid-column:1/13;margin:var(--s5) 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;padding:var(--s3) 12px;transition:background .35s,color .35s}
-  .mail b{font-size:clamp(26px,3.6vw,56px);font-stretch:125%;font-weight:400;letter-spacing:-.035em}
-  .mail svg{width:clamp(32px,3.6vw,56px);height:clamp(32px,3.6vw,56px);transition:transform .4s}
-  .mail:hover{background:var(--ink);color:var(--paper)}
-  .mail:hover svg{transform:rotate(45deg)}
-  .cinfo{grid-column:1/13;display:grid;grid-template-columns:repeat(4,1fr)}
-  .cinfo div{padding:var(--s3) 12px var(--s5);border-right:1px solid var(--line);font-size:15px}
-  .cinfo div:last-child{border-right:0}
-  .cinfo h3{font-size:13px;font-weight:400;color:var(--mute);margin-bottom:6px}
-  .cinfo a{display:inline-flex;align-items:center;min-height:44px}
-  .cinfo a:hover{color:var(--lichen)}
-  .contact .sec-tag{margin-left:12px;margin-right:12px}
-
-  footer{position:relative;z-index:2;overflow:hidden;border-top:1px solid var(--ink)}
-  .giant{font-size:31.5vw;font-stretch:125%;font-weight:700;letter-spacing:-.07em;line-height:.74;padding:0 0 0 calc(var(--gutter) - .04em);margin-top:4vw;white-space:nowrap;transform:translateY(2%)}
-  .fbar{display:flex;justify-content:space-between;gap:16px;padding:16px calc(var(--gutter) + 12px);font-size:13px;color:var(--mute);border-top:1px solid var(--ink);background:var(--bone);position:relative}
-  .fbar{align-items:center}
-  .fbar nav{display:flex;gap:8px}
-  .fbar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
-  .fbar a:hover{color:var(--ink)}
-
-  /* hero text stagger */
-  /* only animate elements that never switch display in media queries */
-  .hero-intro,.nav{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) both}
-  .hero-intro{animation-delay:.35s}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .hero-media figure.on img{animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
-
-  /* scroll reveal (falls back to visible after load, see script) */
-  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-  .rv.in{opacity:1;transform:none}
-  .rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}
-
-  /* parallax image frames */
-  .px{overflow:hidden}
-  .px img{transform:translateY(var(--py,0px)) scale(1.14);will-change:transform;transition:none}
-  .proj:hover .px img{transform:translateY(var(--py,0px)) scale(1.18);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-
-  /* material strip marquee */
-  .strip{position:relative;z-index:2;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--paper);overflow:hidden;padding:var(--s3) 0}
-  .strip-track{display:flex;gap:var(--s3);width:max-content;animation:marquee 60s linear infinite}
-  .strip:hover .strip-track{animation-play-state:paused}
-  .strip figure{width:300px;flex:none}
-  .strip figure div{height:220px;overflow:hidden}
-  .strip figure img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-  .strip figure:hover img{transform:scale(1.06)}
-  .strip figcaption{display:flex;justify-content:space-between;font-size:13px;padding-top:10px}
-  .strip figcaption span{color:var(--mute)}
-  .strip .word{display:flex;align-items:center;font-size:72px;font-stretch:125%;font-weight:300;letter-spacing:-.04em;padding:0 var(--s2);white-space:nowrap}
-  .strip .word svg{width:28px;height:28px;margin-left:var(--s3)}
-  @keyframes marquee{to{transform:translateX(-50%)}}
-
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width:1100px){
-    .links{display:none}
-    .nav-cta{grid-column:6/13}
-    .trow .c4,.trow .c5{display:none}.trow .c3{grid-column:6/12}
-  }
-  @media (max-width:820px){
-    .gridlines{grid-template-columns:repeat(4,1fr)}
-    .gridlines span:nth-child(n+5){display:none}
-    .gridlines span:nth-child(4){border-right:1px solid var(--line)}
-    .g12{grid-template-columns:repeat(4,1fr)}
-    .nav{height:64px}
-    .brand{grid-column:1/4;padding-left:4px}
-    .nav-cta{display:none}
-    .burger{display:block;grid-column:4/5}
-    .drawer{display:block;position:absolute;left:0;right:0;top:64px;z-index:30;background:var(--bone);border-bottom:1px solid var(--ink);
-      max-height:0;overflow:hidden;visibility:hidden;transition:max-height .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
-    .nav.open + .drawer{max-height:420px;visibility:visible;transition:max-height .45s cubic-bezier(.2,.7,.2,1)}
-    .drawer a{display:block;padding:16px var(--gutter);border-top:1px solid var(--line);font-size:22px;font-stretch:118%;font-weight:500}
-    .hero{height:auto;min-height:0;max-height:none;grid-template-rows:auto auto auto}
-    .hero-copy{display:contents}
-    .hero h1{grid-column:1/5;grid-row:1;padding:var(--s4) 4px var(--s3)}
-    .hero-foot{grid-column:1/5;grid-row:3;padding:0 4px var(--s4)}
-    .hero h1{font-size:15.4vw}
-    .hero-foot{grid-template-columns:1fr}
-    .hero-intro{padding-right:0;margin-top:var(--s3)}
-    .hero-intro p{font-size:16px;max-width:34ch}
-    .hero-media{grid-column:1/5;grid-row:2;height:62vh;min-height:380px;border-bottom:1px solid var(--ink);border-left:0;border-top:1px solid var(--ink)}
-    .hero .index-wrap{display:none}
-    .cap{grid-template-columns:1fr 1fr}.cap div:nth-child(3){display:none}
-    .sec-head{padding:var(--s5) 4px var(--s4)}
-    .sec-head h2,.sec-head p{grid-column:1/5}
-    .p1,.p2,.p3,.p4{grid-column:1/5}
-    .p1 .ph,.p2 .ph,.p3 .ph,.p4 .ph{height:320px}
-    .trow{grid-template-columns:40px 1fr auto}
-    .trow .c1{grid-column:1}.trow .c2{grid-column:2;font-size:18px}.trow .c6{grid-column:3}
-    .trow .c3{display:none}
-    .table{padding:var(--s4) 0 var(--s5)}
-    .statement{grid-column:1/5;padding:var(--s5) 4px var(--s4);font-size:26px}
-    .principles,.facts,.press,.cinfo{grid-template-columns:1fr}
-    .facts{grid-template-columns:1fr 1fr}
-    .pr,.press div,.cinfo div{border-right:0;border-bottom:1px solid var(--line)}
-    .facts div:nth-child(2){border-right:0}
-    .facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-    .practice-img{grid-column:1/5;height:280px}
-    .practice-note{grid-column:1/5}
-    .proc-img{grid-column:1/5;min-height:320px;margin-bottom:var(--s4)}
-    .steps{grid-column:1/5}
-    .step{grid-template-columns:56px 1fr}
-    .step .k{font-size:32px;padding-left:4px}
-    .step h3{flex-direction:column;gap:2px;font-size:21px}
-    .aw{grid-template-columns:56px 1fr;row-gap:6px}
-    .aw .y{grid-column:1}.aw .a{grid-column:2;font-size:19px}.aw .r{grid-column:2}.aw .p{grid-column:2;text-align:left}
-    .mail{flex-direction:row;gap:12px}
-    .mail b{font-size:5.2vw;white-space:nowrap}
-    .contact h2{font-size:12vw;padding:0 4px}
-    .contact .sec-tag{margin-left:4px;margin-right:4px}
-    .cinfo div{padding:var(--s3) 12px}
-    .awards{padding-bottom:var(--s4)}
-    .press{margin-bottom:var(--s5)}
-    .giant{font-size:30.5vw}
-    .fbar{flex-direction:column;align-items:flex-start;gap:4px}
-    .fbar nav{margin-left:-6px}
-  }
-  @media (max-width:820px){
-    .strip figure{width:220px}.strip figure div{height:160px}.strip .word{font-size:44px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    .rv{opacity:1;transform:none}
-    .px img{transform:none}
-  }
-</style>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+<script type="module" src="js/home.js"></script>
 </head>
-<body id="top">
-<a class="skip-link" href="#main">Skip to content</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="gridlines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-
-<header class="wrap">
-  <div class="nav g12" id="nav">
-    <a class="brand" href="#top" aria-label="Studio Ostra home">
-      <svg viewBox="0 0 26 26" aria-hidden="true"><rect x="0.5" y="0.5" width="25" height="25" fill="#000"/><path d="M5 18.5C5 11 9 6.5 13 6.5s8 4.5 8 12" fill="none" stroke="#E6E0D4" stroke-width="1.6"/><path d="M9 18.5c0-4.5 1.8-7.5 4-7.5s4 3 4 7.5" fill="none" stroke="#E6E0D4" stroke-width="1.6"/></svg>
-      Studio Ostra
-    </a>
-    <ul class="links">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#practice">Practice</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#recognition">Recognition</a></li>
-    </ul>
-    <div class="nav-cta">
-      <span class="meta">Porto &amp; New York</span>
-      <a class="btn" href="#contact">Start a project
-        <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
-    </div>
-    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
-  </div>
-  <nav class="drawer" id="drawer" aria-label="Mobile">
-    <a href="#work">Work</a><a href="#practice">Practice</a><a href="#process">Process</a><a href="#recognition">Recognition</a><a href="#contact">Start a project</a>
-  </nav>
-</header>
-
-<main id="main" tabindex="-1">
+<header class="site-header">
   <div class="wrap">
-  <div class="hero g12">
-    <div class="hero-copy">
-      <h1 class="display">
-        <span class="ln"><span>Buildings</span></span>
-        <span class="ln"><span>that hold</span></span>
-        <span class="ln"><span>still.</span></span>
-      </h1>
-      <div class="hero-foot">
-        <div class="hero-intro">
-          <p>A small practice for architecture and interiors. We design houses, workplaces and rooms around daylight, honest materials and the slow passing of time.</p>
-          <div class="row">
-            <a class="btn" href="#work">See the work
-              <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
-            <a class="btn ghost" href="#practice">Our practice</a>
-          </div>
-        </div>
-        <div class="index-wrap">
-          <div class="index-head"><span>Project index</span><span class="num">06 of 41</span></div>
-          <ul class="index" id="index">
-            <li><button class="on" data-i="0"><span class="n num">01</span><span class="t">Casa Lume</span><span class="y num">2024</span></button></li>
-            <li><button data-i="1"><span class="n num">02</span><span class="t">Atelier Breu</span><span class="y num">2023</span></button></li>
-            <li><button data-i="2"><span class="n num">03</span><span class="t">Escada Branca</span><span class="y num">2023</span></button></li>
-            <li><button data-i="3"><span class="n num">04</span><span class="t">Onda Pavilion</span><span class="y num">2022</span></button></li>
-            <li><button data-i="4"><span class="n num">05</span><span class="t">Sala Calma</span><span class="y num">2022</span></button></li>
-            <li><button data-i="5"><span class="n num">06</span><span class="t">Villa Cal</span><span class="y num">2021</span></button></li>
-          </ul>
+    <nav class="nav g12" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="Studio Ostra home"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path class="arc" pathLength="1" d="M4 25V14a10 10 0 0 1 20 0v11"/><path class="arc" pathLength="1" d="M10 25V15a4 4 0 0 1 8 0v10"/><path d="M1 25h26"/></svg><span>Studio Ostra</span></a>
+      <ul class="links"><li><a href="work.html">Work</a></li><li><a href="studio.html">Studio</a></li><li><a href="studio.html#materials">Materials</a></li><li><a href="contact.html">Contact</a></li></ul>
+      <div class="nav-cta"><span class="meta">Porto and New York</span><a class="btn" href="contact.html">Start a project <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></div>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </nav>
+    <span class="progress" aria-hidden="true"></span>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Mobile">
+  <a class="big" href="index.html" style="--i:0" aria-current="page">Home <span>Studio Ostra</span></a>
+  <a class="big" href="work.html" style="--i:1">Work <span>Twelve projects</span></a>
+  <a class="big" href="studio.html" style="--i:2">Studio <span>People and history</span></a>
+  <a class="big" href="studio.html#materials" style="--i:3">Materials <span>The library</span></a>
+  <a class="big" href="contact.html" style="--i:4">Contact <span>Start a project</span></a>
+  <div class="menu-foot"><a href="mailto:office@studio-ostra.com">office@studio-ostra.com</a><a href="tel:+351220140229">+351 220 140 229</a></div>
+</nav>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="wrap">
+    <div class="hero-g g12">
+      <div class="hero-copy">
+        <h1 class="hero-title display" id="heroTitle"><span class="hl"><span class="hl-i">Rooms shaped</span></span><span class="hl"><span class="hl-i">by daylight,</span></span><span class="hl"><span class="hl-i">mass and time.</span></span></h1>
+        <div class="hero-foot">
+          <div class="hero-intro"><p>Fourteen architects and makers in Porto and New York. We design houses, interiors and public rooms that are calm to live in and easy to repair.</p><div class="row"><a class="btn" href="work.html">See the work <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a><a class="btn ghost" href="contact.html">Start a project</a></div></div>
+          <div class="index-wrap"><div class="index-head" aria-hidden="true"><span>Selected work</span><span>Year</span></div><ul class="index" id="heroIndex" aria-label="Show a project in the hero"></ul></div>
         </div>
       </div>
-    </div>
-
-    <div class="hero-media" id="media">
-      <span class="coord num">41.16° N, 8.62° W</span>
-      <figure class="on"><img srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width: 760px) 92vw, 48vw" decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="Casa Lume: a timber and glass house glowing at dusk under a tree"></figure>
-      <figure><img srcset="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width: 760px) 95vw, 50vw" decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80" alt="Atelier Breu: a black-clad house with a timber box volume"></figure>
-      <figure><img srcset="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width: 760px) 95vw, 50vw" decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=1600&q=80" alt="Escada Branca: a white double-height stair hall with oak treads"></figure>
-      <figure><img srcset="https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width: 760px) 95vw, 50vw" decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&fit=crop&w=1600&q=80" alt="Onda Pavilion: curving terracotta fins against a blue sky"></figure>
-      <figure><img srcset="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width: 760px) 95vw, 50vw" decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80" alt="Sala Calma: a calm living room in warm neutrals with a clerestory window"></figure>
-      <figure><img srcset="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width: 760px) 95vw, 50vw" decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80" alt="Villa Cal: a white lime-rendered villa with a pool"></figure>
-      <div class="cap" id="cap">
-        <div><b id="capT">Casa Lume</b><span id="capL">Douro Valley, PT</span></div>
-        <div><b>Program</b><span id="capP">Private house, 310 m²</span></div>
-        <div><b>Status</b><span id="capS">Completed 2024</span></div>
+      <div class="hero-media">
+        <div class="frames" id="frames"></div>
+        <div class="shutters" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="coord num" id="coord"></p>
+        <div class="cap" id="cap"></div>
       </div>
     </div>
   </div>
+</section>
+
+<section id="work" class="wrap" aria-labelledby="workH">
+  <div class="sec-head g12">
+    <p class="label rule"><span>Selected work</span><span>2019 to 2026</span></p>
+    <h2 class="h2 display" id="workH" data-split>Twelve buildings, one way of working.</h2>
+    <p class="lead rv">Houses, interiors and public rooms in Portugal and New York, each built by local trades from a handful of honest materials.</p>
   </div>
+  <div class="work-g g12" id="workGrid"></div>
+  <div class="work-more"><p class="meta">Eight more in the index, from a 14 m² bathroom to twenty-four cooperative homes.</p><a class="btn" href="work.html">All twelve projects <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></div>
+</section>
 
-  <!-- WORK -->
-  <section id="work" class="wrap">
-    <div class="sec-head g12">
-      <div class="sec-tag rv"><span>Selected work</span><span class="num">2019 – 2024</span></div>
-      <h2 class="display rv">Few materials, joined with care.</h2>
-      <p>Each project starts with a site walk at three different times of day. What we learn about the light decides where the walls go.</p>
-    </div>
-    <div class="work g12">
-      <a class="proj p1 rv" href="#contact">
-        <div class="ph px"><img srcset="https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width: 760px) 100vw, 64vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&fit=crop&w=1600&q=80" alt="Curving terracotta facade fins of the Onda Pavilion"></div>
-        <div class="pc"><span class="n num">04</span><b>Onda Pavilion</b><span>Matosinhos · Cultural · 2022</span></div>
-      </a>
-      <a class="proj p2 rv rv-d2" href="#contact">
-        <div class="ph px"><img srcset="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 100vw, 36vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=1200&q=80" alt="Oak stair with black steel balustrade in a white hall"></div>
-        <div class="pc"><span class="n num">03</span><b>Escada Branca</b><span>Lisbon · Interior · 2023</span></div>
-      </a>
-      <a class="proj p3 rv" href="#contact">
-        <div class="ph px"><img srcset="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 100vw, 36vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80" alt="Minimal white room with a dark sofa, dried grasses and a floor lamp"></div>
-        <div class="pc"><span class="n num">07</span><b>Quarto Norte</b><span>Porto · Apartment · 2021</span></div>
-      </a>
-      <a class="proj p4 rv rv-d2" href="#contact">
-        <div class="ph px"><img srcset="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width: 760px) 100vw, 64vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=80" alt="Black-clad house with a raised timber volume and courtyard"></div>
-        <div class="pc"><span class="n num">02</span><b>Atelier Breu</b><span>Porto · House &amp; studio · 2023</span></div>
-      </a>
-    </div>
-
-    <div class="g12">
-      <div class="table" id="table">
-        <div class="trow th"><span class="c1">No.</span><span class="c2">Project</span><span class="c3">Location</span><span class="c4">Program</span><span class="c5">Area</span><span class="c6">Year</span></div>
-        <div class="trow" data-img="1600585154340-be6161a56a0c"><span class="c1 num">01</span><span class="c2">Casa Lume</span><span class="c3">Douro Valley, PT</span><span class="c4">Private house</span><span class="c5 num">310 m²</span><span class="c6 num">2024</span></div>
-        <div class="trow" data-img="1600566753190-17f0baa2a6c3"><span class="c1 num">02</span><span class="c2">Atelier Breu</span><span class="c3">Porto, PT</span><span class="c4">House &amp; studio</span><span class="c5 num">240 m²</span><span class="c6 num">2023</span></div>
-        <div class="trow" data-img="1502005229762-cf1b2da7c5d6"><span class="c1 num">03</span><span class="c2">Escada Branca</span><span class="c3">Lisbon, PT</span><span class="c4">Interior</span><span class="c5 num">165 m²</span><span class="c6 num">2023</span></div>
-        <div class="trow" data-img="1486718448742-163732cd1544"><span class="c1 num">04</span><span class="c2">Onda Pavilion</span><span class="c3">Matosinhos, PT</span><span class="c4">Cultural</span><span class="c5 num">880 m²</span><span class="c6 num">2022</span></div>
-        <div class="trow" data-img="1618221195710-dd6b41faaea6"><span class="c1 num">05</span><span class="c2">Sala Calma</span><span class="c3">Braga, PT</span><span class="c4">Interior</span><span class="c5 num">120 m²</span><span class="c6 num">2022</span></div>
-        <div class="trow" data-img="1512917774080-9991f1c4c750"><span class="c1 num">06</span><span class="c2">Villa Cal</span><span class="c3">Algarve, PT</span><span class="c4">Holiday house</span><span class="c5 num">290 m²</span><span class="c6 num">2021</span></div>
-        <div class="trow" data-img="1513694203232-719a280e022f"><span class="c1 num">07</span><span class="c2">Quarto Norte</span><span class="c3">Porto, PT</span><span class="c4">Apartment</span><span class="c5 num">95 m²</span><span class="c6 num">2021</span></div>
-        <div class="trow" data-img="1600607687939-ce8a6c25118c"><span class="c1 num">08</span><span class="c2">Hudson Loft</span><span class="c3">New York, US</span><span class="c4">Interior</span><span class="c5 num">210 m²</span><span class="c6 num">2020</span></div>
+<section class="s-plan" id="planScene" aria-labelledby="planH">
+  <div class="pin">
+    <div class="wrap pin-g g12">
+      <div class="plan-text">
+        <p class="label"><span>How a plan is drawn</span><span>Casa Lume</span></p>
+        <h2 class="display" id="planH">A house, drawn line by line.</h2>
+        <ol class="steps" id="planSteps"><li><b>Outer walls</b><span>The plinth and outer walls, set by a year of sun study.</span></li><li><b>Inner walls</b><span>Rooms follow the terrace: a long living wing and a short bedroom wing.</span></li><li><b>Doors and glass</b><span>Every opening placed where the light and the view earn it.</span></li><li><b>Furniture</b><span>Drawn early, so every wall knows what will stand against it.</span></li><li><b>Rooms and areas</b><span>Names and areas, checked against the brief at every stage.</span></li><li><b>Light and dimensions</b><span>The December sun on the floor, and the sizes the builder needs.</span></li></ol>
+        <a class="tlink" href="project.html?id=casa-lume">Open Casa Lume <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
       </div>
-    </div>
-  </section>
-
-  <!-- MATERIAL STRIP -->
-  <div class="strip" aria-label="Details from recent projects">
-    <div class="strip-track" id="strip">
-      <span class="word">Lime, oak, stone, light<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="24" height="24"/><path d="M2 26L26 2"/></svg></span>
-      <figure><div><img srcset="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&amp;fit=crop&amp;w=480&amp;q=75 480w, https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w" sizes="(max-width: 760px) 56vw, 21vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=700&q=75" alt="Floating stair and full-height glazing opening to a pool"></div><figcaption>Floating stair<span>Villa Cal</span></figcaption></figure>
-      <figure><div><img srcset="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=480&amp;q=75 480w, https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w" sizes="(max-width: 760px) 56vw, 21vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=700&q=75" alt="Angular white facade with a glass base"></div><figcaption>Folded facade<span>Competition, 2020</span></figcaption></figure>
-      <figure><div><img srcset="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&amp;fit=crop&amp;w=480&amp;q=75 480w, https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w" sizes="(max-width: 760px) 56vw, 21vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=700&q=75" alt="Grey bathroom with freestanding tub under a clerestory window"></div><figcaption>Clerestory bath<span>Atelier Breu</span></figcaption></figure>
-      <figure><div><img srcset="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&amp;fit=crop&amp;w=480&amp;q=75 480w, https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w" sizes="(max-width: 760px) 56vw, 21vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=700&q=75" alt="Curving white balcony bands seen from below"></div><figcaption>Curved bands<span>Study model</span></figcaption></figure>
-      <figure><div><img srcset="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&amp;fit=crop&amp;w=480&amp;q=75 480w, https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w" sizes="(max-width: 760px) 56vw, 21vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=700&q=75" alt="White house with a corten-clad upper volume"></div><figcaption>Corten volume<span>Casa Ferro</span></figcaption></figure>
-      <figure><div><img srcset="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=480&amp;q=75 480w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=700&amp;q=75 700w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=800&amp;q=75 800w, https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=1200&amp;q=75 1200w" sizes="(max-width: 760px) 56vw, 21vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=75" alt="Bright living room with leather sofa and gallery wall"></div><figcaption>Gallery wall<span>Hudson Loft</span></figcaption></figure>
+      <figure class="plan-fig drawing scrub" id="planFig" data-crosshair="Casa Lume, ground floor">
+        <div id="planHost"></div>
+        <figcaption class="meta"><span>A-101, ground floor plan, 1:100</span><span class="num" id="planPct">0 %</span></figcaption>
+      </figure>
     </div>
   </div>
+</section>
 
-  <!-- PRACTICE -->
-  <section id="practice" class="practice">
-    <div class="wrap">
-      <div class="g12">
-        <p class="statement rv">We design from the inside out. First the light, then the room, then the walls that hold them. <em>Fewer materials, joined honestly, so a building ages well and can be repaired by the people who live in it.</em></p>
-        <div class="principles">
-          <div class="pr rv">
-            <svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="10"/><path d="M28 4v8M28 44v8M4 28h8M44 28h8M11 11l6 6M39 39l6 6M45 11l-6 6M17 39l-6 6"/></svg>
-            <h3>Daylight first</h3>
-            <p>We model the sun across a full year before drawing a plan. Rooms are placed where the light wants them, not where the brief first put them.</p>
-          </div>
-          <div class="pr rv rv-d1">
-            <svg viewBox="0 0 56 56"><rect x="6" y="30" width="44" height="20"/><rect x="14" y="14" width="28" height="16"/><rect x="22" y="4" width="12" height="10"/></svg>
-            <h3>Fewer materials</h3>
-            <p>Lime, oak, local stone and steel. A short palette keeps the details clean, the budget honest and the building calm to be in.</p>
-          </div>
-          <div class="pr rv rv-d2">
-            <svg viewBox="0 0 56 56"><path d="M8 48L48 8"/><path d="M8 8h16v16H8zM32 32h16v16H32z"/></svg>
-            <h3>Built to be repaired</h3>
-            <p>Every joint is visible and every part can be replaced. We hand over a care manual with each house, written for its owners.</p>
-          </div>
-        </div>
-        <div class="facts">
-          <div><b class="num" data-count="41">41</b><span>Completed projects</span></div>
-          <div><b class="num" data-count="14">14</b><span>Architects &amp; designers</span></div>
-          <div><b class="num" data-count="2011">2011</b><span>Founded in Porto</span></div>
-          <div><b class="num" data-count="9">9</b><span>Awards &amp; shortlists</span></div>
-        </div>
-        <div class="practice-note">
-          <p>“We are deliberately small. A partner leads every project from the first site walk to the day we hand over the keys.”</p>
-          <b>Inês Valadares &amp; Tomas Reiner, founding partners</b>
-        </div>
-        <div class="practice-img px rv"><img srcset="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w" sizes="(max-width: 760px) 100vw, 54vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80" alt="Open living space with light grey sofa, oak wall and floor-to-ceiling glass"></div>
-      </div>
+<section class="practice" id="practice" aria-labelledby="pracH">
+  <div class="g12">
+    <p class="label rule"><span id="pracH">Practice</span><span>Since 2011</span></p>
+    <p class="statement" data-split>We start every project by listening for a month and watching the sun for a year. Then we draw only what the building needs.</p>
+    <div class="principles">
+      <div class="pr rv"><svg viewBox="0 0 56 56" aria-hidden="true"><path pathLength="1" d="M4 44h48"/><path pathLength="1" d="M12 44a16 16 0 0 1 32 0"/><path pathLength="1" d="M28 8v8M10 16l5 5M46 16l-5 5"/></svg><h3>Light first</h3><p>A year-long sun study sets every window, eave and room before the first plan is drawn.</p></div>
+      <div class="pr rv" style="--rd:120ms"><svg viewBox="0 0 56 56" aria-hidden="true"><path pathLength="1" d="M8 48V20h40v28z"/><path pathLength="1" d="M8 30h40M8 39h40M22 20v10M34 30v9M20 39v9"/></svg><h3>Four materials</h3><p>Few, local and left as they are, so a house can be repaired by the trades of its own valley.</p></div>
+      <div class="pr rv" style="--rd:240ms"><svg viewBox="0 0 56 56" aria-hidden="true"><path pathLength="1" d="M10 46c8-2 12-8 12-16V10"/><path pathLength="1" d="M22 18c6 0 10 4 10 10s4 10 12 10"/><circle pathLength="1" cx="44" cy="38" r="4"/></svg><h3>Built to last a century</h3><p>We draw the junctions, visit site every week and hand over a manual for the next fifty years.</p></div>
     </div>
-  </section>
+    <div class="facts">
+      <div class="rv"><b class="num" data-count="14">14</b><span>architects and makers</span></div>
+      <div class="rv"><b class="num" data-count="42">42</b><span>buildings completed since 2011</span></div>
+      <div class="rv"><b class="num" data-count="9">9</b><span>awards and shortlists</span></div>
+      <div class="rv"><b class="num" data-count="6">6</b><span>new projects taken on each year</span></div>
+    </div>
+  </div>
+</section>
 
-  <!-- PROCESS -->
-  <section id="process" class="wrap process">
-    <div class="sec-head g12">
-      <div class="sec-tag rv"><span>Process</span><span>From first call to keys, typically 14 – 22 months</span></div>
-      <h2 class="display rv">How a project moves.</h2>
-      <p>Four stages, each closed with a signed-off drawing set and a fixed fee for the next. You always know what comes next and what it costs.</p>
-    </div>
-    <div class="g12">
-      <div class="proc-img px rv">
-        <img srcset="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&amp;fit=crop&amp;w=1400&amp;q=80 1400w" sizes="(max-width: 760px) 100vw, 45vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80" alt="An architect drawing plans by hand on a timber desk">
-        <span class="meta">Hand drawing stays part of every stage</span>
+<section class="s-sun dark" id="sunScene" aria-labelledby="sunH">
+  <div class="pin">
+    <div class="dark-grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="wrap pin-g g12">
+      <div class="sun-text">
+        <p class="label"><span>Daylight study</span><span>Casa Lume, section</span></p>
+        <h2 class="display" id="sunH">One eave, two seasons.</h2>
+        <p>The 1.4 m eave keeps the June sun off the floor and lets the December sun reach the back wall. Scroll through the day, or switch the season.</p>
+        <div class="chips" role="group" aria-label="Season"><button class="chip" type="button" data-season="winter" aria-pressed="true">21 December</button><button class="chip" type="button" data-season="summer" aria-pressed="false">21 June</button></div>
+        <dl class="readout"><div class="ro-time"><dt>Solar time</dt><dd class="num" id="roTime">12:00</dd></div><div><dt>Sun altitude</dt><dd class="num" id="roAlt">25°</dd></div><div><dt>Sun inside</dt><dd class="num" id="roPatch">4.2 m</dd></div></dl>
+        <label class="range"><span>Or drag through the day</span><input type="range" id="sunRange" min="0" max="1000" value="500"></label>
       </div>
-      <ol class="steps">
-        <li class="step rv"><span class="k num">1</span><div><h3>Listen <small>2 – 4 weeks</small></h3><p>We visit the site with you, record how you live and work, and write a one-page brief we both sign. No drawings yet.</p></div></li>
-        <li class="step rv"><span class="k num">2</span><div><h3>Survey &amp; sketch <small>6 – 10 weeks</small></h3><p>Measured survey, sun study and three hand-drawn options. We build a card model of the one you choose.</p></div></li>
-        <li class="step rv"><span class="k num">3</span><div><h3>Detail &amp; permit <small>4 – 7 months</small></h3><p>Full technical drawings, material samples on site, planning submission and a tender with three builders we trust.</p></div></li>
-        <li class="step rv"><span class="k num">4</span><div><h3>Build &amp; hand over <small>8 – 14 months</small></h3><p>Weekly site visits until completion, then a return visit after one year to adjust anything the seasons reveal.</p></div></li>
-      </ol>
+      <figure class="sun-fig" data-crosshair="Section A–A, Casa Lume"><svg id="sunSvg" viewBox="-40 96 940 440" role="img" aria-label="Section through Casa Lume showing how far the sun reaches into the living room through the day"></svg></figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- RECOGNITION -->
-  <section id="recognition" class="recog">
-    <div class="wrap">
-      <div class="sec-head g12">
-        <div class="sec-tag rv"><span>Recognition</span><span>Awards, shortlists and press</span></div>
-        <h2 class="display rv">Noticed, quietly.</h2>
-        <p>We do not enter many competitions. These are the moments our clients and builders were proudest of.</p>
-      </div>
-      <div class="g12">
-        <div class="awards">
-          <div class="aw rv"><span class="y num">2024</span><span class="a">Atlantic Housing Award</span><span class="r"><i class="win">Winner</i></span><span class="p">Casa Lume</span></div>
-          <div class="aw rv"><span class="y num">2024</span><span class="a">Iberian Timber Prize</span><span class="r"><i>Shortlist</i></span><span class="p">Atelier Breu</span></div>
-          <div class="aw rv"><span class="y num">2023</span><span class="a">Residential Interior of the Year</span><span class="r"><i class="win">Winner</i></span><span class="p">Escada Branca</span></div>
-          <div class="aw rv"><span class="y num">2022</span><span class="a">Concrete &amp; Light Biennale</span><span class="r"><i>Exhibited</i></span><span class="p">Onda Pavilion</span></div>
-          <div class="aw rv"><span class="y num">2021</span><span class="a">Emerging Practice Medal</span><span class="r"><i class="win">Winner</i></span><span class="p">Studio Ostra</span></div>
-        </div>
-        <div class="press">
-          <div><q>“A house that seems to breathe with the valley around it.”</q><span>Habitat Quarterly, on Casa Lume</span></div>
-          <div><q>“Restraint as a design method, not a style.”</q><span>Form &amp; Fabric Review</span></div>
-          <div><q>“The stair alone is worth the trip to Lisbon.”</q><span>Interior Notes</span></div>
-          <div><q>“One of ten small studios to watch.”</q><span>The Drawing Board Annual</span></div>
-        </div>
+<section class="s-proc" id="procScene" aria-labelledby="procH">
+  <div class="pin">
+    <div class="wrap pin-g g12">
+      <div class="proc-head"><p class="label"><span>Process</span><span>A typical new house</span></p><h2 class="display" id="procH">Four stages, twenty-two months.</h2><p class="lead">Each stage ends with signed drawings and a fixed fee for the next, so you can stop at any point and keep everything we drew.</p></div>
+      <div class="g-detail" id="gDetail"><div class="gd on" data-i="0"><h3>Listen</h3><p class="meta">One month</p><p>Visits, conversations and a written brief in your words, not ours.</p><ul><li>Site walk and survey</li><li>Brief and budget check</li><li>Sun and wind study starts</li></ul><p><b>5 % of the fee</b></p></div><div class="gd" data-i="1"><h3>Survey and sketch</h3><p class="meta">Three months</p><p>Three options as hand sketches and card models, then one we develop together.</p><ul><li>Measured survey</li><li>Three options, one chosen</li><li>Cost check with a quantity surveyor</li></ul><p><b>20 % of the fee</b></p></div><div class="gd" data-i="2"><h3>Detail and permit</h3><p class="meta">Six months</p><p>Drawings for planning, then every junction drawn at 1:5 so nothing is decided on site.</p><ul><li>Planning application</li><li>Structure and services</li><li>Tender to three builders</li></ul><p><b>35 % of the fee</b></p></div><div class="gd" data-i="3"><h3>Build and hand over</h3><p class="meta">Twelve months</p><p>We are on site every week, sign off each payment and hand over a manual for the house.</p><ul><li>Weekly site meeting</li><li>Payment sign-off</li><li>Snagging and keys</li></ul><p><b>40 % of the fee</b></p></div></div>
+      <div class="gantt" id="gantt" aria-hidden="true">
+        <div class="g-axis"><span style="--m:0">0</span><span style="--m:2">2</span><span style="--m:4">4</span><span style="--m:6">6</span><span style="--m:8">8</span><span style="--m:10">10</span><span style="--m:12">12</span><span style="--m:14">14</span><span style="--m:16">16</span><span style="--m:18">18</span><span style="--m:20">20</span><span style="--m:22">22</span></div>
+        <ul class="g-rows"><li class="g-row" data-i="0"><span class="g-name"><span class="num">1</span><b>Listen</b><span class="meta">1 month</span></span><span class="g-track"><i class="g-bar" style="--a:0;--b:1"></i></span></li><li class="g-row" data-i="1"><span class="g-name"><span class="num">2</span><b>Survey and sketch</b><span class="meta">3 months</span></span><span class="g-track"><i class="g-bar" style="--a:1;--b:4"></i></span></li><li class="g-row" data-i="2"><span class="g-name"><span class="num">3</span><b>Detail and permit</b><span class="meta">6 months</span></span><span class="g-track"><i class="g-bar" style="--a:4;--b:10"></i></span></li><li class="g-row" data-i="3"><span class="g-name"><span class="num">4</span><b>Build and hand over</b><span class="meta">12 months</span></span><span class="g-track"><i class="g-bar" style="--a:10;--b:22"></i></span></li><li class="g-row g-after"><span class="g-name"><span class="num">+</span><b>Aftercare</b><span class="meta">Ten years</span></span><span class="g-track"><i class="g-bar" style="--a:21;--b:22;--f:1"></i></span></li></ul>
+        <span class="g-cursor"><span class="num" id="gCur">Month 0</span></span>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="wrap contact">
-    <div class="g12">
-      <div class="sec-tag rv"><span>Contact</span><span>Taking on new work for spring 2027</span></div>
-      <h2 class="display rv">Tell us about the site.</h2>
-      <a class="mail rv" href="mailto:office@studio-ostra.com">
-        <b>office@studio-ostra.com</b>
-        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 44L44 12M18 12h26v26"/></svg>
-      </a>
-      <div class="cinfo">
-        <div><h3>Porto studio</h3>Rua do Almada 214<br>4050-031 Porto</div>
-        <div><h3>New York desk</h3>88 Bond Street, 4F<br>Brooklyn, NY 11217</div>
-        <div><h3>Telephone</h3><a href="tel:+15550142290">+1 (555) 014-2290</a><br>Mon – Fri, 9:00 – 18:00</div>
-        <div><h3>Stay in touch</h3><a href="mailto:office@studio-ostra.com?subject=Newsletter">Newsletter, four times a year</a><br><a href="mailto:office@studio-ostra.com?subject=Studio%20visit">Book a studio visit</a></div>
-      </div>
-    </div>
-  </section>
+<section class="strip-sec" aria-labelledby="stripH">
+  <div class="wrap"><div class="strip-head g12"><h2 class="display" id="stripH" data-split>Every project, still standing.</h2><a class="tlink" href="work.html">Browse the index <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a></div></div>
+  <div class="strip" id="strip"><div class="strip-track" id="stripTrack"></div></div>
+</section>
+
+<section class="recog wrap" aria-labelledby="recogH">
+  <div class="g12">
+    <p class="label rule"><span>Recognition</span><span>2020 to 2024</span></p>
+    <h2 class="h2 display" id="recogH" data-split>Kind words, and a few prizes.</h2>
+    <figure class="testi rv"><blockquote><p id="testiText"></p></blockquote><figcaption><footer id="testiBy"></footer></figcaption></figure>
+    <div class="awards" id="awards"></div>
+    <div class="press" id="press"></div>
+  </div>
+</section>
+
+<section class="cta wrap" aria-labelledby="ctaH">
+  <div class="g12">
+    <p class="label rule"><span>Next</span><span>Replies within two working days</span></p>
+    <h2 class="display" id="ctaH" data-split>Have a site, a room or a building in mind?</h2>
+    <a class="bigrow" href="contact.html"><span><b>Start a project</b><span class="meta">Estimate fees and a timeline in two minutes</span></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
+    <a class="bigrow" href="mailto:office@studio-ostra.com"><span><b>office@studio-ostra.com</b><span class="meta">Send drawings, photos or a short note</span></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
+    <a class="bigrow" href="tel:+351220140229"><span><b>+351 220 140 229</b><span class="meta">Porto studio, Monday to Friday, 9:00 to 18:00</span></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></a>
+  </div>
+</section>
 </main>
-
-<footer>
-  <div class="giant display" aria-hidden="true">Ostra</div>
-  <div class="fbar">
-    <span>© 2026 Studio Ostra Arquitetura, Lda.</span>
-    <nav><a href="#work">Work</a><a href="#practice">Practice</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
-    <span>Site set in Archivo</span>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot g12">
+      <div class="f1"><h2>Porto</h2><p>Rua do Almada 214<br>4050-031 Porto, Portugal</p><a href="tel:+351220140229">+351 220 140 229</a></div>
+      <div class="f2"><h2>New York</h2><p>88 Bond Street, 4F<br>Brooklyn, NY 11217</p><a href="tel:+15550142290">+1 (555) 014-2290</a></div>
+      <div class="f3"><h2>Studio</h2><a href="mailto:office@studio-ostra.com">office@studio-ostra.com</a><br><a href="studio.html">People and history</a><br><a href="contact.html#estimate">Fee estimator</a></div>
+      <div class="f4"><h2>The studio letter</h2><p class="meta" style="margin-bottom:12px">Four letters a year: new work, drawings and notes from site.</p>
+        <form data-form="newsletter" novalidate><div class="field"><label for="nl-email">Email</label><input id="nl-email" name="email" type="email" autocomplete="email" data-v="email"><span class="err" aria-live="polite"></span></div><button class="btn" type="submit">Subscribe</button><p class="done" role="status" hidden></p></form></div>
+    </div>
   </div>
+  <p class="giant" aria-hidden="true"><span>O</span><span>s</span><span>t</span><span>r</span><span>a</span></p>
+  <div class="fbar"><span>&copy; 2026 Studio Ostra</span><nav aria-label="Footer"><a href="work.html">Work</a><a href="studio.html">Studio</a><a href="contact.html">Contact</a><a href="mailto:office@studio-ostra.com?subject=Privacy">Privacy</a></nav><span>Website by <a href="https://sifat.codes/">Sifat Ahmed</a></span></div>
 </footer>
-
-<img class="peek" id="peek" alt="" aria-hidden="true">
-
-<script>
-  // mobile menu
-  const nav = document.getElementById('nav'), burger = document.getElementById('burger'), drawer = document.getElementById('drawer');
-  const setMenu = open => {
-    nav.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  };
-  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); burger.focus(); } });
-  document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target) && !drawer.contains(e.target)) setMenu(false); });
-  matchMedia('(min-width: 821px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
-
-  // hero index swaps the image
-  const data = [
-    ['Casa Lume','Douro Valley, PT','Private house, 310 m²','Completed 2024','41.16° N, 7.79° W'],
-    ['Atelier Breu','Porto, PT','House & studio, 240 m²','Completed 2023','41.15° N, 8.61° W'],
-    ['Escada Branca','Lisbon, PT','Interior, 165 m²','Completed 2023','38.72° N, 9.14° W'],
-    ['Onda Pavilion','Matosinhos, PT','Cultural, 880 m²','Completed 2022','41.18° N, 8.69° W'],
-    ['Sala Calma','Braga, PT','Interior, 120 m²','Completed 2022','41.55° N, 8.42° W'],
-    ['Villa Cal','Algarve, PT','Holiday house, 290 m²','Completed 2021','37.09° N, 8.25° W']
-  ];
-  const figs = document.querySelectorAll('#media figure'), btns = document.querySelectorAll('#index button');
-  const capT = document.getElementById('capT'), capL = document.getElementById('capL'), capP = document.getElementById('capP'), capS = document.getElementById('capS');
-  const set = i => {
-    figs.forEach((f,k) => f.classList.toggle('on', k===i));
-    btns.forEach((b,k) => b.classList.toggle('on', k===i));
-    const d = data[i];
-    capT.textContent = d[0]; capL.textContent = d[1]; capP.textContent = d[2]; capS.textContent = d[3];
-    document.querySelector('.coord').textContent = d[4];
-  };
-  btns.forEach(b => { const i = +b.dataset.i; b.addEventListener('mouseenter', () => set(i)); b.addEventListener('focus', () => set(i)); b.addEventListener('click', () => set(i)); });
-  set(0);
-
-  // duplicate marquee content for a seamless loop
-  const strip = document.getElementById('strip');
-  [...strip.children].forEach(n => {
-    const c = n.cloneNode(true);
-    c.setAttribute('aria-hidden', 'true');
-    c.querySelectorAll('img').forEach(i => { i.alt = ''; i.loading = 'lazy'; i.decoding = 'async'; });
-    strip.appendChild(c);
-  });
-
-  // counters
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const count = el => {
-    if (el.dataset.done) return; el.dataset.done = 1;
-    const end = +el.dataset.count, start = end > 1000 ? end - 40 : 0, t0 = performance.now(), dur = 1000;
-    if (reduce) return;
-    const tick = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(start + (end - start) * e); if (k < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  };
-
-  // scroll reveal; everything is revealed shortly after load regardless (screenshots, no-JS-scroll)
-  const reveal = el => { el.classList.add('in'); el.querySelectorAll?.('[data-count]').forEach(count); };
-  const rvs = document.querySelectorAll('.rv, .facts');
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  rvs.forEach(el => io.observe(el));
-  setTimeout(() => rvs.forEach(reveal), 1000);
-
-  // parallax on image frames
-  const pxs = [...document.querySelectorAll('.px')];
-  let ticking = false;
-  const para = () => {
-    const vh = innerHeight;
-    pxs.forEach(f => { const r = f.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
-      const p = (r.top + r.height / 2 - vh / 2) / vh; f.querySelector('img').style.setProperty('--py', (p * -36).toFixed(1) + 'px'); });
-    ticking = false;
-  };
-  if (!reduce) { addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(para); } }, { passive: true }); para(); }
-
-  // project table: image follows the cursor
-  const peek = document.getElementById('peek');
-  if (matchMedia('(hover:hover)').matches) {
-    document.querySelectorAll('.trow[data-img]').forEach(r => {
-      r.addEventListener('mouseenter', () => { peek.src = `https://images.unsplash.com/photo-${r.dataset.img}?auto=format&fit=crop&w=600&q=70`; peek.classList.add('show'); });
-      r.addEventListener('mouseleave', () => peek.classList.remove('show'));
-      r.addEventListener('mousemove', e => { peek.style.left = e.clientX + 150 + 'px'; peek.style.top = e.clientY + 'px'; });
-    });
-  }
-</script>
 </body>
 </html>
