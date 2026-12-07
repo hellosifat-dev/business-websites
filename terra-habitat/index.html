@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terra Habitat | Terraced apartments and penthouses at Alder Wharf</title>
+  <meta name="description" content="Terra Habitat is a nine-storey residence of 43 apartments and penthouses beside Alder Park, each with a planted terrace. Explore the 3D model floor by floor and book a viewing.">
+  <link rel="canonical" href="https://terra-habitat.sifat.codes/">
+  <meta name="theme-color" content="#1d3a2f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3a2f'/%3E%3Crect x='14' y='40' width='36' height='6' rx='1' fill='%23e4e2dc'/%3E%3Crect x='18' y='30' width='32' height='6' rx='1' fill='%23e4e2dc'/%3E%3Crect x='14' y='20' width='28' height='6' rx='1' fill='%23c08c57'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Terra Habitat">
+  <meta property="og:title" content="Terra Habitat | Nine storeys of terraces and gardens">
+  <meta property="og:description" content="43 apartments and penthouses beside Alder Park, each with a planted terrace. Explore the building floor by floor in 3D.">
+  <meta property="og:url" content="https://terra-habitat.sifat.codes/">
+  <meta property="og:image" content="https://terra-habitat.sifat.codes/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Terra Habitat | Nine storeys of terraces and gardens">
+  <meta name="twitter:description" content="43 apartments and penthouses beside Alder Park. Explore the building floor by floor in 3D.">
+  <meta name="twitter:image" content="https://terra-habitat.sifat.codes/og.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="vendor/three.min.js">
+  <link rel="modulepreload" href="film.js">
+  <link rel="modulepreload" href="scene.js">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ApartmentComplex",
+        "@id": "https://terra-habitat.sifat.codes/#residence",
+        "name": "Terra Habitat",
+        "description": "A nine-storey residential building of 43 apartments and penthouses with planted terraces, a residents' garden and roof garden, selling off-plan for completion in 2028.",
+        "url": "https://terra-habitat.sifat.codes/",
+        "image": "https://terra-habitat.sifat.codes/og.jpg",
+        "numberOfAccommodationUnits": 43,
+        "numberOfAvailableAccommodationUnits": 23,
+        "numberOfBedrooms": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 4 },
+        "petsAllowed": true,
+        "address": { "@type": "PostalAddress", "streetAddress": "1 Alder Wharf", "addressLocality": "London", "postalCode": "E14 9AW", "addressCountry": "GB" },
+        "amenityFeature": [
+          { "@type": "LocationFeatureSpecification", "name": "Residents' garden", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Roof kitchen garden", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Residents' lounge and co-working", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Fitness studio", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Concierge", "value": true },
+          { "@type": "LocationFeatureSpecification", "name": "Cycle store", "value": true }
+        ],
+        "provider": { "@id": "https://terra-habitat.sifat.codes/#org" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://terra-habitat.sifat.codes/#org",
+        "name": "Terra Habitat",
+        "url": "https://terra-habitat.sifat.codes/",
+        "email": "sales@terrahabitat.homes",
+        "telephone": "+44 20 7946 0518",
+        "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "telephone": "+44 20 7946 0518", "email": "sales@terrahabitat.homes", "availableLanguage": ["en"] }
+      }
+    ]
+  }
+  </script>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('is-ready')},12000);</script>
+  <script type="module" src="main.js"></script>
+</head>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <svg class="curtain-mark" viewBox="0 0 40 32"><rect x="2" y="24" width="34" height="4.5" rx="1"/><rect x="6" y="15.5" width="32" height="4.5" rx="1"/><rect x="3" y="7" width="27" height="4.5" rx="1" class="accent"/></svg>
+      <p class="curtain-name">Terra Habitat</p>
+      <p class="curtain-status"><span class="curtain-bar"><span class="curtain-fill"></span></span><span class="curtain-pct" id="curtain-pct">0%</span></p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Terra Habitat, back to top">
+        <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true"><rect x="2" y="24" width="34" height="4.5" rx="1"/><rect x="6" y="15.5" width="32" height="4.5" rx="1"/><rect x="3" y="7" width="27" height="4.5" rx="1" class="accent"/></svg>
+        <span class="brand-name">Terra Habitat</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#residences">Residences</a></li>
+          <li><a href="#homes">Floor plans</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#neighbourhood">Neighbourhood</a></li>
+          <li><a href="#buying">Buying</a></li>
+          <li><a href="#developer">Developer</a></li>
+        </ul>
+        <a class="nav-shortlist" href="shortlist.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>Shortlist <span class="count" data-shortlist-count hidden>0</span></a>
+        <a class="btn btn-solid nav-cta" href="#book">Book a viewing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="film" id="film">
+      <div class="film-stage" aria-hidden="true">
+        <canvas id="film-canvas"></canvas>
+        <div class="film-fallback" id="film-fallback"></div>
+        <div class="film-labels" id="film-labels"></div>
+        <div class="film-hud">
+          <p class="clock"><span class="clock-time" id="clock-time">1:200</span><span class="clock-phase" id="clock-phase">The architect's model</span></p>
+          <p class="meter"><span class="meter-name" id="meter-name">The model</span><span class="meter-bar"><span class="meter-fill" id="meter-fill"></span></span><span class="meter-count" id="meter-count">1 of 7</span></p>
+        </div>
+      </div>
+      <p class="sr-only">The film below is a 3D sequence that follows the scroll. It starts with a white architect's model of Terra Habitat on a table, which turns into the real building beside the river at Alder Wharf. A day then passes from dawn to blue hour as the camera flies over the neighbourhood, down to the terrace gardens, through a cutaway of the lit apartments, over the floor plan of residence 5.02 and back up to a map of nearby places. Every chapter repeats its information in text.</p>
+
+      <section class="chap chap-hero" id="top" data-side="left" aria-labelledby="hero-title">
+        <div class="chap-inner">
+          <div class="chap-copy">
+            <p class="hero-place" data-reveal>Alder Wharf, London E14. Completing summer 2028.</p>
+            <h1 id="hero-title" data-split>Nine storeys of terraces, gardens and <em>long light.</em></h1>
+            <p class="hero-lede" data-reveal>Terra Habitat is 43 apartments and penthouses beside Alder Park. Every home has a planted terrace or garden, and every floor steps a little to catch the sun.</p>
+            <div class="hero-actions" data-reveal>
+              <a class="btn btn-solid" href="#residences">Explore the residences</a>
+              <a class="btn btn-glass" href="#book">Book a viewing</a>
+            </div>
+          </div>
+          <p class="scroll-cue" data-reveal><span class="cue-line" aria-hidden="true"></span>Scroll to watch one day at Alder Wharf</p>
+        </div>
+      </section>
+
+      <section class="chap" id="model" data-side="right" aria-labelledby="ch-model">
+        <div class="chap-inner">
+          <div class="chap-copy">
+            <h2 id="ch-model" data-split>From the architect's table to the river's edge</h2>
+            <p data-reveal>Studio Verel first built Terra Habitat in plaster and card, at 1:200. Keep scrolling and it takes its place on the south bank at Alder Wharf, between the river and Alder Park, among the warehouses and new homes of the old timber yards.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chap" id="day" data-side="left" aria-labelledby="ch-day">
+        <div class="chap-inner">
+          <div class="chap-copy">
+            <h2 id="ch-day" data-split>Every floor steps toward the sun</h2>
+            <p data-reveal>Each storey shifts a little east or west of the one below. Terraces catch the morning on one side and the evening on the other, and no home sits wholly in another's shadow.</p>
+            <dl class="facts" data-reveal>
+              <div><dt>Residences</dt><dd data-count>43</dd></div>
+              <div><dt>Prices from</dt><dd data-fact="from" data-count>£380,000</dd></div>
+              <div><dt>Available now</dt><dd data-fact="available" data-count>23</dd></div>
+              <div><dt>Gardens and terraces</dt><dd data-count>2,100 m²</dd></div>
+              <div><dt>Completion</dt><dd>Q3 2028</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="chap" id="terraces" data-side="right" aria-labelledby="ch-terraces">
+        <div class="chap-inner">
+          <div class="chap-copy">
+            <h2 id="ch-terraces" data-split>A terrace you can actually sit out on</h2>
+            <p data-reveal>Terraces run 1.8 to 2.6 metres deep, edged with planters of grasses and small trees. There is room for a table for six and space to walk past it, and behind you the glass goes to the floor under 2.75 metre ceilings.</p>
+            <dl class="facts facts-3" data-reveal>
+              <div><dt>Terrace depth</dt><dd data-count>2.6 m</dd></div>
+              <div><dt>Ceiling height</dt><dd data-count>2.75 m</dd></div>
+              <div><dt>Glazing</dt><dd>Triple</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="chap" id="inside" data-side="left" aria-labelledby="ch-inside">
+        <div class="chap-inner">
+          <div class="chap-copy">
+            <h2 id="ch-inside" data-split>43 homes, lit from inside</h2>
+            <p data-reveal>Take the facade away and the building reads as a stack of homes. Larger homes face the garden to the south, studios and one bedrooms look north to the river, and two penthouses sit under the roof garden.</p>
+            <ul class="legend" id="legend" data-reveal></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="chap" id="one-home" data-side="left" aria-labelledby="ch-home">
+        <div class="chap-inner">
+          <div class="chap-copy">
+            <h2 id="ch-home" data-split>Residence 5.02, drawn from the slab up</h2>
+            <p data-reveal>A two bedroom home on Level 5 facing south-east: 92 m² inside and an 18 m² terrace. The living room and main bedroom share the long glass wall, and the second bedroom and shower room sit quietly behind.</p>
+            <div class="home-card" data-reveal data-vt-scope>
+              <p class="hc-top"><span class="hc-id" data-vt-id>5.02</span><span class="hc-price" id="hc-price"></span></p>
+              <div class="hc-actions">
+                <a class="btn btn-solid" href="unit.html?id=5.02">See the floor plan</a>
+                <a class="btn btn-glass" href="#book" data-enquire="5.02">Book a viewing</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chap" id="neighbourhood" data-side="left" aria-labelledby="hood-title">
+        <div class="chap-inner">
+          <div class="chap-copy">
+            <h2 id="hood-title" data-split>Between the park and the water</h2>
+            <p data-reveal>Alder Wharf is a quiet corner of former timber yards, now a neighbourhood of bakeries, studios and a Saturday market. The park is across the road, and the river path runs past the garden gate.</p>
+            <ul class="walk-list" data-reveal>
+              <li data-pin="0"><span class="walk-min">2<small>min</small></span><span><strong>Alder Park</strong> <span class="walk-desc">14 hectares of meadow, a boardwalk and the old walled rose garden.</span></span></li>
+              <li data-pin="1"><span class="walk-min">1<small>min</small></span><span><strong>Riverside cycle path</strong> <span class="walk-desc">A traffic-free route into the centre in 20 minutes.</span></span></li>
+              <li data-pin="2"><span class="walk-min">4<small>min</small></span><span><strong>Wharf Lane</strong> <span class="walk-desc">Cafés, a bakery, a bookshop and a natural wine bar.</span></span></li>
+              <li data-pin="3"><span class="walk-min">5<small>min</small></span><span><strong>Alder Primary School</strong> <span class="walk-desc">Rated outstanding, with a forest school in the park.</span></span></li>
+              <li data-pin="4"><span class="walk-min">6<small>min</small></span><span><strong>Mill Square market</strong> <span class="walk-desc">Growers and bakers every Saturday morning.</span></span></li>
+              <li data-pin="5"><span class="walk-min">7<small>min</small></span><span><strong>Northbank station</strong> <span class="walk-desc">Trains to the city in 12 minutes.</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="hood-band">
+      <div class="wrap mosaic">
+        <figure class="m-a">
+          <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=1200&q=75&auto=format&fit=crop" alt="A wooden boardwalk bridge leading into a green forest" width="1200" height="800" loading="lazy">
+          <figcaption>The Alder Park boardwalk</figcaption>
+        </figure>
+        <figure class="m-b">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=900&q=75&auto=format&fit=crop" alt="A light-filled café with plants, white chairs and a long counter" width="900" height="600" loading="lazy">
+          <figcaption>Coffee on Wharf Lane</figcaption>
+        </figure>
+        <figure class="m-c">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=75&auto=format&fit=crop" alt="Crates of fresh vegetables and fruit on a market stall" width="900" height="600" loading="lazy">
+          <figcaption>Saturday at Mill Square</figcaption>
+        </figure>
+        <figure class="m-d">
+          <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=900&q=75&auto=format&fit=crop" alt="A gravel path between flowering rose bushes in a walled garden" width="900" height="600" loading="lazy">
+          <figcaption>The walled rose garden</figcaption>
+        </figure>
+        <figure class="m-e">
+          <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=900&q=75&auto=format&fit=crop" alt="A white road bicycle leaning against a dark wall" width="900" height="600" loading="lazy">
+          <figcaption>The river route by bike</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section class="residences" id="residences" aria-labelledby="res-title">
+      <div class="wrap section-head">
+        <h2 id="res-title">Choose your floor</h2>
+        <p>Turn the model, pick a level and see every home on it: size, aspect, price and whether it is still available. The same homes are listed in the table below, and the two stay in step.</p>
+      </div>
+
+      <div class="wrap explorer">
+        <nav class="rail" aria-label="Choose a level">
+          <p class="rail-title" id="rail-title">Levels</p>
+          <ul class="rail-list" id="level-rail"></ul>
+        </nav>
+
+        <div class="stage" id="stage" data-time="day">
+          <div class="canvas-box"><canvas id="model-canvas" aria-hidden="true"></canvas></div>
+          <p class="sr-only">An interactive 3D model of the building. Each of the nine levels can be selected with the level buttons; the homes on the selected level appear in the panel beside the model and in the table below.</p>
+          <div class="stage-top">
+            <div class="seg" role="group" aria-label="Lighting">
+              <button type="button" class="seg-btn" data-time="day" aria-pressed="true">Day</button>
+              <button type="button" class="seg-btn" data-time="evening" aria-pressed="false">Evening</button>
+            </div>
+          </div>
+          <div class="stage-bottom">
+            <p class="stage-hint">Drag to turn the model. Select a floor to see its homes.</p>
+            <div class="cam-ctrl">
+              <button type="button" class="icon-btn" data-cam="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              <button type="button" class="icon-btn" data-cam="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <button type="button" class="icon-btn icon-btn-text" data-cam="reset">Reset view</button>
+            </div>
+          </div>
+          <div class="tip" id="tip" hidden></div>
+        </div>
+
+        <aside class="panel" id="panel" aria-labelledby="panel-title"></aside>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </div>
+
+      <div class="wrap listing" id="listing">
+        <div class="listing-head">
+          <h3>Every residence</h3>
+          <p id="result-count" class="result-count" aria-live="polite"></p>
+        </div>
+        <form class="filters" data-form="filters" aria-label="Filter residences">
+          <fieldset class="filter-beds">
+            <legend>Bedrooms</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="beds" value="any" checked><span>Any</span></label>
+              <label class="chip"><input type="radio" name="beds" value="0"><span>Studio</span></label>
+              <label class="chip"><input type="radio" name="beds" value="1"><span>1</span></label>
+              <label class="chip"><input type="radio" name="beds" value="2"><span>2</span></label>
+              <label class="chip"><input type="radio" name="beds" value="3"><span>3</span></label>
+              <label class="chip"><input type="radio" name="beds" value="4"><span>4</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="filter-pair">
+            <legend>Floors</legend>
+            <div class="pair">
+              <label class="sr-only" for="f-lmin">Lowest level</label>
+              <select id="f-lmin" name="lmin"><option value="1" selected>Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="9">Level 9</option></select>
+              <span aria-hidden="true">to</span>
+              <label class="sr-only" for="f-lmax">Highest level</label>
+              <select id="f-lmax" name="lmax"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option><option value="4">Level 4</option><option value="5">Level 5</option><option value="6">Level 6</option><option value="7">Level 7</option><option value="8">Level 8</option><option value="9" selected>Level 9</option></select>
+            </div>
+          </fieldset>
+          <fieldset class="filter-pair">
+            <legend>Price</legend>
+            <div class="pair">
+              <label class="sr-only" for="f-pmin">Minimum price</label>
+              <select id="f-pmin" name="pmin"><option value="">No minimum</option><option value="350000">£350k</option><option value="400000">£400k</option><option value="500000">£500k</option><option value="600000">£600k</option><option value="750000">£750k</option><option value="1000000">£1m</option><option value="1500000">£1.5m</option></select>
+              <span aria-hidden="true">to</span>
+              <label class="sr-only" for="f-pmax">Maximum price</label>
+              <select id="f-pmax" name="pmax"><option value="">No maximum</option><option value="350000">£350k</option><option value="400000">£400k</option><option value="500000">£500k</option><option value="600000">£600k</option><option value="750000">£750k</option><option value="1000000">£1m</option><option value="1500000">£1.5m</option></select>
+            </div>
+          </fieldset>
+          <div class="filter-field">
+            <label for="f-status">Availability</label>
+            <select id="f-status" name="status">
+              <option value="all">All residences</option>
+              <option value="available">Available only</option>
+              <option value="open">Available or reserved</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-line btn-small" id="clear-filters">Clear filters</button>
+        </form>
+        <div class="table-wrap">
+          <table class="units-table">
+            <caption class="sr-only">Residences at Terra Habitat with level, type, bedrooms, interior and outdoor area, orientation, price and availability. Column headers with buttons can be sorted.</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Shortlist</span></th>
+                <th scope="col"><button type="button" class="sort" data-sort="id">Residence</button></th>
+                <th scope="col"><button type="button" class="sort" data-sort="level">Level</button></th>
+                <th scope="col">Type</th>
+                <th scope="col"><button type="button" class="sort" data-sort="beds">Bedrooms</button></th>
+                <th scope="col"><button type="button" class="sort" data-sort="area">Interior</button></th>
+                <th scope="col"><button type="button" class="sort" data-sort="terrace">Outdoor</button></th>
+                <th scope="col">Orientation</th>
+                <th scope="col"><button type="button" class="sort" data-sort="price">Price</button></th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="sr-only">Details</span></th>
+              </tr>
+            </thead>
+            <tbody id="units-body"></tbody>
+          </table>
+          <p class="empty" id="empty" hidden>No residences match these filters. Try another bedroom count or show reserved homes too.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="amenities" id="amenities" aria-labelledby="am-title">
+      <div class="wrap amenities-grid">
+        <div class="amenities-intro">
+          <h2 id="am-title">Shared rooms that feel like part of your home</h2>
+          <p>The ground floor opens onto the garden: a lounge with long tables for working, a fitness studio and a concierge who knows your name. Up on the roof, residents share a kitchen garden with raised beds and a potting shed.</p>
+          <figure class="amenities-photo">
+            <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1400&q=75&auto=format&fit=crop" alt="A bright lounge with a sofa, timber shelving and hanging plants by a large window" width="1400" height="933" loading="lazy">
+            <figcaption>The residents' lounge opens onto the garden on the south side.</figcaption>
+          </figure>
+        </div>
+        <ul class="amenity-list">
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14M16 14c0-6 4-10 11-10 0 7-4 10-11 10zM16 18c0-5-3-8-9-8 0 6 3 8 9 8z"/></svg>
+            <h3>Residents' garden</h3>
+            <p>1,200 m² of lawn, orchard trees and a reflecting pool, closed to the street and planted for all four seasons.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h24M7 26v-7h18v7M10 19v-4M16 19v-6M22 19v-3M10 15c-2 0-3-1-3-3 2 0 3 1 3 3zM16 13c0-3 2-5 5-5 0 3-2 5-5 5zM22 16c0-2 1-3 3-3 0 2-1 3-3 3z"/></svg>
+            <h3>Roof kitchen garden</h3>
+            <p>Raised beds, a potting shed and irrigation fed by rainwater collected on the roof. Plots are shared by season.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22v-6a3 3 0 0 1 6 0v2h10v-2a3 3 0 0 1 6 0v6zM8 13V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4M7 22v4M25 22v4"/></svg>
+            <h3>Lounge and co-working</h3>
+            <p>Bookable meeting room, long work tables, fast fibre and a kitchen for hosting friends.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h4M25 16h4M7 11v10M11 9v14M21 9v14M25 11v10M11 16h10"/></svg>
+            <h3>Fitness studio</h3>
+            <p>Strength and cardio equipment with garden views, open from 5am. Weekly classes are included.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23h22M7 23a9 9 0 0 1 18 0M16 14v-3M13 11h6M4 27h24"/></svg>
+            <h3>Concierge</h3>
+            <p>Staffed seven days a week, with a chilled parcel room so food deliveries wait safely for you.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="21" r="5"/><circle cx="24" cy="21" r="5"/><path d="M8 21l5-9h8l3 9M13 12l3 9h-8M11 9h4M21 12l-1-3h3"/></svg>
+            <h3>Cycle store</h3>
+            <p>96 secure spaces, cargo bike bays and a repair stand, reached at ground level without stairs.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4v6M20 4v6M9 10h14v5a7 7 0 0 1-14 0zM16 22v6"/></svg>
+            <h3>Electric car charging</h3>
+            <p>Twelve parking bays with chargers and a car club with two shared electric cars for residents.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="6" ry="5"/><circle cx="8" cy="13" r="2.5"/><circle cx="13" cy="8" r="2.5"/><circle cx="19" cy="8" r="2.5"/><circle cx="24" cy="13" r="2.5"/></svg>
+            <h3>Dog-friendly</h3>
+            <p>A dog wash by the garden door and Alder Park two minutes away. Pets are welcome in every home.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="homes" id="homes" aria-labelledby="homes-title">
+      <div class="wrap section-head">
+        <h2 id="homes-title">Floor plans</h2>
+        <p>Studios to four-bedroom penthouses, all with ceilings of 2.75 metres, triple-glazed windows to the floor and a terrace you can actually sit out on. These are the four layouts most buyers ask about.</p>
+      </div>
+      <div class="wrap">
+        <div class="tabs" role="tablist" aria-label="Apartment types" id="type-tabs"></div>
+        <div id="type-panels"></div>
+      </div>
+    </section>
+
+    <section class="buying" id="buying" aria-labelledby="buy-title">
+      <div class="wrap buy-grid">
+        <div class="buy-copy">
+          <h2 id="buy-title">Buying off-plan, in plain numbers</h2>
+          <p>You reserve a home today with a £5,000 fee, which counts towards the price. The rest is paid in three stages, and the largest one is due only when you are handed the keys in summer 2028, usually with a mortgage arranged nearer the time.</p>
+          <ol class="steps">
+            <li><strong>Reserve</strong><span>Choose a home, pay the £5,000 reservation fee and the price is fixed.</span></li>
+            <li><strong>Exchange</strong><span>Within 28 days your solicitor exchanges contracts and you pay 10%.</span></li>
+            <li><strong>Topping out</strong><span>A further 10% when the frame reaches Level 9, expected spring 2027.</span></li>
+            <li><strong>Complete</strong><span>The final 80% on completion. You can visit with a snagging inspector first.</span></li>
+          </ol>
+        </div>
+        <div class="calc" id="calc">
+          <h3 class="calc-title">Payment calculator</h3>
+          <div id="calc-root"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="developer" id="developer" aria-labelledby="dev-title">
+      <div class="wrap dev-grid">
+        <div class="dev-copy">
+          <h2 id="dev-title">Built to last a century, not a sales cycle</h2>
+          <p>Terra Habitat is developed by Calder Moss, an independent, family-run builder of homes since 1998. We keep a stake in every building we finish and manage it ourselves, so the decisions we make on site are ones we live with for decades.</p>
+          <p>The building has a concrete frame made with 50% recycled cement replacement, air-source heat pumps, heat-recovery ventilation and solar panels on the roof. It is designed to run without gas.</p>
+        </div>
+        <dl class="team">
+          <div><dt>Developer</dt><dd>Calder Moss Homes</dd></div>
+          <div><dt>Architect</dt><dd>Studio Verel</dd></div>
+          <div><dt>Landscape</dt><dd>Field Office Landscape</dd></div>
+          <div><dt>Energy rating</dt><dd>EPC A, all-electric</dd></div>
+          <div><dt>Warranty</dt><dd>12-year structural warranty</dd></div>
+          <div><dt>Tenure</dt><dd>999-year lease, share of freehold</dd></div>
+        </dl>
+      </div>
+      <div class="wrap">
+        <h3 class="timeline-title">Where the build is today</h3>
+        <ol class="timeline">
+          <li class="done"><span class="tl-date">March 2025</span><span class="tl-name">Planning consent</span></li>
+          <li class="done"><span class="tl-date">June 2026</span><span class="tl-name">Groundworks and podium</span></li>
+          <li class="now"><span class="tl-date">December 2026</span><span class="tl-name">Frame rising, Level 3 cast</span></li>
+          <li><span class="tl-date">Spring 2027</span><span class="tl-name">Topping out at Level 9</span></li>
+          <li><span class="tl-date">Autumn 2027</span><span class="tl-name">Façade and gardens planted</span></li>
+          <li><span class="tl-date">Summer 2028</span><span class="tl-name">First homes handed over</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-title">
+      <div class="wrap book-grid">
+        <div class="book-copy">
+          <h2 id="book-title">Book a private viewing</h2>
+          <p>Visit the marketing suite on Wharf Lane to walk through a full-size show kitchen, handle the materials and see the light from each level on our large model. Or join us on a video call from wherever you are.</p>
+          <dl class="visit">
+            <div><dt>Marketing suite</dt><dd>2 Wharf Lane, Alder Wharf, London E14 9AW</dd></div>
+            <div><dt>Opening hours</dt><dd>Thursday to Monday, 10am to 6pm<br>Wednesday evenings by appointment</dd></div>
+            <div><dt>Call</dt><dd><a href="tel:+442079460518">020 7946 0518</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:sales@terrahabitat.homes">sales@terrahabitat.homes</a></dd></div>
+          </dl>
+        </div>
+        <form class="book-form" data-form="viewing" novalidate>
+          <div class="form-row two">
+            <div class="field"><label for="b-name">Full name</label><input id="b-name" name="name" autocomplete="name" required aria-describedby="b-name-err"><p class="field-err" id="b-name-err" hidden></p></div>
+            <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" autocomplete="email" required aria-describedby="b-email-err"><p class="field-err" id="b-email-err" hidden></p></div>
+          </div>
+          <div class="form-row two">
+            <div class="field"><label for="b-phone">Phone <span class="opt">(optional)</span></label><input id="b-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="b-phone-err"><p class="field-err" id="b-phone-err" hidden></p></div>
+            <div class="field"><label for="b-interest">Residences of interest <span class="opt">(optional)</span></label><input id="b-interest" name="interest" placeholder="For example 5.02, 6.02"></div>
+          </div>
+          <fieldset class="field">
+            <legend>How would you like to view?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="kind" value="suite" checked><span>At the marketing suite</span></label>
+              <label class="chip"><input type="radio" name="kind" value="video"><span>On a video call</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field slot-field" aria-describedby="b-day-err">
+            <legend>Choose a day</legend>
+            <div class="days" id="days"></div>
+            <p class="field-err" id="b-day-err" hidden></p>
+          </fieldset>
+          <fieldset class="field slot-field" aria-describedby="b-slot-err">
+            <legend>Choose a time <span class="opt" id="slot-day-label"></span></legend>
+            <div class="slots" id="slots"><p class="slots-empty">Pick a day first to see the free times.</p></div>
+            <p class="field-err" id="b-slot-err" hidden></p>
+          </fieldset>
+          <div class="field"><label for="b-msg">Anything we should know? <span class="opt">(optional)</span></label><textarea id="b-msg" name="message" rows="3"></textarea></div>
+          <label class="check"><input type="checkbox" name="updates"><span>Send me release news for the upper floors</span></label>
+          <div class="form-foot">
+            <button class="btn btn-solid" type="submit">Request a viewing</button>
+            <p class="form-note">We confirm every request within one working day.</p>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="form-done" id="form-done" role="status" tabindex="-1" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Terra Habitat, back to top">
+          <svg class="brand-mark" viewBox="0 0 40 32" aria-hidden="true"><rect x="2" y="24" width="34" height="4.5" rx="1"/><rect x="6" y="15.5" width="32" height="4.5" rx="1"/><rect x="3" y="7" width="27" height="4.5" rx="1" class="accent"/></svg>
+          <span class="brand-name">Terra Habitat</span>
+        </a>
+        <p>Terraced apartments and penthouses at Alder Wharf, developed by Calder Moss Homes.</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Visit</h2>
+        <p>2 Wharf Lane, Alder Wharf<br>London E14 9AW</p>
+        <p>Thursday to Monday, 10am to 6pm</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <ul class="footer-links">
+          <li><a href="tel:+442079460518">020 7946 0518</a></li>
+          <li><a href="mailto:sales@terrahabitat.homes">sales@terrahabitat.homes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="#residences">Residences</a></li>
+          <li><a href="#homes">Floor plans</a></li>
+          <li><a href="#neighbourhood">Neighbourhood</a></li>
+          <li><a href="shortlist.html">Your shortlist</a></li>
+          <li><a href="#book">Book a viewing</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>© 2026 Terra Habitat. Terra Habitat, Calder Moss Homes and Alder Wharf are fictional. The model and plans are illustrative.</p>
+      <p>Website by <a href="https://sifat.codes/">Sifat Ahmed</a></p>
+    </div>
+  </footer>
+</body>
+</html>

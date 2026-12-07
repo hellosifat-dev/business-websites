@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Fitness · Strength, boxing & conditioning club</title>
+<meta name="description" content="Pulse is a coached training club for strength, boxing and conditioning. Small classes, real programming, measurable results. Start with 7 free days.">
+<link rel="canonical" href="https://pulse-fitness.sifat.codes/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23e6ff00%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20text-anchor%3D%27middle%27%20font-family%3D%27Georgia%2Cserif%27%20font-size%3D%2738%27%20font-weight%3D%27700%27%20fill%3D%27%23000000%27%3EP%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pulse Fitness">
+<meta property="og:title" content="Pulse Fitness · Strength, boxing &amp; conditioning club">
+<meta property="og:description" content="Pulse is a coached training club for strength, boxing and conditioning. Small classes, real programming, measurable results. Start with 7 free days.">
+<meta property="og:url" content="https://pulse-fitness.sifat.codes/">
+<meta property="og:image" content="https://pulse-fitness.sifat.codes/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulse Fitness website preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pulse Fitness · Strength, boxing &amp; conditioning club">
+<meta name="twitter:description" content="Pulse is a coached training club for strength, boxing and conditioning. Small classes, real programming, measurable results. Start with 7 free days.">
+<meta name="twitter:image" content="https://pulse-fitness.sifat.codes/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ExerciseGym","name":"Pulse Fitness","url":"https://pulse-fitness.sifat.codes/","description":"Pulse is a coached training club for strength, boxing and conditioning. Small classes, real programming, measurable results. Start with 7 free days.","image":"https://pulse-fitness.sifat.codes/og.jpg"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,600..900;1,600..900&family=Sofia+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000;
+    --coal:#141414;
+    --iron:#232323;
+    --chalk:#F3F3EE;
+    --smoke:#9A9A94;
+    --volt:#E6FF00;
+    --line:rgba(243,243,238,.14);
+    --pad:clamp(18px,3.4vw,56px);
+    --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:112px;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{background:var(--black);color:var(--chalk);font-family:"Sofia Sans",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--volt);outline-offset:3px}
+  .skip{position:absolute;left:16px;top:16px;z-index:200;display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:4px;background:var(--volt);color:var(--black);font-weight:800;font-size:15px;transform:translateY(-200%);transition:transform .2s}
+  .skip:focus,.skip:focus-visible{transform:none;outline-color:var(--chalk)}
+  main:focus{outline:none}
+  .x{font-family:"Sofia Sans Extra Condensed",sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.005em;line-height:.84}
+  .wrap{padding:0 var(--pad)}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* grain */
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.12;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px;font-weight:800;font-size:15px;letter-spacing:.02em;
+    border-radius:4px;position:relative;overflow:hidden;isolation:isolate;transition:color .3s,transform .2s}
+  .btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+  .btn:hover svg{transform:translateX(4px)}
+  .btn:active{transform:scale(.97)}
+  .btn.volt{background:var(--volt);color:var(--black)}
+  .btn.volt::before{content:"";position:absolute;inset:0;background:var(--chalk);transform:translateY(101%);transition:transform .35s var(--ease);z-index:-1}
+  .btn.volt:hover::before{transform:none}
+  .btn.line{border:1.5px solid rgba(243,243,238,.4);color:var(--chalk)}
+  .btn.line::before{content:"";position:absolute;inset:0;background:var(--chalk);transform:translateY(101%);transition:transform .35s var(--ease);z-index:-1}
+  .btn.line:hover{color:var(--black)}
+  .btn.line:hover::before{transform:none}
+
+  /* NAV */
+  .nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 var(--pad);animation:drop .8s var(--ease) both}
+  @keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+  .logo{display:flex;align-items:center;gap:10px;font-size:34px;min-height:44px}
+  .logo svg{width:44px;height:28px}
+  .menu{display:flex;gap:6px;list-style:none;background:rgba(20,20,20,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:40px;padding:6px}
+  .menu a{display:block;padding:9px 18px;border-radius:30px;font-size:14px;font-weight:600;transition:background .25s,color .25s}
+  .menu a:hover{background:var(--chalk);color:var(--black)}
+  .nav .btn{height:48px;padding:0 20px;font-size:14px}
+  .burger{display:none;width:48px;height:48px;border-radius:50%;background:var(--volt);border:0;cursor:pointer;position:relative}
+  .burger i{position:absolute;left:14px;right:14px;height:2px;background:var(--black);transition:transform .3s}
+  .burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:27px;right:20px}
+  body.open .burger i:nth-child(1){transform:translateY(4px) rotate(45deg)}
+  body.open .burger i:nth-child(2){transform:translateY(-4px) rotate(-45deg);right:14px}
+  .sheet{position:fixed;inset:0;z-index:15;background:var(--black);padding:120px var(--pad) 40px;display:flex;flex-direction:column;gap:6px;
+    transform:translateY(-100%);transition:transform .5s var(--ease);visibility:hidden}
+  body.open .sheet{transform:none;visibility:visible}
+  body.open{overflow:hidden}
+  .sheet a{font-size:64px;border-bottom:1px solid var(--line);padding:8px 0}
+  .sheet a:hover{color:var(--volt)}
+
+  /* HERO */
+  .hero{position:relative;height:100vh;min-height:760px;max-height:1080px;overflow:hidden;background:var(--black)}
+  .hero-img{position:absolute;top:0;right:0;bottom:0;width:66%;animation:zoomIn 1.4s var(--ease) both}
+  .hero-img img{object-position:50% 40%;transform:translateY(var(--py,0))}
+  .hero-img::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(90deg,#000 0%,rgba(0,0,0,.65) 24%,rgba(0,0,0,0) 60%),
+    linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 38%)}
+  @keyframes zoomIn{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:none}}
+  .hero-in{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 156px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--chalk);margin-bottom:var(--s3);animation:up .8s var(--ease) .15s both}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--volt);box-shadow:0 0 0 0 rgba(230,255,0,.7);animation:ping 1.2s infinite}
+  @keyframes ping{70%{box-shadow:0 0 0 10px rgba(230,255,0,0)}100%{box-shadow:0 0 0 0 rgba(230,255,0,0)}}
+  .hero h1{font-size:clamp(96px,min(13.4vw,20vh),212px);margin-left:-.03em}
+  .hero h1 .l{display:block;overflow:hidden;padding:0 .08em .02em 0}
+  .hero h1 .l span{display:block;animation:rise .95s var(--ease) both}
+  .hero h1 .l:nth-child(2) span{animation-delay:.09s}
+  .hero h1 .l:nth-child(3) span{animation-delay:.18s;color:transparent;-webkit-text-stroke:2px var(--chalk)}
+  @keyframes rise{from{transform:translateY(102%) skewY(4deg)}to{transform:none}}
+  @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s4);margin-top:var(--s4)}
+  .hero-row p{max-width:40ch;font-size:18px;color:#D2D2CC;animation:up .8s var(--ease) .4s both}
+  .hero-row p b{color:var(--chalk);font-weight:700}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;animation:up .8s var(--ease) .5s both}
+
+  /* heart-rate widget */
+  .hr{position:absolute;z-index:4;right:var(--pad);top:150px;width:250px;background:rgba(20,20,20,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid var(--line);border-radius:14px;padding:16px 18px;animation:up .9s var(--ease) .6s both}
+  .hr-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--smoke)}
+  .hr-top svg{width:16px;height:16px;fill:var(--volt);animation:beat .8s infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+  .bpm{display:flex;align-items:baseline;gap:8px;margin:6px 0 10px}
+  .bpm b{font-size:68px;color:var(--volt)}
+  .bpm span{font-weight:700;font-size:14px;color:var(--smoke)}
+  .zones{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .zones i{height:6px;border-radius:3px;background:var(--iron)}
+  .zones i.on{background:var(--volt)}
+  .hr-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--smoke);margin-top:8px}
+
+  /* ECG trace */
+  .ecg{position:absolute;left:0;right:0;bottom:44px;height:84px;z-index:2;pointer-events:none}
+  .ecg svg{width:100%;height:100%}
+  .ecg .base{stroke:rgba(230,255,0,.16);stroke-width:2;fill:none}
+  .ecg .run{stroke:var(--volt);stroke-width:3;fill:none;stroke-dasharray:420 2600;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(230,255,0,.8));animation:trace 2.6s linear infinite}
+  @keyframes trace{from{stroke-dashoffset:3020}to{stroke-dashoffset:0}}
+
+  .scroll-cue{position:absolute;z-index:4;right:var(--pad);bottom:156px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--smoke);animation:up .8s var(--ease) .7s both}
+
+  /* TICKER */
+  .ticker{background:var(--volt);color:var(--black);overflow:hidden;transform:rotate(-1.6deg) scale(1.03);position:relative;z-index:2;border-top:2px solid var(--black);border-bottom:2px solid var(--black)}
+  .ticker.b{background:var(--black);color:var(--volt);transform:rotate(1.4deg) scale(1.03);margin:-14px 0 0;z-index:1;border-color:var(--volt)}
+  .ticker.b .track span{font-size:34px;padding:10px 14px 6px}
+  .tickers{position:relative;z-index:6;overflow:hidden;margin-top:-58px;padding:30px 0 24px}
+  .track{display:flex;width:max-content;animation:slide 26s linear infinite}
+  .ticker.b .track{animation-direction:reverse;animation-duration:34s}
+  .track span{display:flex;align-items:center;gap:28px;font-size:52px;padding:14px 14px 10px;white-space:nowrap}
+  .track svg{width:42px;height:24px;stroke:currentColor;fill:none;stroke-width:3}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* SECTION SHARED */
+  section{position:relative}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);margin-bottom:var(--s5)}
+  .head h2{font-size:clamp(64px,8.4vw,136px)}
+  .head p{max-width:40ch;color:#C9C9C3;font-size:17px}
+  .kicker{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--volt);margin-bottom:var(--s2)}
+  .kicker::before{content:"";width:28px;height:2px;background:var(--volt)}
+
+  /* PROGRAMS */
+  .programs{padding-top:var(--s6);padding-bottom:var(--s6)}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{position:relative;height:560px;border-radius:10px;overflow:hidden;background:var(--coal);isolation:isolate}
+  .card img{filter:grayscale(1) contrast(1.1);transition:filter .6s,transform 1s var(--ease)}
+  .card:hover img{filter:grayscale(0);transform:scale(1.06)}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92) 8%,rgba(0,0,0,.1) 55%);z-index:1}
+  .card-b{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px}
+  .card-b h3{font-size:58px;margin-bottom:10px}
+  .card-b p{font-size:15px;color:#D0D0CA;max-width:30ch}
+  .card-b .meta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px;border:1px solid rgba(243,243,238,.3)}
+  .card .tag{position:absolute;top:18px;left:18px;z-index:2;background:var(--black);color:var(--volt);font-weight:800;font-size:12px;padding:6px 10px;border-radius:4px}
+  .card .bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--volt);z-index:3;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .card:hover .bar{transform:none}
+
+  /* SCHEDULE */
+  .schedule{padding:var(--s6) 0;background:var(--coal);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .days{display:flex;gap:8px;margin-bottom:var(--s3);flex-wrap:wrap}
+  .day{background:transparent;border:1.5px solid var(--line);border-radius:30px;padding:10px 20px;font-weight:700;font-size:14px;cursor:pointer;transition:all .25s}
+  .day:hover{border-color:var(--chalk)}
+  .day.on{background:var(--volt);color:var(--black);border-color:var(--volt)}
+  .slots{border-top:1px solid var(--line)}
+  .slot{display:grid;grid-template-columns:130px 1.5fr 1fr 1fr 150px 130px;align-items:center;gap:16px;padding:18px 8px;border-bottom:1px solid var(--line);transition:background .25s,padding .3s;animation:up .5s var(--ease) both}
+  .slot:hover{background:var(--iron);padding-left:18px}
+  .slot .t{font-size:40px;line-height:1}
+  .slot .n{font-size:36px;line-height:1}
+  .slot .c,.slot .r{color:#C9C9C3;font-size:15px}
+  .slot .c b{display:block;color:var(--chalk);font-weight:700}
+  .int{display:flex;gap:4px;align-items:flex-end;height:22px}
+  .int i{width:8px;border-radius:2px;background:var(--iron)}
+  .int i:nth-child(1){height:30%}.int i:nth-child(2){height:50%}.int i:nth-child(3){height:70%}.int i:nth-child(4){height:85%}.int i:nth-child(5){height:100%}
+  .int i.on{background:var(--volt)}
+  .int-l{font-size:12px;color:var(--smoke);margin-top:4px}
+  .book{justify-self:end;height:42px;padding:0 18px;border-radius:4px;border:1.5px solid var(--chalk);background:transparent;font-weight:800;font-size:13px;cursor:pointer;transition:all .25s}
+  .book:hover{background:var(--chalk);color:var(--black)}
+  .book.full{border-color:var(--iron);color:var(--smoke)}
+  .book.done{background:var(--volt);border-color:var(--volt);color:var(--black)}
+
+  /* RESULTS */
+  .results{padding-top:var(--s6);padding-bottom:var(--s6)}
+  .res-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:14px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stat{background:var(--coal);border:1px solid var(--line);border-radius:10px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:250px;transition:border-color .3s,transform .3s var(--ease)}
+  .stat:hover{border-color:var(--volt);transform:translateY(-4px)}
+  .stat b{font-size:clamp(84px,8vw,128px);color:var(--volt);display:flex;align-items:baseline}
+  .stat b small{font-size:.45em;margin-left:4px}
+  .stat p{font-size:15px;color:#C9C9C3;max-width:28ch}
+  .stat p strong{color:var(--chalk);display:block;font-size:17px;margin-bottom:4px}
+  .story{position:relative;border-radius:10px;overflow:hidden;min-height:520px}
+  .story img{filter:grayscale(1) contrast(1.05)}
+  .story::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.95) 15%,rgba(0,0,0,0) 65%)}
+  .story-b{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:32px}
+  .story-b blockquote{font-size:clamp(40px,3.6vw,58px);line-height:.9;margin-bottom:20px}
+  .story-b .who{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:#C9C9C3}
+  .story-b .who b{color:var(--chalk);font-size:16px}
+  .delta{display:flex;gap:8px}
+  .delta span{background:var(--volt);color:var(--black);font-weight:800;font-size:13px;padding:6px 10px;border-radius:4px}
+
+  /* COACHES */
+  .coaches{padding:var(--s6) 0;background:var(--chalk);color:var(--black)}
+  .coaches .kicker{color:var(--black)}.coaches .kicker::before{background:var(--black)}
+  .coaches .head p{color:#3B3B38}
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .coach{position:relative}
+  .coach .ph{height:440px;border-radius:10px;overflow:hidden;position:relative;background:#ddd}
+  .coach img{filter:grayscale(1);transition:filter .5s,transform .9s var(--ease)}
+  .coach:hover img{filter:grayscale(0);transform:scale(1.05)}
+  .coach .ph .spec{position:absolute;left:12px;bottom:12px;background:var(--volt);color:var(--black);font-weight:800;font-size:12px;padding:6px 10px;border-radius:4px;transform:translateY(8px);opacity:.0;transition:all .35s var(--ease)}
+  .coach:hover .spec{opacity:1;transform:none}
+  .coach h3{font-size:44px;margin-top:16px}
+  .coach p{font-size:14px;color:#4A4A46;margin-top:4px}
+  .coach .yrs{position:absolute;top:12px;right:12px;width:62px;height:62px;border-radius:50%;background:var(--black);color:var(--chalk);display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.05;font-weight:700}
+  .coach .yrs b{display:block;font-size:22px;color:var(--volt);font-family:"Sofia Sans Extra Condensed";font-style:italic;font-weight:900}
+
+  /* PRICING */
+  .pricing{padding-top:var(--s6);padding-bottom:var(--s6)}
+  .bill{display:inline-flex;background:var(--coal);border:1px solid var(--line);border-radius:40px;padding:5px;margin-bottom:var(--s4)}
+  .bill button{border:0;background:transparent;padding:10px 20px;border-radius:30px;font-weight:700;font-size:14px;cursor:pointer;transition:all .25s}
+  .bill button.on{background:var(--chalk);color:var(--black)}
+  .bill em{font-style:normal;color:var(--volt);margin-left:6px}
+  .bill button.on em{color:#5B6300}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+  .plan{background:var(--coal);border:1px solid var(--line);border-radius:12px;padding:32px;display:flex;flex-direction:column;transition:transform .35s var(--ease),border-color .3s}
+  .plan:hover{transform:translateY(-6px);border-color:rgba(243,243,238,.4)}
+  .plan.hot{background:var(--volt);color:var(--black);border-color:var(--volt)}
+  .plan-top{display:flex;justify-content:space-between;align-items:center}
+  .plan h3{font-size:52px}
+  .badge{font-weight:800;font-size:12px;padding:6px 10px;border-radius:4px;background:var(--black);color:var(--volt)}
+  .price{display:flex;align-items:baseline;gap:6px;margin:22px 0 4px}
+  .price b{font-size:112px}
+  .price span{font-weight:700;color:var(--smoke)}
+  .plan.hot .price span{color:#3E4300}
+  .plan .note{font-size:14px;color:var(--smoke);min-height:21px}
+  .plan.hot .note{color:#3E4300}
+  .plan ul{list-style:none;margin:24px 0 32px;border-top:1px solid var(--line);flex:1}
+  .plan.hot ul{border-color:rgba(0,0,0,.18)}
+  .plan li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .plan.hot li{border-color:rgba(0,0,0,.18)}
+  .plan li svg{width:18px;height:18px;flex:none;margin-top:2px;stroke:var(--volt);fill:none;stroke-width:3}
+  .plan.hot li svg{stroke:var(--black)}
+  .plan li.off{color:#7A7A74}.plan li.off svg{stroke:#5E5E5A}
+  .plan .btn{justify-content:center;width:100%}
+  .plan.hot .btn{background:var(--black);color:var(--volt)}
+  .plan.hot .btn::before{background:var(--chalk)}
+  .plan.hot .btn:hover{color:var(--black)}
+
+  /* TRIAL */
+  .trial{position:relative;overflow:hidden;margin:0 var(--pad) var(--s6);border-radius:16px;min-height:560px;display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:var(--s4);padding:var(--s5)}
+  .trial > img{position:absolute;inset:0;z-index:0;filter:grayscale(1) brightness(.45);transform:scale(1.1) translateY(var(--py,0))}
+  .trial::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(110deg,rgba(0,0,0,.85) 20%,rgba(0,0,0,.2))}
+  .trial > *:not(img){position:relative;z-index:2}
+  .trial h2{font-size:clamp(84px,10vw,168px)}
+  .trial h2 span{color:var(--volt)}
+  .trial .sub{font-size:18px;color:#D2D2CC;max-width:42ch;margin-top:var(--s3)}
+  form.join{background:rgba(20,20,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:12px;padding:26px;display:grid;gap:12px}
+  form.join label{font-size:13px;font-weight:700;color:var(--smoke);display:grid;gap:6px}
+  form.join input,form.join select{height:52px;border-radius:6px;border:1.5px solid var(--line);background:var(--black);color:var(--chalk);padding:0 14px;font:inherit;font-size:15px;transition:border-color .25s}
+  form.join input:focus,form.join select:focus{outline:none;border-color:var(--volt)}
+  form.join .btn{justify-content:center;border:0;cursor:pointer;width:100%}
+  form.join small{font-size:12px;color:var(--smoke);text-align:center}
+  .ok{display:none;font-weight:700;color:var(--volt);text-align:center}
+  form.join.sent .ok{display:block}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:var(--s5) var(--pad) var(--s3)}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:var(--s4)}
+  .f-grid h2{font-size:13px;color:var(--smoke);font-weight:700;margin-bottom:12px}
+  .f-grid p,.f-grid a{font-size:15px;color:#D2D2CC;display:block;line-height:1.8}
+  .f-grid a:hover{color:var(--volt)}
+  .f-big{font-size:clamp(120px,24vw,380px);line-height:.8;margin:var(--s5) 0 var(--s3);color:var(--iron);white-space:nowrap;overflow:hidden;
+    background:linear-gradient(90deg,var(--iron) 0 40%,var(--volt) 50%,var(--iron) 60% 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 6s linear infinite}
+  @keyframes sheen{from{background-position:100% 0}to{background-position:-150% 0}}
+  .f-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--smoke);border-top:1px solid var(--line);padding-top:var(--s3)}
+  .f-bar nav{display:flex;gap:18px}
+  .f-bar a:hover{color:var(--volt)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+  /* RESPONSIVE */
+  @media (max-width:1180px){
+    .menu{display:none}
+    .burger{display:block;position:relative;z-index:30}
+    .logo{position:relative;z-index:30}
+    .nav > .btn{margin-left:auto;margin-right:12px}
+    body.open .nav > .btn{visibility:hidden}
+    .plan{padding:26px}
+    .plan h3{font-size:44px}
+    .price b{font-size:88px}
+    .badge{white-space:nowrap}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .team{grid-template-columns:repeat(2,1fr)}
+    .slot{grid-template-columns:110px 1.4fr 1fr 140px 120px}.slot .r{display:none}
+  }
+  @media (max-width:980px){
+    .hero-row{flex-direction:column;align-items:flex-start;gap:24px}
+    .plans{grid-template-columns:1fr}
+    .trial{grid-template-columns:1fr;align-items:start}
+    .f-grid{grid-template-columns:repeat(3,1fr)}
+    .f-grid > div:first-child{grid-column:1/-1}
+  }
+  @media (max-width:760px){
+    .nav{height:76px}
+    .nav > .btn{display:none}
+    .burger{display:block}
+    .logo{font-size:30px;position:relative;z-index:30}
+    .burger{position:relative;z-index:30}
+    .hero{height:100svh;min-height:680px;max-height:none}
+    .hero-img{width:100%;height:68%;bottom:auto}
+    .hero-img img{object-position:62% 40%}
+    .hero-img::after{background:linear-gradient(0deg,#000 2%,rgba(0,0,0,.25) 45%,rgba(0,0,0,.35) 100%)}
+    .hero-in{padding-bottom:40px}
+    .hero h1{font-size:25.5vw}
+    .hero h1 .l:nth-child(3) span{-webkit-text-stroke:1.5px var(--chalk)}
+    .eyebrow{margin-bottom:14px;font-size:13px}
+    .hero-row{flex-direction:column;align-items:flex-start;gap:20px;margin-top:20px}
+    .hero-row p{font-size:16px}
+    .ctas{width:100%}
+    .ctas .btn{flex:1;justify-content:center;padding:0 12px;height:54px;white-space:nowrap;font-size:14px;gap:8px}
+    .ctas .btn svg{width:16px;height:16px}
+    .hr{top:96px;right:var(--pad);width:150px;padding:10px 12px;border-radius:10px}
+    .bpm{margin:2px 0 6px}.bpm b{font-size:44px}
+    .hr-foot{display:none}
+    .ecg{bottom:auto;top:27%;height:70px}
+    .scroll-cue{display:none}
+    .track span{font-size:36px;gap:18px}
+    .head{flex-direction:column;align-items:flex-start;gap:var(--s2);margin-bottom:var(--s4)}
+    .head h2{font-size:17vw}
+    .programs{padding-top:var(--s6)}
+    .cards{grid-template-columns:1fr}
+    .card{height:420px}
+    .day{min-height:44px}
+    .book{height:44px}
+    .bill button{min-height:44px}
+    .slot{grid-template-columns:76px 1fr auto;row-gap:6px;padding:16px 4px}
+    .slot .t{font-size:30px}.slot .n{font-size:30px}
+    .slot .c{grid-column:2}.slot .lv{display:none}.slot .book{grid-row:1/3;grid-column:3}
+    .res-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{min-height:200px;padding:18px}
+    .stat b{font-size:64px}
+    .story{min-height:460px}
+    .team{grid-template-columns:1fr 1fr;gap:10px}
+    .coach .ph{height:240px}
+    .coach h3{font-size:32px}
+    .coach .yrs{width:58px;height:58px;font-size:12px}.coach .yrs b{font-size:19px}
+    .plans{grid-template-columns:1fr}
+    .trial{grid-template-columns:1fr;padding:var(--s4) 20px;margin:0 12px var(--s5)}
+    .trial h2{font-size:22vw}
+    .f-grid{grid-template-columns:1fr 1fr;row-gap:32px}
+    .f-grid > div:first-child,.f-grid > div:last-child{grid-column:1/-1}
+    .f-grid a{display:flex;align-items:center;min-height:44px;line-height:1.3}
+    .f-big{font-size:23vw}
+    .f-bar{flex-direction:column;align-items:flex-start;gap:4px}
+    .f-bar a{display:inline-flex;align-items:center;min-height:44px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav x-nav">
+  <a href="#top" class="logo x" aria-label="Pulse Fitness home">
+    <svg viewBox="0 0 44 28" fill="none" stroke="#E6FF00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h9l4-10 6 19 5-14 3 5h13"/></svg>
+    Pulse
+  </a>
+  <ul class="menu">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#coaches">Coaches</a></li>
+    <li><a href="#pricing">Membership</a></li>
+  </ul>
+  <a href="#trial" class="btn volt">Start free trial</a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Mobile">
+  <a class="x" href="#programs">Programs</a><a class="x" href="#schedule">Schedule</a><a class="x" href="#results">Results</a><a class="x" href="#coaches">Coaches</a><a class="x" href="#pricing">Membership</a>
+  <a href="#trial" class="btn volt" style="margin-top:24px;justify-content:center">Start 7 free days</a>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="top">
+    <div class="hero-img"><img srcset="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w, https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&amp;fit=crop&amp;w=2000&amp;q=80 2000w" sizes="(max-width: 760px) 100vw, 66vw" decoding="async" fetchpriority="high" src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=2000&q=80" alt="Athlete gripping a loaded barbell before a deadlift in a dark gym"></div>
+
+    <div class="ecg" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="base" id="ecgBase" d=""/>
+        <path class="run" id="ecgRun" d=""/>
+      </svg>
+    </div>
+
+    <aside class="hr" aria-label="Live class heart rate">
+      <div class="hr-top"><span>Class average</span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg></div>
+      <div class="bpm"><b class="x tnum" id="bpm">152</b><span>BPM</span></div>
+      <div class="zones" id="zones"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      <div class="hr-foot"><span>Zone 4, threshold</span><span>Engine 45</span></div>
+    </aside>
+
+    <div class="hero-in">
+      <div class="eyebrow"><span class="dot"></span>Now open 5:30 – 23:00 in Eastside, Brooklyn</div>
+      <h1 class="x">
+        <span class="l"><span>Built for</span></span>
+        <span class="l"><span>the last</span></span>
+        <span class="l"><span>rep.</span></span>
+      </h1>
+      <div class="hero-row">
+        <p>Coached strength, boxing and conditioning in classes capped at 14. <b>Every session is programmed, tracked and scaled to you.</b></p>
+        <div class="ctas">
+          <a href="#trial" class="btn volt">Claim 7 free days <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a>
+          <a href="#schedule" class="btn line">See the schedule</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tickers" aria-hidden="true">
+    <div class="ticker"><div class="track" id="t1"></div></div>
+    <div class="ticker b"><div class="track" id="t2"></div></div>
+  </div>
+
+  <!-- PROGRAMS -->
+  <section class="programs wrap" id="programs">
+    <div class="head">
+      <div><div class="kicker rv">Programs</div><h2 class="x rv">Pick your fight.</h2></div>
+      <p class="rv d1">Four disciplines, one coaching system. Mix them on any membership and your coach builds the week around your goal.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv">
+        <span class="tag">48 classes / week</span>
+        <img srcset="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&amp;fit=crop&amp;w=1000&amp;q=80 1000w, https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 91vw, 23vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=1000&q=80" alt="Lifter setting up a heavy barbell deadlift on rubber flooring">
+        <div class="card-b"><h3 class="x">Strength</h3><p>Barbell cycles in 6-week blocks. Squat, press, pull, tested every block.</p><div class="meta"><span class="chip">60 min</span><span class="chip">All levels</span></div></div>
+        <span class="bar"></span>
+      </article>
+      <article class="card rv d1">
+        <span class="tag">32 classes / week</span>
+        <img srcset="https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&amp;fit=crop&amp;w=1000&amp;q=80 1000w, https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 91vw, 23vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=1000&q=80" alt="Boxer throwing a punch at focus mitts held by a coach">
+        <div class="card-b"><h3 class="x">Boxing</h3><p>Pad work, footwork and bag rounds. Technique first, then the engine.</p><div class="meta"><span class="chip">50 min</span><span class="chip">Gloves provided</span></div></div>
+        <span class="bar"></span>
+      </article>
+      <article class="card rv d2">
+        <span class="tag">40 classes / week</span>
+        <img srcset="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80 1000w, https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 91vw, 23vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1000&q=80" alt="Athlete slamming battle ropes in an industrial gym">
+        <div class="card-b"><h3 class="x">Engine</h3><p>Ropes, sleds, rowers and bikes. Heart-rate zones on screen, live.</p><div class="meta"><span class="chip">45 min</span><span class="chip">HR tracked</span></div></div>
+        <span class="bar"></span>
+      </article>
+      <article class="card rv d3">
+        <span class="tag">24 classes / week</span>
+        <img srcset="https://images.unsplash.com/photo-1585152968992-d2b9444408cc?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1585152968992-d2b9444408cc?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1585152968992-d2b9444408cc?auto=format&amp;fit=crop&amp;w=1000&amp;q=80 1000w, https://images.unsplash.com/photo-1585152968992-d2b9444408cc?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 91vw, 23vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1585152968992-d2b9444408cc?auto=format&fit=crop&w=1000&q=80" alt="Coach spotting an athlete during a heavy dumbbell press">
+        <div class="card-b"><h3 class="x">Build</h3><p>Hypertrophy with a coach on every set. Grow muscle, not injuries.</p><div class="meta"><span class="chip">60 min</span><span class="chip">Intermediate</span></div></div>
+        <span class="bar"></span>
+      </article>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="schedule" id="schedule">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker rv">This week</div><h2 class="x rv">Class schedule.</h2></div>
+        <p class="rv d1">Book up to 7 days ahead in the app or right here. Spots open at 6:00 each morning and waitlists move automatically.</p>
+      </div>
+      <div class="days" role="tablist" id="days"></div>
+      <div class="slots" id="slots" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results wrap" id="results">
+    <div class="head">
+      <div><div class="kicker rv">Results</div><h2 class="x rv">Measured, not promised.</h2></div>
+      <p class="rv d1">Every member gets a body scan and strength test on day one and every 12 weeks. These are the averages across 2,140 members in 2025.</p>
+    </div>
+    <div class="res-grid">
+      <div class="stats">
+        <div class="stat rv"><b class="x tnum"><span data-count="31">31</span><small>%</small></b><p><strong>Stronger squat</strong>Average 1-rep max gain after the first two strength blocks.</p></div>
+        <div class="stat rv d1"><b class="x tnum"><span data-count="6.8" data-dec="1">6.8</span><small>kg</small></b><p><strong>Fat mass lost</strong>Average across members on a cut, measured over 12 weeks.</p></div>
+        <div class="stat rv d2"><b class="x tnum"><span data-count="94">94</span><small>%</small></b><p><strong>Still training</strong>Members who are still with us six months after their trial.</p></div>
+        <div class="stat rv d3"><b class="x tnum"><span data-count="4.2" data-dec="1">4.2</span><small>×</small></b><p><strong>Sessions a week</strong>The average member's habit by month three. Consistency wins.</p></div>
+      </div>
+      <figure class="story rv d1">
+        <img srcset="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 91vw, 45vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1200&q=80" alt="Member holding a barbell across her back before a squat">
+        <figcaption class="story-b">
+          <blockquote class="x">“I came for a free week. I stayed for the 100 kg squat.”</blockquote>
+          <div class="who"><span><b>Maya Ortiz</b><br>Member since 2023</span><div class="delta"><span>Squat 55 → 100 kg</span><span>−9 kg</span></div></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- COACHES -->
+  <section class="coaches" id="coaches">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker rv">The coaches</div><h2 class="x rv">Your corner.</h2></div>
+        <p class="rv d1">Eleven full-time coaches, no freelancers. Each one holds a national certification and coaches no more than 14 people at a time.</p>
+      </div>
+      <div class="team">
+        <article class="coach rv"><div class="ph"><img srcset="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 44vw, 23vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=800&q=80" alt="Coach Marcus Hale resting on a bench in the gym"><span class="yrs"><span><b>12</b>years</span></span><span class="spec">Powerlifting, 280 kg deadlift</span></div><h3 class="x">Marcus Hale</h3><p>Head of strength</p></article>
+        <article class="coach rv d1"><div class="ph"><img srcset="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 44vw, 23vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=800&q=80" alt="Coach Dani Okafor pressing a barbell overhead"><span class="yrs"><span><b>9</b>years</span></span><span class="spec">Olympic lifting, mobility</span></div><h3 class="x">Dani Okafor</h3><p>Barbell &amp; mobility lead</p></article>
+        <article class="coach rv d2"><div class="ph"><img srcset="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 44vw, 23vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=80" alt="Coach Rui Santos training with a kettlebell"><span class="yrs"><span><b>8</b>years</span></span><span class="spec">Amateur boxing champion</span></div><h3 class="x">Rui Santos</h3><p>Boxing &amp; engine</p></article>
+        <article class="coach rv d3"><div class="ph"><img srcset="https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w" sizes="(max-width: 760px) 44vw, 23vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=800&q=80" alt="Coach Lena Voss performing a dumbbell row on a bench"><span class="yrs"><span><b>7</b>years</span></span><span class="spec">Physique &amp; nutrition</span></div><h3 class="x">Lena Voss</h3><p>Build program lead</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing wrap" id="pricing">
+    <div class="head">
+      <div><div class="kicker rv">Membership</div><h2 class="x rv">Pick a plan. Cancel anytime.</h2></div>
+      <p class="rv d1">No joining fee, no contracts. Pause for up to 8 weeks a year. Every plan starts with 7 free days.</p>
+    </div>
+    <div class="bill" role="group" aria-label="Billing period"><button class="on" data-b="m">Monthly</button><button data-b="y">Yearly<em>2 months free</em></button></div>
+    <div class="plans">
+      <article class="plan rv">
+        <div class="plan-top"><h3 class="x">Open gym</h3></div>
+        <div class="price"><b class="x tnum" data-m="59" data-y="49">$59</b><span>/ month</span></div>
+        <div class="note" data-m="Billed monthly" data-y="$588 billed yearly">Billed monthly</div>
+        <ul>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Full gym floor, 5:30 – 23:00</li>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Day-one body scan &amp; strength test</li>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Lockers, towels, recovery room</li>
+          <li class="off"><svg viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg>Coached classes</li>
+          <li class="off"><svg viewBox="0 0 18 18"><path d="M4 4l10 10M14 4L4 14"/></svg>Personal programming</li>
+        </ul>
+        <a href="#trial" class="btn line">Try Open gym free</a>
+      </article>
+      <article class="plan hot rv d1">
+        <div class="plan-top"><h3 class="x">Unlimited</h3><span class="badge">Most picked</span></div>
+        <div class="price"><b class="x tnum" data-m="119" data-y="99">$119</b><span>/ month</span></div>
+        <div class="note" data-m="Billed monthly" data-y="$1,188 billed yearly">Billed monthly</div>
+        <ul>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Everything in Open gym</li>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Unlimited classes, all four programs</li>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Heart-rate strap &amp; live tracking</li>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>12-week progress reviews</li>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Bring a friend free, twice a month</li>
+        </ul>
+        <a href="#trial" class="btn volt">Start 7 free days <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a>
+      </article>
+      <article class="plan rv d2">
+        <div class="plan-top"><h3 class="x">Coached 1:1</h3></div>
+        <div class="price"><b class="x tnum" data-m="249" data-y="209">$249</b><span>/ month</span></div>
+        <div class="note" data-m="Billed monthly" data-y="$2,508 billed yearly">Billed monthly</div>
+        <ul>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Everything in Unlimited</li>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>4 private sessions a month</li>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Written program, updated weekly</li>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Nutrition plan &amp; check-ins</li>
+          <li><svg viewBox="0 0 18 18"><path d="M3 9.5l4 4 8-9"/></svg>Coach on chat, 7 days a week</li>
+        </ul>
+        <a href="#trial" class="btn line">Book a consult</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- TRIAL -->
+  <section class="trial" id="trial">
+    <img srcset="https://images.unsplash.com/photo-1623874514711-0f321325f318?auto=format&amp;fit=crop&amp;w=480&amp;q=80 480w, https://images.unsplash.com/photo-1623874514711-0f321325f318?auto=format&amp;fit=crop&amp;w=800&amp;q=80 800w, https://images.unsplash.com/photo-1623874514711-0f321325f318?auto=format&amp;fit=crop&amp;w=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1623874514711-0f321325f318?auto=format&amp;fit=crop&amp;w=1600&amp;q=80 1600w, https://images.unsplash.com/photo-1623874514711-0f321325f318?auto=format&amp;fit=crop&amp;w=2000&amp;q=80 2000w" sizes="(max-width: 760px) 100vw, 100vw" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1623874514711-0f321325f318?auto=format&fit=crop&w=2000&q=80" alt="" aria-hidden="true">
+    <div>
+      <div class="kicker">Free trial</div>
+      <h2 class="x">7 days.<br><span>On us.</span></h2>
+      <p class="sub">Unlimited classes, a body scan and a 20-minute intro with a coach. No card needed, no sales pitch at the end.</p>
+    </div>
+    <form class="join" id="join">
+      <label>First name<input type="text" name="name" placeholder="e.g. Maya" required autocomplete="given-name"></label>
+      <label>Email<input type="email" name="email" placeholder="you@email.com" required autocomplete="email"></label>
+      <label>I want to start with<select name="program" autocomplete="off"><option>Strength</option><option>Boxing</option><option>Engine</option><option>Build</option><option>Not sure yet</option></select></label>
+      <button class="btn volt" type="submit">Claim my 7 days <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 9h13M10 4l5 5-5 5"/></svg></button>
+      <p class="ok" role="status" aria-live="polite">Done. Check your inbox for your first booking link.</p>
+      <small>We reply within one hour, 6:00 – 22:00.</small>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="f-grid">
+    <div><a href="#top" class="logo x" aria-label="Pulse Fitness, back to top" style="font-size:40px;color:var(--chalk)"><svg viewBox="0 0 44 28" fill="none" stroke="#E6FF00" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="width:52px;height:32px"><path d="M2 15h9l4-10 6 19 5-14 3 5h13"/></svg>Pulse</a><p style="max-width:32ch;margin-top:12px">A coached training club for people who want to get measurably stronger.</p></div>
+    <div><h2>Club</h2><p>214 Kent Avenue<br>Brooklyn, NY 11249</p></div>
+    <div><h2>Hours</h2><p>Mon – Fri 5:30 – 23:00<br>Sat – Sun 7:00 – 20:00</p></div>
+    <div><h2>Contact</h2><a href="mailto:hello@pulse-fitness.club">hello@pulse-fitness.club</a><a href="tel:+15550193344">+1 (555) 019-3344</a><a href="mailto:hello@pulse-fitness.club?subject=Club%20tour">Book a club tour</a></div>
+  </div>
+  <div class="f-big x" aria-hidden="true">Pulse club</div>
+  <div class="f-bar"><span>© 2026 Pulse Fitness Club LLC</span><nav aria-label="Legal"><a href="mailto:hello@pulse-fitness.club?subject=Privacy%20policy">Privacy</a><a href="mailto:hello@pulse-fitness.club?subject=Membership%20terms">Terms</a><a href="mailto:careers@pulse-fitness.club">Careers</a></nav></div>
+</footer>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // menu
+  const burger = document.getElementById('burger');
+  const setMenu = o => { document.body.classList.toggle('open', o); burger.setAttribute('aria-expanded', String(o)); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('open')));
+  document.querySelectorAll('.sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('open')) { setMenu(false); burger.focus(); } });
+  addEventListener('resize', () => { if (innerWidth > 1180 && document.body.classList.contains('open')) setMenu(false); });
+
+  // ECG path
+  (() => {
+    let d = 'M0 70', x = 0;
+    while (x < 1440) {
+      d += ` L${x+70} 70 L${x+84} 62 L${x+96} 70 L${x+112} 70 L${x+120} 82 L${x+134} 8 L${x+148} 112 L${x+158} 70 L${x+186} 70 L${x+204} 56 L${x+224} 70 L${x+300} 70`;
+      x += 300;
+    }
+    document.getElementById('ecgBase').setAttribute('d', d);
+    document.getElementById('ecgRun').setAttribute('d', d);
+  })();
+
+  // live BPM
+  const bpm = document.getElementById('bpm'), zones = document.querySelectorAll('#zones i');
+  let v = 152;
+  if (!reduce) setInterval(() => {
+    v = Math.max(138, Math.min(171, v + Math.round((Math.random() - .45) * 6)));
+    bpm.textContent = v;
+    const z = v < 145 ? 3 : v < 165 ? 4 : 5;
+    zones.forEach((i, k) => i.classList.toggle('on', k < z));
+  }, 900);
+
+  // tickers
+  const glyph = '<svg viewBox="0 0 42 24"><path d="M0 13h10l4-9 6 17 5-12 3 4h14"/></svg>';
+  const fill = (id, words) => { const s = words.map(w => `<span class="x">${w}${glyph}</span>`).join(''); document.getElementById(id).innerHTML = s + s; };
+  fill('t1', ['Heavy Lower', 'Pad Rounds', 'Engine 45', 'Push Pull', 'Sled Day', 'Fight Camp', 'Olympic Lifts', 'Zone 2 Ride']);
+  fill('t2', ['7 days free', 'Classes capped at 14', 'Open 5:30 – 23:00', 'No contracts', 'Coach on every floor']);
+
+  // schedule
+  const C = { MH:'Marcus Hale', DO:'Dani Okafor', RS:'Rui Santos', LV:'Lena Voss', JB:'Jo Brandt' };
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const plan = {
+    Mon:[['06:00','Heavy Lower','MH','Rack room',4,9],['07:15','Engine 45','RS','Turf',5,2],['12:15','Pad Rounds','RS','Ring',3,0],['17:30','Build: Upper','LV','Floor B',3,6],['18:45','Fight Camp','RS','Ring',5,1],['20:00','Mobility Flow','DO','Studio',1,11]],
+    Tue:[['06:00','Olympic Lifts','DO','Platforms',4,5],['07:15','Sled Day','JB','Turf',5,0],['12:15','Engine 45','RS','Turf',4,7],['17:30','Heavy Upper','MH','Rack room',4,3],['18:45','Pad Rounds','RS','Ring',3,8],['20:00','Zone 2 Ride','JB','Bike bay',2,12]],
+    Wed:[['06:00','Push Pull','MH','Rack room',3,6],['07:15','Fight Camp','RS','Ring',5,1],['12:15','Build: Lower','LV','Floor B',4,4],['17:30','Engine 45','JB','Turf',5,0],['18:45','Olympic Lifts','DO','Platforms',4,3],['20:00','Mobility Flow','DO','Studio',1,10]],
+    Thu:[['06:00','Heavy Lower','MH','Rack room',4,7],['07:15','Pad Rounds','RS','Ring',3,5],['12:15','Sled Day','JB','Turf',5,2],['17:30','Build: Upper','LV','Floor B',3,0],['18:45','Engine 45','RS','Turf',5,4],['20:00','Zone 2 Ride','JB','Bike bay',2,9]],
+    Fri:[['06:00','Heavy Upper','MH','Rack room',4,3],['07:15','Engine 45','RS','Turf',5,6],['12:15','Pad Rounds','RS','Ring',3,4],['17:30','Fight Camp','RS','Ring',5,0],['18:45','Push Pull','DO','Rack room',3,8]],
+    Sat:[['08:00','Team Engine','JB','Turf',5,3],['09:15','Open Sparring','RS','Ring',4,6],['10:30','Strength Clinic','MH','Rack room',3,10],['12:00','Build: Full','LV','Floor B',3,5]],
+    Sun:[['09:00','Zone 2 Ride','JB','Bike bay',2,12],['10:15','Mobility Flow','DO','Studio',1,13],['11:30','Pad Rounds','RS','Ring',3,7]]
+  };
+  const lv = ['', 'Easy', 'Steady', 'Hard', 'Very hard', 'All out'];
+  const daysEl = document.getElementById('days'), slotsEl = document.getElementById('slots');
+  const today = days[(new Date().getDay() + 6) % 7];
+  const show = d => {
+    daysEl.querySelectorAll('.day').forEach(b => { const on = b.dataset.d === d; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    slotsEl.innerHTML = plan[d].map(([t, n, c, r, i, left], k) => `
+      <div class="slot" style="animation-delay:${k * 0.05}s">
+        <span class="t x tnum">${t}</span>
+        <span class="n x">${n}</span>
+        <span class="c"><b>${C[c]}</b>${left ? left + ' spots left' : 'Waitlist open'}</span>
+        <span class="r">${r}</span>
+        <span class="lv"><span class="int">${[1,2,3,4,5].map(q => `<i class="${q <= i ? 'on' : ''}"></i>`).join('')}</span><span class="int-l">${lv[i]}</span></span>
+        <button type="button" class="book ${left ? '' : 'full'}">${left ? 'Book spot' : 'Join waitlist'}</button>
+      </div>`).join('');
+  };
+  daysEl.innerHTML = days.map(d => `<button type="button" class="day" role="tab" aria-controls="slots" data-d="${d}">${d === today ? d + ', today' : d}</button>`).join('');
+  daysEl.addEventListener('click', e => { const b = e.target.closest('.day'); if (b) show(b.dataset.d); });
+  slotsEl.addEventListener('click', e => { const b = e.target.closest('.book'); if (!b) return;
+    if (b.classList.contains('full')) { b.textContent = 'On waitlist'; return; }
+    b.classList.add('done'); b.textContent = 'Booked'; });
+  show(today);
+
+  // billing toggle
+  document.querySelectorAll('.bill button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.bill button').forEach(b => b.classList.toggle('on', b === btn));
+    const k = btn.dataset.b;
+    document.querySelectorAll('.price b').forEach(b => b.textContent = '$' + b.dataset[k]);
+    document.querySelectorAll('.plan .note').forEach(n => n.textContent = n.dataset[k]);
+  }));
+
+  // form
+  document.getElementById('join').addEventListener('submit', e => { e.preventDefault(); const f = e.target, b = f.querySelector('button[type="submit"]'); f.classList.add('sent'); b.textContent = 'Claimed'; b.disabled = true; });
+
+  // counters
+  const count = el => {
+    if (el.dataset.done || reduce) return; el.dataset.done = 1;
+    const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), t0 = performance.now();
+    const tick = now => { const k = Math.min(1, (now - t0) / 1000), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = (end * e).toFixed(dec); if (k < 1) requestAnimationFrame(tick); else el.textContent = end.toFixed(dec); };
+    requestAnimationFrame(tick);
+  };
+
+  // reveal on scroll, with a safety reveal so nothing stays hidden
+  const rvs = document.querySelectorAll('.rv');
+  const reveal = el => { el.classList.add('in'); el.querySelectorAll('[data-count]').forEach(count); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  rvs.forEach(el => io.observe(el));
+  setTimeout(() => rvs.forEach(reveal), 1000);
+
+  // parallax
+  const heroImg = document.querySelector('.hero-img img'), trialImg = document.querySelector('.trial > img');
+  let tk = false;
+  const para = () => {
+    const y = scrollY; heroImg.style.setProperty('--py', (y * 0.25).toFixed(1) + 'px');
+    const r = trialImg.parentElement.getBoundingClientRect();
+    trialImg.style.setProperty('--py', (((r.top + r.height / 2) - innerHeight / 2) * -0.08).toFixed(1) + 'px');
+    tk = false;
+  };
+  if (!reduce) addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(para); } }, { passive: true });
+</script>
+</body>
+</html>

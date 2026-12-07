@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift cards | Ember &amp; Oak</title>
+<meta name="description" content="Give someone a night by the fire. Design an Ember &amp; Oak gift card, choose the amount, write a message and pick the day it arrives.">
+<link rel="canonical" href="https://ember-oak.sifat.codes/gift.html">
+<meta name="theme-color" content="#17120f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%2317120f%27%2F%3E%3Cpath%20d%3D%27M32%208c3%2010%2014%2015%2014%2028a14%2014%200%201%201-28%200c0-7%203.4-11%207.2-14.4.4%204.8%202.2%207.8%205.2%209.2C29.2%2022.2%2028.8%2014.2%2032%208z%27%20fill%3D%27%23e8672a%27%2F%3E%3Cpath%20d%3D%27M32%2032c3.2%204%206.4%206.6%206.4%2011.6a6.4%206.4%200%201%201-12.8%200c0-4%202.8-6.6%206.4-11.6z%27%20fill%3D%27%23ffc98a%27%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ember &amp; Oak">
+<meta property="og:title" content="Gift cards | Ember &amp; Oak">
+<meta property="og:description" content="Design a gift card, write a note and pick the day it lands in their inbox.">
+<meta property="og:url" content="https://ember-oak.sifat.codes/gift.html">
+<meta property="og:image" content="https://ember-oak.sifat.codes/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gift cards | Ember &amp; Oak">
+<meta name="twitter:description" content="Design a gift card, write a note and pick the day it lands in their inbox.">
+<meta name="twitter:image" content="https://ember-oak.sifat.codes/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Ember & Oak gift card","description":"A digital gift card for dinner, drinks or a Cellar Room evening at Ember & Oak.","brand":{"@type":"Brand","name":"Ember & Oak"},"offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":25,"highPrice":1000}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Archivo:wdth,wght@62..125,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="gift">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<!-- site-head -->
+<header class="site-head">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Ember and Oak, home">
+      <svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path class="flame-a" d="M16 3c1.5 5 7 7.5 7 14a7 7 0 11-14 0c0-3.4 1.7-5.5 3.6-7.2.2 2.4 1.1 3.9 2.6 4.6C14.6 10.6 14.4 6.6 16 3z" fill="#E8672A"/><path class="flame-b" d="M16 15c1.6 2 3.2 3.3 3.2 5.8a3.2 3.2 0 11-6.4 0c0-2 1.4-3.3 3.2-5.8z" fill="#FFC98A"/><path d="M5 31h22M9 34.5h14" stroke="#F0E4CE" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Ember &amp; Oak
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="menu.html" data-nav="menu">Menu</a></li>
+        <li><a href="story.html" data-nav="story">Our story</a></li>
+        <li><a href="gift.html" data-nav="gift">Gift cards</a></li>
+        <li><a href="book.html#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <div class="head-right">
+      <span class="open-now" data-open-now><i></i><span>Open tonight from 5pm</span></span>
+      <a href="book.html" class="btn btn-ember" data-nav="book">Book a table</a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <a class="dl" href="index.html" data-nav="home" style="--i:0">Home <small>Start here</small></a>
+  <a class="dl" href="menu.html" data-nav="menu" style="--i:1">Menu <small>30 dishes</small></a>
+  <a class="dl" href="story.html" data-nav="story" style="--i:2">Our story <small>Since 2019</small></a>
+  <a class="dl" href="gift.html" data-nav="gift" style="--i:3">Gift cards <small>From $25</small></a>
+  <a class="dl" href="book.html#visit" style="--i:4">Visit <small>Hours, map</small></a>
+  <p class="drawer-meta" data-open-now><span>Open tonight from 5pm</span></p>
+  <a href="book.html" class="btn btn-ember">Book a table</a>
+</div>
+<!-- /site-head -->
+
+<main id="main" tabindex="-1">
+<header class="page-hero">
+    <div class="wrap">
+      <p class="label" data-reveal="fade">Gift cards</p>
+      <h1 data-split style="margin-top:14px">Give someone a night by the fire</h1>
+      <p class="lede" data-reveal="fade" style="--delay:250ms">Pick a design, set an amount and write a few words. It arrives by email on the day you choose and works for anything on the menu for three years.</p>
+    </div>
+  </header>
+
+  <div class="wrap gift-wrap">
+    <div class="gift-stage">
+      <div class="gcard-scene">
+        <div class="gcard" id="gcard" data-design="ember" role="img" aria-label="Gift card preview">
+          <canvas class="embers-c" aria-hidden="true"></canvas>
+          <div class="gc-top"><span class="gc-logo"><svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 3c1.5 5 7 7.5 7 14a7 7 0 11-14 0c0-3.4 1.7-5.5 3.6-7.2.2 2.4 1.1 3.9 2.6 4.6C14.6 10.6 14.4 6.6 16 3z" fill="#E8672A"/><path d="M16 15c1.6 2 3.2 3.3 3.2 5.8a3.2 3.2 0 11-6.4 0c0-2 1.4-3.3 3.2-5.8z" fill="#FFC98A"/></svg>Ember &amp; Oak</span><span class="gc-chip"></span></div>
+          <div class="gc-amount num" id="gc-amount">$100</div>
+          <div class="gc-bottom">
+            <span class="gc-to">For<b id="gc-to">Someone special</b></span>
+            <span class="gc-msg" id="gc-msg">Dinner is on me.</span>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="gc-note">Move your pointer over the card to tilt it.</p>
+    </div>
+
+    <div>
+      <section class="gift-done" id="gift-done" role="status" aria-live="polite" tabindex="-1">
+        <h2>It is on its way</h2>
+        <p id="done-text"></p>
+        <p class="code" id="done-code"></p>
+        <div class="row" style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap">
+          <button type="button" class="btn btn-cream" id="gift-again">Send another</button>
+          <a class="btn btn-ghost" href="book.html">Book a table yourself</a>
+        </div>
+      </section>
+
+      <form class="gift-form" id="gift-form" data-form="form-gift" novalidate>
+        <fieldset class="gstep">
+          <legend><h2>1. Choose a design</h2></legend>
+          <div class="designs">
+            <label class="design-opt"><input type="radio" name="design" value="ember" checked><span class="sw ember"></span><span>Ember</span></label>
+            <label class="design-opt"><input type="radio" name="design" value="oak"><span class="sw oak"></span><span>Oak</span></label>
+            <label class="design-opt"><input type="radio" name="design" value="smoke"><span class="sw smoke"></span><span>Smoke</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="gstep">
+          <legend><h2>2. How much?</h2></legend>
+          <div class="amounts" id="amounts" role="group" aria-label="Preset amounts">
+            <button type="button" class="chip" data-amt="50" aria-pressed="false">$50</button>
+            <button type="button" class="chip" data-amt="100" aria-pressed="true">$100</button>
+            <button type="button" class="chip" data-amt="150" aria-pressed="false">$150</button>
+            <button type="button" class="chip" data-amt="250" aria-pressed="false">$250</button>
+          </div>
+          <div class="field">
+            <label for="g-custom">Or another amount, $25 to $1,000</label>
+            <div class="custom-amt"><div class="pre"><span aria-hidden="true">$</span><input class="input" id="g-custom" name="custom" type="number" inputmode="numeric" min="25" max="1000" step="5" placeholder="75" data-msg="Enter an amount, or pick one above." data-msg-range="Gift cards go from $25 to $1,000." aria-describedby="g-custom-err"></div></div>
+            <p class="err" id="g-custom-err"></p>
+          </div>
+          <p class="note" id="amt-note" style="margin-top:10px">About dinner for two with a bottle of wine.</p>
+        </fieldset>
+
+        <fieldset class="gstep">
+          <legend><h2>3. Who is it for?</h2></legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="g-to">Their name</label>
+              <input class="input" id="g-to" name="to" autocomplete="off" data-rules="required" maxlength="40" data-msg="Add their name for the front of the card." aria-describedby="g-to-err">
+              <p class="err" id="g-to-err"></p>
+            </div>
+            <div class="field">
+              <label for="g-from">From</label>
+              <input class="input" id="g-from" name="from" autocomplete="name" data-rules="required" maxlength="40" data-msg="Let them know who it is from." aria-describedby="g-from-err">
+              <p class="err" id="g-from-err"></p>
+            </div>
+            <div class="field full">
+              <label for="g-msg">A short message <span class="muted">(optional)</span></label>
+              <textarea class="input" id="g-msg" name="msg" maxlength="140" placeholder="Dinner is on me." aria-describedby="g-count"></textarea>
+              <p class="counter" id="g-count" aria-live="polite">140 characters left</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="gstep">
+          <legend><h2>4. Where and when?</h2></legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="g-email">Their email</label>
+              <input class="input" id="g-email" name="email" type="email" autocomplete="off" data-rules="required email" data-msg="We need an email to deliver the card." aria-describedby="g-email-err">
+              <p class="err" id="g-email-err"></p>
+            </div>
+            <div class="field">
+              <label for="g-date">Delivery day</label>
+              <input class="input" id="g-date" name="date" type="date" data-rules="required" data-msg="Pick the day it should arrive." aria-describedby="g-date-err">
+              <p class="err" id="g-date-err"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="book-submit">
+          <button type="submit" class="btn btn-ember" id="g-submit"><span id="g-submit-label">Send the gift card, $100</span></button>
+          <p class="note">This is a demo shop. No payment is taken and nothing is sent.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="sec gift-faq" aria-labelledby="h-gfaq">
+    <div class="wrap gift-faq-grid">
+      <div>
+        <p class="label">Questions</p>
+        <h2 id="h-gfaq" class="display" style="margin-top:14px" data-split>The small print, in large type</h2>
+      </div>
+      <div class="faq" id="gfaq"></div>
+    </div>
+  </section>
+</main>
+
+<!-- site-foot -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h2>Find us</h2>
+        <p>418 Foundry Lane<br>Portland, OR 97209</p>
+        <p class="muted" style="margin-top:12px">Inside the old Weller ironworks, entrance on Hearth Alley. Step-free from the alley.</p>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <ul class="hours-list">
+          <li data-days="1"><span>Monday</span><span>Closed</span></li>
+          <li data-days="2 3 4"><span>Tue to Thu</span><span>5pm to 11pm</span></li>
+          <li data-days="5 6"><span>Fri and Sat</span><span>5pm to 1am</span></li>
+          <li data-days="0"><span>Sunday</span><span>Noon to 9pm</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+15552847710">+1 (555) 284-7710</a></li>
+          <li><a href="mailto:table@emberandoak.co">table@emberandoak.co</a></li>
+          <li><a href="mailto:events@emberandoak.co">Private dining</a></li>
+          <li><a href="gift.html">Gift cards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>The Ember letter</h2>
+        <p>New dishes, winemaker dinners and the odd whole-hog night. Once a month.</p>
+        <form class="news-form" data-form="form-news" novalidate>
+          <div class="field">
+            <label class="sr-only" for="news-email">Email address</label>
+            <div class="news-row"><input id="news-email" name="email" type="email" autocomplete="email" placeholder="Your email" data-rules="required email" data-msg="Enter your email to subscribe." aria-describedby="news-err"><button type="submit">Subscribe</button></div>
+            <p class="err" id="news-err"></p>
+          </div>
+        </form>
+        <p class="form-ok" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">Ember &amp; Oak</div>
+    <div class="foot-bottom">
+      <span>© 2026 Ember &amp; Oak Hospitality</span>
+      <nav aria-label="Footer">
+        <a href="menu.html">Menu</a>
+        <a href="book.html#faq">FAQ</a>
+        <a href="mailto:jobs@emberandoak.co">Careers</a>
+        <a href="https://sifat.codes/">Website by Sifat Ahmed</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- /site-foot -->
+<script type="module" src="js/gift.js"></script>
+</body>
+</html>

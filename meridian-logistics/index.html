@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian | Global sea, air and road freight from Singapore</title>
+<meta name="description" content="Meridian moves sea, air and road freight for 4,200 shippers through 38 hubs, from Singapore and Chattogram to Rotterdam and Los Angeles. Track a shipment or request a quote.">
+<link rel="canonical" href="https://meridian-logistics.sifat.codes/">
+<meta name="theme-color" content="#02050b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1a2f'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23c9d8ee' stroke-width='4'/%3E%3Cellipse cx='32' cy='32' rx='8' ry='19' fill='none' stroke='%23ff6a2b' stroke-width='4'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meridian">
+<meta property="og:title" content="Meridian | Global freight, run like a timetable">
+<meta property="og:description" content="Sea, air and road freight through 38 hubs worldwide. Fly the network, follow one container from orbit to the quay, track a shipment or price a lane.">
+<meta property="og:url" content="https://meridian-logistics.sifat.codes/">
+<meta property="og:image" content="https://meridian-logistics.sifat.codes/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meridian | Global freight, run like a timetable">
+<meta name="twitter:description" content="Sea, air and road freight through 38 hubs worldwide. Fly the network on a live globe.">
+<meta name="twitter:image" content="https://meridian-logistics.sifat.codes/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="vendor/three.min.js">
+<link rel="modulepreload" href="film.js">
+<link rel="modulepreload" href="earth.js">
+<link rel="modulepreload" href="port.js">
+<script>
+(function () {
+  var d = document.documentElement, gl = false;
+  try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  d.classList.add('js');
+  if (!gl) d.classList.add('no-gl', 'static');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm', 'static');
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Meridian Logistics",
+  "alternateName": "Meridian",
+  "url": "https://meridian-logistics.sifat.codes/",
+  "image": "https://meridian-logistics.sifat.codes/og.jpg",
+  "description": "Global freight forwarder for sea, air and road freight, warehousing and customs brokerage, headquartered in Singapore.",
+  "email": "hello@meridianfreight.co",
+  "telephone": "+65 6555 0148",
+  "foundingDate": "2004",
+  "numberOfEmployees": { "@type": "QuantitativeValue", "value": 5400 },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "41 Telok Ayer Quay, #18-01",
+    "addressLocality": "Singapore",
+    "postalCode": "048420",
+    "addressCountry": "SG"
+  },
+  "areaServed": "Worldwide",
+  "knowsAbout": ["Ocean freight", "Air freight", "Road freight", "Warehousing", "Customs brokerage"],
+  "department": [
+    { "@type": "Organization", "name": "Meridian Bangladesh", "address": { "@type": "PostalAddress", "addressLocality": "Chattogram", "addressCountry": "BD" } },
+    { "@type": "Organization", "name": "Meridian Europe", "address": { "@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL" } }
+  ],
+  "contactPoint": [{ "@type": "ContactPoint", "contactType": "sales", "email": "quotes@meridianfreight.co", "telephone": "+65 6555 0148", "areaServed": "Worldwide", "availableLanguage": ["English", "Bengali", "Mandarin"] }]
+}
+</script>
+</head>
+<body class="page-home">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="curtain" data-curtain aria-hidden="true">
+  <div class="curtain-in">
+    <svg class="curtain-mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="3"/><ellipse class="curtain-orbit" cx="32" cy="32" rx="10.5" ry="25" fill="none" stroke="#ff6a2b" stroke-width="3"/><path d="M7 32h50" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>
+    <p class="curtain-word">Meridian</p>
+    <div class="curtain-bar"><i data-curtain-bar></i></div>
+    <p class="curtain-meta"><span data-curtain-step>Loading the engine</span><span data-curtain-pct>0%</span></p>
+  </div>
+</div>
+
+<div class="film" aria-hidden="true"><canvas data-film></canvas></div>
+<div class="film-haze" data-haze aria-hidden="true"></div>
+<div class="film-fallback" data-fallback aria-hidden="true"></div>
+<div class="film-fx" aria-hidden="true"></div>
+<div class="film-tags" data-tags aria-hidden="true"></div>
+<div class="hud" data-hud aria-hidden="true">
+  <ol class="hud-rail">
+    <li data-rail="01"><span>01</span>Orbit</li>
+    <li data-rail="02"><span>02</span>Network</li>
+    <li data-rail="03"><span>03</span>Hubs</li>
+    <li data-rail="04"><span>04</span>Chattogram</li>
+    <li data-rail="05"><span>05</span>Tracking</li>
+    <li data-rail="06"><span>06</span>Services</li>
+    <li data-rail="07"><span>07</span>Performance</li>
+    <li data-rail="08"><span>08</span>Industries</li>
+    <li data-rail="09"><span>09</span>Quote</li>
+    <li data-rail="10"><span>10</span>Careers</li>
+  </ol>
+  <p class="hud-read"><span>LAT <b data-hud="lat">06.00 N</b></span><span>LON <b data-hud="lon">088.00 E</b></span><span>ALT <b data-hud="alt">4,960 km</b></span><span>UTC <b data-hud="utc">00:00:00</b></span></p>
+</div>
+
+<header class="site-header" data-header>
+  <div class="bar">
+    <a class="brand" href="#top" aria-label="Meridian, back to top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="16" cy="16" rx="5.2" ry="12.5" fill="none" stroke="#ff6a2b" stroke-width="2.2"/><path d="M3.5 16h25" stroke="currentColor" stroke-width="1.6" opacity=".5"/></svg>
+      <span>Meridian</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="#network">Network</a>
+      <a href="#track">Track</a>
+      <a href="#services">Services</a>
+      <a href="#industries">Industries</a>
+      <a href="#careers">Careers</a>
+      <a class="btn btn-signal nav-cta" href="#quote">Get a quote</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>
+      <span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="ch ch-hero" id="top" data-shot="hero" data-chapter="01" data-hold-reveal aria-labelledby="hero-title">
+    <p class="sr-only">Behind this page an animated globe shows Meridian's hubs, the freight lanes between them and the ships and aircraft moving along them. Everything it shows is also written out in each section.</p>
+    <div class="hero-in">
+      <div class="hero-copy">
+        <p class="kicker"><span class="live-dot" aria-hidden="true"></span>Freight forwarding from Singapore to 140 countries</p>
+        <h1 id="hero-title" data-reveal>Global freight, run like a timetable.</h1>
+        <p class="lead" data-reveal>Meridian moves sea, air and road cargo for 4,200 shippers through 38 hubs, from Chattogram and Shanghai to Rotterdam and Los Angeles. One team owns your shipment from factory gate to signed delivery.</p>
+        <div class="hero-actions">
+          <a class="btn btn-signal" href="#quote" data-magnetic>Request a quote</a>
+          <a class="link-arrow" href="#network">Fly the network</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <form class="hero-track console" data-form="hero-track" novalidate>
+          <label for="hero-code">Track a shipment</label>
+          <div class="field-row">
+            <input id="hero-code" name="code" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="e.g. MRD-4827-1093" required>
+            <button class="btn btn-light" type="submit" data-magnetic>Track</button>
+          </div>
+          <p class="hint" id="hero-hint">Demo numbers: MRD-4827-1093 or MRD-7715-0042.</p>
+        </form>
+        <ul class="hero-proof">
+          <li><strong>24/7</strong> control tower in Singapore</li>
+          <li><strong>AEO</strong> certified customs broker in 11 countries</li>
+          <li><strong>IATA</strong> accredited cargo agent</li>
+        </ul>
+      </div>
+    </div>
+    <p class="scroll-cue" aria-hidden="true"><span></span>Scroll to fly the network</p>
+  </section>
+
+  <section class="ch ch-pin ch-network" id="network" data-shot="network" data-chapter="02" aria-labelledby="network-title">
+    <div class="pin">
+      <div class="panel-l">
+        <p class="eyebrow"><span>02</span>The network</p>
+        <h2 id="network-title" data-reveal>A network you can see from end to end.</h2>
+        <p class="section-intro" data-reveal>Twelve of our 38 hubs and the 21 lanes that join them, drawn from the live schedule. Every streak of light is a vessel, an aircraft or a train carrying Meridian cargo.</p>
+        <dl class="live">
+          <div><dt>Vessels under way</dt><dd data-live="sea">1,240</dd></div>
+          <div><dt>Flights in the air</dt><dd data-live="air">86</dd></div>
+          <div><dt>Trains on the rails</dt><dd data-live="land">14</dd></div>
+        </dl>
+        <ul class="legend" aria-label="Lane colours">
+          <li><span class="key key-sea" aria-hidden="true"></span>Sea</li>
+          <li><span class="key key-air" aria-hidden="true"></span>Air</li>
+          <li><span class="key key-land" aria-hidden="true"></span>Rail</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch-pin ch-region" id="asia" data-shot="asia" data-chapter="02" aria-labelledby="asia-title">
+    <div class="pin">
+      <div class="panel-l">
+        <p class="eyebrow">Asia-Pacific</p>
+        <h2 id="asia-title" data-reveal>Where most of it starts.</h2>
+        <p data-reveal>Six hubs from Mumbai to Sydney load two thirds of our volume: garments out of Chattogram, electronics out of Shanghai and Busan, and the Singapore control tower watching all of it, day and night.</p>
+        <ul class="hub-links">
+          <li><a href="hub.html?id=SIN"><span class="code">SIN</span><span data-vt-name>Singapore</span></a></li>
+          <li><a href="hub.html?id=CTG"><span class="code">CTG</span><span data-vt-name>Chattogram</span></a></li>
+          <li><a href="hub.html?id=SHA"><span class="code">SHA</span><span data-vt-name>Shanghai</span></a></li>
+          <li><a href="hub.html?id=PUS"><span class="code">PUS</span><span data-vt-name>Busan</span></a></li>
+          <li><a href="hub.html?id=NSA"><span class="code">NSA</span><span data-vt-name>Mumbai</span></a></li>
+          <li><a href="hub.html?id=SYD"><span class="code">SYD</span><span data-vt-name>Sydney</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch-pin ch-region" id="europe" data-shot="europe" data-chapter="02" aria-labelledby="europe-title">
+    <div class="pin">
+      <div class="panel-l">
+        <p class="eyebrow">Europe, the Gulf and Africa</p>
+        <h2 id="europe-title" data-reveal>Through Suez, around the Cape, into Rotterdam.</h2>
+        <p data-reveal>Rotterdam is where Asia's boxes come ashore for Europe. Jebel Ali turns sea freight into air freight in under a day, and Durban gives southern Africa a direct line to both.</p>
+        <ul class="hub-links">
+          <li><a href="hub.html?id=RTM"><span class="code">RTM</span><span data-vt-name>Rotterdam</span></a></li>
+          <li><a href="hub.html?id=JEA"><span class="code">JEA</span><span data-vt-name>Dubai</span></a></li>
+          <li><a href="hub.html?id=DUR"><span class="code">DUR</span><span data-vt-name>Durban</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch-pin ch-region" id="americas" data-shot="americas" data-chapter="02" aria-labelledby="americas-title">
+    <div class="pin">
+      <div class="panel-l">
+        <p class="eyebrow">The Americas</p>
+        <h2 id="americas-title" data-reveal>Two coasts, one rail line, one Brazilian gateway.</h2>
+        <p data-reveal>Transpacific boxes land in Los Angeles and ride our daily rail service to New York in five days. Santos takes the Atlantic loops from Rotterdam and Newark.</p>
+        <ul class="hub-links">
+          <li><a href="hub.html?id=LAX"><span class="code">LAX</span><span data-vt-name>Los Angeles</span></a></li>
+          <li><a href="hub.html?id=EWR"><span class="code">EWR</span><span data-vt-name>New York</span></a></li>
+          <li><a href="hub.html?id=SSZ"><span class="code">SSZ</span><span data-vt-name>Santos</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch-hubs" id="hubs" data-shot="explorer" data-chapter="03" aria-labelledby="hubs-title">
+    <div class="wrap">
+      <div class="col-l">
+        <p class="eyebrow"><span>03</span>Hubs</p>
+        <h2 id="hubs-title" data-reveal>Pick a hub. The planet turns to it.</h2>
+        <p class="section-intro">These are twelve of our 38 hubs. Pick one to see what it handles, the lanes it runs and how long they take door to port.</p>
+        <div class="hub-list" role="group" aria-label="Hubs" data-hub-list></div>
+        <div class="hub-detail panel" data-hub-detail aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch-pin ch-port" id="chattogram" data-shot="port" data-chapter="04" aria-labelledby="port-title">
+    <div class="pin">
+      <div class="beat beat-a panel-l" data-beat="-1,0.3">
+        <p class="eyebrow"><span>04</span>Chattogram</p>
+        <h2 id="port-title" data-reveal>One box, from orbit to the quay.</h2>
+        <p data-reveal>11,400 containers leave Bangladesh with Meridian every month. Follow one of them down.</p>
+      </div>
+      <div class="beat beat-b" data-beat="0.3,0.6">
+        <p class="stamp">Chattogram Port <span>Berth 7</span> <span>18:42 local</span></p>
+        <p class="beat-lead">Gated in at 16:10, scanned, sealed, cleared by customs at 17:55. Loading for Rotterdam tonight.</p>
+      </div>
+      <div class="beat beat-c panel" data-beat="0.6,2">
+        <p class="eyebrow">Container on the quay</p>
+        <h3 class="box-id">MRDU 482719 3</h3>
+        <dl class="box-specs">
+          <div><dt>Cargo</dt><dd>Knitted garments, 1,240 cartons</dd></div>
+          <div><dt>Gross weight</dt><dd>11,860 kg</dd></div>
+          <div><dt>Vessel</dt><dd>MV Selat Horizon, 041W</dd></div>
+          <div><dt>Bound for</dt><dd>Rotterdam, 29 days</dd></div>
+        </dl>
+        <a class="btn btn-signal" href="#track" data-follow="MRD-4827-1093" data-magnetic>Follow this box</a>
+      </div>
+      <p class="sr-only">The camera dives from orbit onto the container terminal at Chattogram at dusk, where a single navy Meridian container lands on the quay between orange ship-to-shore cranes, with a container ship berthed behind it.</p>
+    </div>
+  </section>
+
+  <section class="ch-track" id="track" aria-labelledby="track-title">
+    <div class="ch ch-pin" data-shot="track" data-chapter="05">
+      <div class="pin">
+        <div class="panel-l track-panel">
+          <p class="eyebrow"><span>05</span>Tracking</p>
+          <h2 id="track-title" data-reveal>Track a shipment.</h2>
+          <p class="section-intro">Every scan from booking to signature. Scroll and the camera flies the route with the box; the links are shareable, with the tracking number in the address bar.</p>
+          <form class="track-form" data-form="track" novalidate>
+            <label for="track-code">Tracking number</label>
+            <div class="field-row">
+              <input id="track-code" name="code" type="text" autocomplete="off" spellcheck="false" placeholder="MRD-0000-0000" required aria-describedby="track-error track-format">
+              <button class="btn btn-signal" type="submit" data-magnetic>Track</button>
+            </div>
+            <p class="hint" id="track-format">Format: MRD and two groups of four digits.</p>
+            <p class="field-error" id="track-error" role="alert"></p>
+            <div class="samples"><span>Demo numbers</span><span class="samples-list" data-demo-codes></span></div>
+          </form>
+          <div class="track-summary" data-track-summary aria-live="polite"></div>
+        </div>
+        <div class="scrub" data-scrub aria-hidden="true">
+          <div class="scrub-top"><span class="scrub-code" data-scrub-code>MRD-4827-1093</span><span class="scrub-state is-done" data-scrub-state>Logged</span></div>
+          <p class="scrub-title" data-scrub-title>Booking confirmed</p>
+          <p class="scrub-meta" data-scrub-meta>Chattogram, Bangladesh</p>
+          <div class="scrub-ruler">
+            <div class="scrub-ticks" data-scrub-ticks></div>
+            <i class="scrub-fill" data-scrub-fill></i>
+            <b class="scrub-now" data-scrub-now><span>Now</span></b>
+            <b class="scrub-head" data-scrub-head></b>
+          </div>
+          <p class="scrub-hint">Scroll to scrub the voyage</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap track-out" id="track-detail">
+      <div class="track-result panel" data-track-result tabindex="-1" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="ch ch-services" id="services" data-shot="services" data-chapter="06" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="col-l">
+        <p class="eyebrow"><span>06</span>Services</p>
+        <h2 id="services-title" data-reveal>Five ways to move it. One team that answers for it.</h2>
+        <p class="section-intro">Every booking gets a named lane coordinator who sees the shipment across modes, borders and warehouses, so you never chase three companies for one container. Pick a service and the globe shows where it runs.</p>
+        <div class="service-list">
+          <article class="service is-active" data-service="sea">
+            <img class="service-thumb" src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=320&h=320&q=70&auto=format&fit=crop" alt="Container ship under gantry cranes at a port" loading="lazy" width="160" height="160">
+            <div class="service-body">
+              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15h20l-2.5 5h-15z"/><path d="M5 15v-5h11v5"/><path d="M8 10V6h5v4"/><path d="M16 12h3v3"/></svg>Sea freight</h3>
+              <p>FCL and LCL on 14 carriers, with our own weekly consolidation boxes from 22 origin ports. Reefer, flat rack and garments-on-hanger equipment on request.</p>
+              <dl class="specs"><div><dt>Weekly sailings</dt><dd>340</dd></div><div><dt>LCL consolidations</dt><dd>46 a week</dd></div><div><dt>Ports served</dt><dd>180+</dd></div></dl>
+            </div>
+          </article>
+          <article class="service" data-service="air">
+            <img class="service-thumb" src="https://images.unsplash.com/photo-1542296332-2e4473faf563?w=320&h=320&q=70&auto=format&fit=crop" alt="Aircraft on the apron with ground handling vehicles" loading="lazy" width="160" height="160">
+            <div class="service-body">
+              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4.5c0-1 .7-2 1.5-2s1.5 1 1.5 2V9l8 4.5V16l-8-2.5V18l2.5 2v1.5L12 20.5l-4 1V20l2.5-2v-4.5l-8 2.5v-2.5l8-4.5z"/></svg>Air freight</h3>
+              <p>Consolidated and charter air from nine gateways, plus sea-air through Dubai and Singapore when a deadline allows a few extra days and the budget does not.</p>
+              <dl class="specs"><div><dt>Air gateways</dt><dd>9</dd></div><div><dt>Door to door</dt><dd>3 to 5 days</dd></div><div><dt>Sea-air saving</dt><dd>Up to 45%</dd></div></dl>
+            </div>
+          </article>
+          <article class="service" data-service="road">
+            <img class="service-thumb" src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=320&h=320&q=70&auto=format&fit=crop" alt="Truck on a highway through a mountain valley" loading="lazy" width="160" height="160">
+            <div class="service-body">
+              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2z"/><path d="M14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Road and rail</h3>
+              <p>FTL, LTL and cross-border trucking across ASEAN, the Gulf, Europe and North America, with intermodal rail inland from the ports and GPS on every trailer we dispatch.</p>
+              <dl class="specs"><div><dt>Trucks under contract</dt><dd>2,800</dd></div><div><dt>Border corridors</dt><dd>31</dd></div><div><dt>Rail ramps</dt><dd>14</dd></div></dl>
+            </div>
+          </article>
+          <article class="service" data-service="warehousing">
+            <img class="service-thumb" src="https://images.unsplash.com/photo-1553413077-190dd305871c?w=320&h=320&q=70&auto=format&fit=crop" alt="Long warehouse aisle with high racking" loading="lazy" width="160" height="160">
+            <div class="service-body">
+              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8"/><path d="M7 16h10"/></svg>Warehousing</h3>
+              <p>Bonded, ambient and temperature-controlled space with pick and pack, kitting, labelling and returns, all running on one warehouse system you can log into.</p>
+              <dl class="specs"><div><dt>Floor space</dt><dd>410,000 m²</dd></div><div><dt>Sites</dt><dd>27</dd></div><div><dt>GDP pharma sites</dt><dd>6</dd></div></dl>
+            </div>
+          </article>
+          <article class="service" data-service="customs">
+            <img class="service-thumb" src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=320&h=320&q=70&auto=format&fit=crop" alt="Trade documents and a calculator on a desk" loading="lazy" width="160" height="160">
+            <div class="service-body">
+              <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 13l2 2 4-4"/></svg>Customs brokerage</h3>
+              <p>Licensed brokers in 24 countries file entries, classify tariffs and prepare free-trade certificates of origin, so goods are cleared before the ship berths.</p>
+              <dl class="specs"><div><dt>Entries a year</dt><dd>380,000</dd></div><div><dt>Median clearance</dt><dd>6.2 hours</dd></div><div><dt>AEO countries</dt><dd>11</dd></div></dl>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch-perf" id="performance" data-shot="perf" data-chapter="07" aria-labelledby="performance-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>07</span>Performance</p>
+        <h2 id="performance-title" data-reveal>Numbers that matter to a supply chain.</h2>
+        <p>We publish the figures our customers hold us to. Audited every quarter, measured against the arrival time we quoted, not the one we revised.</p>
+      </div>
+      <div class="stats">
+        <div class="stat stat-lead">
+          <p class="stat-num"><span data-count>98.6</span><small>%</small></p>
+          <p class="stat-label">On-time arrival, within 24 hours of the quoted ETA, rolling 12 months to November 2026</p>
+          <figure class="ontime" aria-labelledby="ontime-cap">
+            <figcaption id="ontime-cap">On-time arrival by quarter, scale starts at 96%</figcaption>
+            <ol class="bars">
+              <li style="--v:.32"><span class="bar-fill"></span><span class="bar-val">96.8</span><span class="bar-q">Q1 25</span></li>
+              <li style="--v:.44"><span class="bar-fill"></span><span class="bar-val">97.4</span><span class="bar-q">Q2 25</span></li>
+              <li style="--v:.58"><span class="bar-fill"></span><span class="bar-val">97.9</span><span class="bar-q">Q3 25</span></li>
+              <li style="--v:.64"><span class="bar-fill"></span><span class="bar-val">98.1</span><span class="bar-q">Q4 25</span></li>
+              <li style="--v:.72"><span class="bar-fill"></span><span class="bar-val">98.3</span><span class="bar-q">Q1 26</span></li>
+              <li style="--v:.80"><span class="bar-fill"></span><span class="bar-val">98.5</span><span class="bar-q">Q2 26</span></li>
+              <li style="--v:.86" class="is-now"><span class="bar-fill"></span><span class="bar-val">98.6</span><span class="bar-q">Q3 26</span></li>
+            </ol>
+          </figure>
+        </div>
+        <div class="stat">
+          <p class="stat-num"><span data-count>2.4</span><small>M TEU</small></p>
+          <p class="stat-label">Ocean volume handled in 2025, up 11% on the year before</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num"><span data-count>6.2</span><small>hours</small></p>
+          <p class="stat-label">Median import clearance across our customs desks</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num"><span data-count>38</span><small>hubs</small></p>
+          <p class="stat-label">In 26 countries, with agents covering 140 more</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num"><span data-count>0.07</span><small>%</small></p>
+          <p class="stat-label">Claims ratio by shipment value, a third of the industry average</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch-industries" id="industries" data-shot="industries" data-chapter="08" aria-labelledby="industries-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>08</span>Industries</p>
+        <h2 id="industries-title" data-reveal>Industries and solutions, built around the cargo.</h2>
+        <p>Each sector desk has its own specialists, equipment and paperwork playbooks, so a pallet of vaccines never gets treated like a pallet of T-shirts.</p>
+      </div>
+      <ul class="industry-grid">
+        <li class="industry">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></svg>
+          <h3>Apparel and textiles</h3>
+          <p>Vendor consolidation in Chattogram and Dhaka for more than 60 brands, with garments-on-hanger containers that arrive ready for the shop floor.</p>
+          <p class="industry-fig"><strong>11,400 TEU</strong> a month out of Bangladesh</p>
+        </li>
+        <li class="industry">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>
+          <h3>Electronics and high tech</h3>
+          <p>High-value secure air with sealed units, escorted handovers and a live temperature, shock and light log for every consignment.</p>
+          <p class="industry-fig"><strong>Zero</strong> losses on secure air since 2021</p>
+        </li>
+        <li class="industry">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/></svg>
+          <h3>Healthcare and pharma</h3>
+          <p>GDP-certified cold chain at 2 to 8 °C and 15 to 25 °C through Singapore, Dubai and Rotterdam, with qualified packaging and lane risk assessments.</p>
+          <p class="industry-fig"><strong>99.9%</strong> of shipments within temperature range</p>
+        </li>
+        <li class="industry">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3.5v6M12 14.5v6M3.5 12h6M14.5 12h6"/></svg>
+          <h3>Automotive and industrial</h3>
+          <p>Sequenced inbound parts for assembly lines, plus out-of-gauge machinery moved on flat racks, breakbulk and heavy-lift charters.</p>
+          <p class="industry-fig"><strong>4 hour</strong> delivery windows to 19 plants</p>
+        </li>
+        <li class="industry">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <h3>Retail and e-commerce</h3>
+          <p>Bonded fulfilment close to your customers, duty paid at the point of sale, and last-mile partners for parcels in 30 markets.</p>
+          <p class="industry-fig"><strong>Same day</strong> dispatch on orders before 2 pm</p>
+        </li>
+        <li class="industry">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+          <h3>Energy and projects</h3>
+          <p>Route surveys, permits, charters and site delivery for turbines, transformers and modules, managed by one project engineer from start to finish.</p>
+          <p class="industry-fig"><strong>140 t</strong> heaviest single lift in 2026</p>
+        </li>
+      </ul>
+      <figure class="testimonial">
+        <blockquote>
+          <p>Meridian moved our spring collection from fourteen factories around Chattogram to nine distribution centres in Europe, and not one launch date slipped. When a vessel was delayed in Colombo, they had the cargo on the Dubai sea-air service before we had even heard about it.</p>
+        </blockquote>
+        <figcaption><strong>Nadia Rahman</strong><span>Head of logistics, Loomfield Apparel</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ch ch-quote" id="quote" data-shot="quote" data-chapter="09" aria-labelledby="quote-title">
+    <div class="wrap quote-layout">
+      <div class="quote-side">
+        <div class="quote-sticky">
+          <p class="eyebrow"><span>09</span>Quote</p>
+          <h2 id="quote-title" data-reveal>Price a shipment before you call anyone.</h2>
+          <p class="section-intro">The estimate uses the same lanes, transit times and rate bands our desks quote from. Change the hubs and the lane lights up on the globe. A lane specialist confirms firm rates within two business hours.</p>
+          <p class="lane-readout" data-lane-readout aria-hidden="true"></p>
+        </div>
+      </div>
+      <div class="quote-grid">
+        <form class="calc panel" data-form="calc" novalidate>
+          <h3 class="calc-title">Your shipment</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="c-origin">Origin hub</label>
+              <select id="c-origin" name="origin"></select>
+            </div>
+            <div class="field">
+              <label for="c-dest">Destination hub</label>
+              <select id="c-dest" name="destination"></select>
+            </div>
+          </div>
+          <fieldset class="field modes">
+            <legend>Mode</legend>
+            <div class="seg seg-3">
+              <label><input type="radio" name="mode" value="sea" checked><span>Sea</span></label>
+              <label><input type="radio" name="mode" value="air"><span>Air</span></label>
+              <label><input type="radio" name="mode" value="road"><span>Road</span></label>
+            </div>
+          </fieldset>
+          <div class="grid-2">
+            <div class="field">
+              <label for="c-weight">Total gross weight (kg)</label>
+              <input id="c-weight" name="weight" type="number" min="1" step="any" inputmode="decimal" value="11860" aria-describedby="c-weight-msg">
+              <p class="field-msg" id="c-weight-msg"></p>
+            </div>
+            <div class="field">
+              <label for="c-pieces">Pieces (pallets or cartons)</label>
+              <input id="c-pieces" name="pieces" type="number" min="1" step="1" inputmode="numeric" value="20" aria-describedby="c-pieces-msg">
+              <p class="field-msg" id="c-pieces-msg"></p>
+            </div>
+          </div>
+          <fieldset class="field dims">
+            <legend>Size of each piece (cm)</legend>
+            <div class="grid-3">
+              <div class="field">
+                <label for="c-length">Length</label>
+                <input id="c-length" name="length" type="number" min="1" step="any" inputmode="decimal" value="120" aria-describedby="c-length-msg">
+                <p class="field-msg" id="c-length-msg"></p>
+              </div>
+              <div class="field">
+                <label for="c-width">Width</label>
+                <input id="c-width" name="width" type="number" min="1" step="any" inputmode="decimal" value="100" aria-describedby="c-width-msg">
+                <p class="field-msg" id="c-width-msg"></p>
+              </div>
+              <div class="field">
+                <label for="c-height">Height</label>
+                <input id="c-height" name="height" type="number" min="1" step="any" inputmode="decimal" value="160" aria-describedby="c-height-msg">
+                <p class="field-msg" id="c-height-msg"></p>
+              </div>
+            </div>
+          </fieldset>
+          <button class="btn btn-light" type="submit" data-magnetic>Update estimate</button>
+        </form>
+
+        <div class="estimate panel">
+          <div class="calc-result" data-calc-result aria-live="polite"></div>
+          <form class="request" data-form="quote" novalidate>
+            <h3 class="calc-title">Request this quote</h3>
+            <p class="req-note">We will price exactly the shipment shown above.</p>
+            <p class="field-msg" id="req-summary-msg" role="alert"></p>
+            <div class="grid-2">
+              <div class="field">
+                <label for="r-name">Your name</label>
+                <input id="r-name" name="name" autocomplete="name" aria-describedby="r-name-msg">
+                <p class="field-msg" id="r-name-msg"></p>
+              </div>
+              <div class="field">
+                <label for="r-company">Company</label>
+                <input id="r-company" name="company" autocomplete="organization" aria-describedby="r-company-msg">
+                <p class="field-msg" id="r-company-msg"></p>
+              </div>
+              <div class="field">
+                <label for="r-email">Work email</label>
+                <input id="r-email" name="email" type="email" autocomplete="email" aria-describedby="r-email-msg">
+                <p class="field-msg" id="r-email-msg"></p>
+              </div>
+              <div class="field">
+                <label for="r-phone">Phone <span class="opt">(optional)</span></label>
+                <input id="r-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="r-phone-msg">
+                <p class="field-msg" id="r-phone-msg"></p>
+              </div>
+              <div class="field">
+                <label for="r-ready">Cargo ready date</label>
+                <input id="r-ready" name="ready" type="date" aria-describedby="r-ready-msg">
+                <p class="field-msg" id="r-ready-msg"></p>
+              </div>
+              <div class="field">
+                <label for="r-notes">Notes <span class="opt">(optional)</span></label>
+                <input id="r-notes" name="notes" placeholder="Hazardous, temperature, Incoterms">
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn-signal" type="submit" data-magnetic>Request this quote</button>
+              <p>Rather talk? Call <a href="tel:+6565550148">+65 6555 0148</a>, open 24 hours.</p>
+            </div>
+          </form>
+          <div class="quote-done" data-quote-done tabindex="-1" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch ch-careers" id="careers" data-shot="careers" data-chapter="10" aria-labelledby="careers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><span>10</span>Careers</p>
+        <h2 id="careers-title" data-reveal>Careers at Meridian.</h2>
+        <p>5,400 people in 26 countries, and most of our hub managers started on an operations desk. Filter the open roles by team, location or contract type.</p>
+      </div>
+      <form class="job-filters panel" data-form="jobs" role="search" aria-label="Filter open roles">
+        <div class="field">
+          <label for="j-q">Keyword</label>
+          <input id="j-q" name="q" type="search" placeholder="Customs, engineer, graduate">
+        </div>
+        <div class="field">
+          <label for="j-team">Team</label>
+          <select id="j-team" name="team"></select>
+        </div>
+        <div class="field">
+          <label for="j-hub">Location</label>
+          <select id="j-hub" name="hub"></select>
+        </div>
+        <div class="field">
+          <label for="j-type">Contract</label>
+          <select id="j-type" name="type"></select>
+        </div>
+        <button class="btn btn-outline" type="reset">Clear</button>
+      </form>
+      <p class="jobs-count" data-jobs-count role="status"></p>
+      <ul class="jobs" data-jobs></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Meridian, back to top">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="16" cy="16" rx="5.2" ry="12.5" fill="none" stroke="#ff6a2b" stroke-width="2.2"/><path d="M3.5 16h25" stroke="currentColor" stroke-width="1.6" opacity=".5"/></svg>
+          <span>Meridian</span>
+        </a>
+        <p>Sea, air and road freight, warehousing and customs brokerage. Independent and family-owned since 2004.</p>
+      </div>
+      <nav class="foot-col" aria-label="Services">
+        <h2>Services</h2>
+        <a href="#services">Sea freight</a>
+        <a href="#services">Air freight</a>
+        <a href="#services">Road and rail</a>
+        <a href="#services">Warehousing</a>
+        <a href="#services">Customs brokerage</a>
+      </nav>
+      <nav class="foot-col" aria-label="Company">
+        <h2>Company</h2>
+        <a href="#network">Network</a>
+        <a href="#performance">Performance</a>
+        <a href="#industries">Industries</a>
+        <a href="#track">Track a shipment</a>
+        <a href="#quote">Request a quote</a>
+        <a href="#careers">Careers</a>
+      </nav>
+      <nav class="foot-col" aria-label="Hubs">
+        <h2>Hubs</h2>
+        <a href="hub.html?id=SIN"><span data-vt-name>Singapore</span></a>
+        <a href="hub.html?id=CTG"><span data-vt-name>Chattogram</span></a>
+        <a href="hub.html?id=SHA"><span data-vt-name>Shanghai</span></a>
+        <a href="hub.html?id=RTM"><span data-vt-name>Rotterdam</span></a>
+        <a href="hub.html?id=LAX"><span data-vt-name>Los Angeles</span></a>
+      </nav>
+      <div class="foot-col">
+        <h2>Headquarters</h2>
+        <address>Meridian Logistics Pte. Ltd.<br>41 Telok Ayer Quay, #18-01<br>Singapore 048420</address>
+        <a href="tel:+6565550148">+65 6555 0148</a>
+        <a href="mailto:hello@meridianfreight.co">hello@meridianfreight.co</a>
+      </div>
+      <div class="foot-col">
+        <h2>Bangladesh</h2>
+        <address>Level 9, Harbour View Tower<br>Agrabad Commercial Area<br>Chattogram 4100</address>
+        <a href="tel:+880315550172">+880 31 555 0172</a>
+        <a href="mailto:chattogram@meridianfreight.co">chattogram@meridianfreight.co</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Meridian Logistics Pte. Ltd. Company registration 200412345K.</p>
+      <p class="credit">Website by <a href="https://sifat.codes/">Sifat Ahmed</a></p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
