@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training calculators · Pulse Fitness</title>
+<meta name="description" content="Free training calculators from Pulse Fitness: heart-rate zones from your resting pulse, daily calories and macros, and a one-rep max with a loading table.">
+<link rel="canonical" href="https://pulse-fitness.sifat.codes/tools.html">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23E6FF00'%2F%3E%3Cpath%20d%3D'M8%2034h11l5-14%208%2026%207-19%204%207h13'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'5.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pulse Fitness">
+<meta property="og:title" content="Training calculators · Pulse Fitness">
+<meta property="og:description" content="Free training calculators from Pulse Fitness: heart-rate zones from your resting pulse, daily calories and macros, and a one-rep max with a loading table.">
+<meta property="og:url" content="https://pulse-fitness.sifat.codes/tools.html">
+<meta property="og:image" content="https://pulse-fitness.sifat.codes/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulse Fitness: Built for the last rep, with a live heart-rate line across the hero">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Training calculators · Pulse Fitness">
+<meta name="twitter:description" content="Free training calculators from Pulse Fitness: heart-rate zones from your resting pulse, daily calories and macros, and a one-rep max with a loading table.">
+<meta name="twitter:image" content="https://pulse-fitness.sifat.codes/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/inner.css">
+<script type="module" src="js/tools.js"></script>
+</head>
+<body class="page-tools">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="site-head">
+  <a class="logo" href="index.html" aria-label="Pulse Fitness home"><svg viewBox="0 0 44 28" aria-hidden="true"><path d="M2 15h9l4-10 6 19 5-14 3 5h13"/></svg><span class="x">Pulse</span></a>
+  <nav class="menu" aria-label="Main"><a href="classes.html">Classes</a><a href="coaches.html">Coaches</a><a href="membership.html">Membership</a><a href="tools.html" aria-current="page">Calculators</a><a href="club.html">The club</a></nav>
+  <a class="btn btn-volt btn-sm head-cta magnetic" href="membership.html#signup">Start 7 free days</a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Mobile">
+  <a class="x" style="--i:0" href="index.html">Home<small>Built for the last rep</small></a>
+  <a class="x" style="--i:1" href="classes.html">Classes<small>Timetable and booking</small></a>
+  <a class="x" style="--i:2" href="coaches.html">Coaches<small>Six full-time coaches</small></a>
+  <a class="x" style="--i:3" href="membership.html">Membership<small>Plans from $49</small></a>
+  <a class="x" style="--i:4" href="tools.html" aria-current="page">Calculators<small>Zones, macros, 1RM</small></a>
+  <a class="x" style="--i:5" href="club.html">The club<small>Floor, hours, contact</small></a>
+  <a class="btn btn-volt" href="membership.html#signup">Start 7 free days <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a>
+  <div class="sheet-foot"><a href="tel:+15550193344">+1 (555) 019-3344</a><span>214 Kent Ave</span></div>
+</nav>
+<main id="main" tabindex="-1">
+<section class="page-hero wrap">
+    <h1 class="x" data-split>Know your numbers.</h1>
+    <p class="lead follow">The same three calculators our coaches use on day one. Move the sliders; your inputs stay on this device for next time.</p>
+  </section>
+  <section class="wrap" style="padding-bottom:var(--s6)" aria-label="Calculators">
+    <div class="tabs" role="tablist" aria-label="Calculator"><span class="ind" aria-hidden="true"></span>
+      <button type="button" role="tab" id="t-zones" aria-controls="p-zones" aria-selected="true">Heart-rate zones</button>
+      <button type="button" role="tab" id="t-macros" aria-controls="p-macros" aria-selected="false" tabindex="-1">Calories and macros</button>
+      <button type="button" role="tab" id="t-rm" aria-controls="p-rm" aria-selected="false" tabindex="-1">One-rep max</button>
+    </div>
+
+    <div class="panel" id="p-zones" role="tabpanel" aria-labelledby="t-zones">
+      <form class="calc" data-form="zones">
+        <h2 class="x">Your zones</h2>
+        <p class="hint2">Uses the Karvonen method: your resting pulse makes the zones fit you, not an average.</p>
+        <label class="range"><b><span>Age</span><output id="o-age">34</output></b><input type="range" id="age" min="16" max="80" value="34"></label>
+        <label class="range"><b><span>Resting heart rate</span><output id="o-rest">62</output></b><input type="range" id="rest" min="40" max="100" value="62"></label>
+        <p class="note-box">Take your resting pulse in bed, before coffee, for a full minute.</p>
+      </form>
+      <div class="out" aria-live="polite">
+        <div class="big-read"><div><b class="tnum" id="hrMax">186</b><span>max heart rate</span></div><div><b class="tnum" id="hrRes">124</b><span>heart-rate reserve</span></div></div>
+        <svg class="mini-ecg" id="ecg" viewBox="0 0 660 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40h120l12-24 18 44 14-34 10 14h120l12-24 18 44 14-34 10 14h120l12-24 18 44 14-34 10 14h138"/></svg>
+        <div class="zrows" id="zrows"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-macros" role="tabpanel" aria-labelledby="t-macros" hidden>
+      <form class="calc" data-form="macros">
+        <h2 class="x">Daily fuel</h2>
+        <p class="hint2">Mifflin-St Jeor for resting burn, then your training days and goal on top.</p>
+        <div class="seg" id="sex" role="group" aria-label="Body"><button type="button" data-v="m" aria-pressed="true">Male</button><button type="button" data-v="f" aria-pressed="false">Female</button></div>
+        <label class="range"><b><span>Weight, kg</span><output id="o-kg">75</output></b><input type="range" id="kg" min="40" max="150" value="75"></label>
+        <label class="range"><b><span>Height, cm</span><output id="o-cm">176</output></b><input type="range" id="cm" min="140" max="210" value="176"></label>
+        <label class="range"><b><span>Training days a week</span><output id="o-days">4</output></b><input type="range" id="days" min="0" max="7" value="4"></label>
+        <div class="seg" id="goal" role="group" aria-label="Goal"><button type="button" data-v="cut" aria-pressed="false">Lose fat</button><button type="button" data-v="keep" aria-pressed="true">Maintain</button><button type="button" data-v="gain" aria-pressed="false">Build</button></div>
+      </form>
+      <div class="out" aria-live="polite">
+        <div class="donut-wrap">
+          <div class="donut-c"><svg class="donut" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="104" stroke="#1d1d1b"/><g id="donut"></g></svg><p><b class="tnum" id="kcal">2,540</b><span>kcal a day</span></p></div>
+          <div class="macros" id="macros"></div>
+        </div>
+        <p class="note-box">A starting point, not a prescription. Weigh in weekly and adjust by 150 kcal if the trend is not moving.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="p-rm" role="tabpanel" aria-labelledby="t-rm" hidden>
+      <form class="calc" data-form="rm">
+        <h2 class="x">Your max</h2>
+        <p class="hint2">Enter a recent hard set. Estimates are most accurate from sets of 2 to 8 reps.</p>
+        <div class="seg" id="lift" role="group" aria-label="Lift"><button type="button" data-v="Squat" aria-pressed="true">Squat</button><button type="button" data-v="Bench" aria-pressed="false">Bench</button><button type="button" data-v="Deadlift" aria-pressed="false">Deadlift</button></div>
+        <label class="range"><b><span>Weight lifted, kg</span><output id="o-w">100</output></b><input type="range" id="w" min="20" max="300" step="2.5" value="100"></label>
+        <label class="range"><b><span>Reps</span><output id="o-reps">5</output></b><input type="range" id="reps" min="1" max="12" value="5"></label>
+      </form>
+      <div class="out" aria-live="polite">
+        <div class="big-read"><div><b class="tnum" id="rm">117</b><span id="rmLab">estimated squat max, kg</span></div></div>
+        <table class="pct-table"><caption class="sr">Loading table</caption><thead><tr><th scope="col">Percent</th><th scope="col">Load, kg</th><th scope="col">Reps</th><th scope="col"><span class="sr">Bar</span></th></tr></thead><tbody id="pct"></tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="Pulse Fitness home"><svg viewBox="0 0 44 28" aria-hidden="true"><path d="M2 15h9l4-10 6 19 5-14 3 5h13"/></svg><span class="x">Pulse</span></a>
+        <p style="max-width:34ch;margin-top:10px">A coached training club for people who want to get measurably stronger. Brooklyn, since 2019.</p>
+        <p class="f-open" data-open-now><i></i><span>Open 5:30 to 23:00 on weekdays</span></p>
+      </div>
+      <div><h2>Visit</h2><p>214 Kent Avenue<br>Brooklyn, NY 11249</p><a href="club.html#getting-here">Getting here</a></div>
+      <div><h2>Hours</h2><p>Mon to Fri 5:30 to 23:00<br>Sat and Sun 7:00 to 20:00</p></div>
+      <div><h2>Explore</h2><ul><li><a href="classes.html">Classes</a></li><li><a href="coaches.html">Coaches</a></li><li><a href="membership.html">Membership</a></li><li><a href="tools.html">Calculators</a></li><li><a href="club.html">The club</a></li></ul></div>
+      <div><h2>Contact</h2><ul><li><a href="mailto:hello@pulse-fitness.club">hello@pulse-fitness.club</a></li><li><a href="tel:+15550193344">+1 (555) 019-3344</a></li><li><a href="club.html#contact">Send a message</a></li></ul></div>
+    </div>
+    <span class="f-big x" aria-hidden="true">Pulse club</span>
+    <div class="f-bar">
+      <span>&copy; 2026 Pulse Fitness Club LLC</span>
+      <nav aria-label="Legal"><a href="mailto:hello@pulse-fitness.club?subject=Privacy%20policy">Privacy</a><a href="mailto:hello@pulse-fitness.club?subject=Membership%20terms">Terms</a><a href="mailto:careers@pulse-fitness.club">Careers</a></nav>
+      <span class="f-by">Website by <a href="https://sifat.codes/">Sifat Ahmed</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

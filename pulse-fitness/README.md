@@ -1,40 +1,27 @@
 # Pulse Fitness
 
-High energy, sign-ups on tap. A gym & training website demo.
+Built for the last rep. A coached training club website demo.
 
 **Live:** https://pulse-fitness.sifat.codes/
 
-![Pulse Fitness preview](preview.jpg)
+![Pulse Fitness website preview](preview.jpg)
 
 ## About
-
-Pulse Fitness is a fictional brand. I designed and built this site as a demo of what a modern gym & training website can look like: responsive, animated and fast to load.
-
-- Single `index.html` file: hand-written HTML, CSS and vanilla JavaScript, no build step
-- Scroll-reveal and hover animations, with `prefers-reduced-motion` support
-- Mobile-first layout tested from 390px phones to 1440px desktops
-- Photos from [Unsplash](https://unsplash.com/license)
+- A multi-page site for a fictional Brooklyn training club: home, class timetable, coaches, coach profiles (`coach.html?id=`), membership, training calculators, the club and a 404.
+- Working tools: a timetable with day, program, coach, time and search filters plus booking and waitlists; a four-step membership sign-up with plan, extras, intro date and time; heart-rate zone, calorie and one-rep-max calculators. Choices are kept in localStorage and forms validate inline.
+- Motion graphics drawn in code: a live heart-rate line across the hero that answers the cursor, a class replayed minute by minute as you scroll, a kinetic "one more rep" sequence, a floor plan that draws itself and an animated walking route.
+- An orchestrated intro, pinned scroll scenes, magnetic buttons, FLIP filtering, cross-page view transitions and `?reel` for an unattended tour.
+- Responsive from 390px phones to wide desktops, keyboard accessible, and calm under `prefers-reduced-motion`.
 
 ## Use it
+Free to use under the MIT license: take the code for your own project.
 
-Free to use under the MIT license: take the code for your own project, change the content and ship it.
+    npx serve .
 
-1. [Download the ZIP](https://github.com/hellosifat-dev/pulse-fitness-site/archive/refs/heads/main.zip) or clone the repo.
-2. Open `index.html` in a browser, or serve the folder:
+Open http://localhost:3000. It has no build step: plain HTML, CSS and JavaScript modules.
 
-   ```sh
-   npx serve .
-   ```
+Brand content is fictional; photos are from [Unsplash](https://unsplash.com/license).
 
-3. Replace the brand name, text and photos with your own. There is no build step.
+All demos: https://sifat.codes/#websites · Instagram: [@sifat.ahmed_](https://www.instagram.com/sifat.ahmed_/) · hello@sifat.email
 
-Brand content is fictional; photos are from [Unsplash](https://unsplash.com/license) under their license.
-
-## More demos
-
-All websites: https://sifat.codes/#websites
-
-Want a website like this? Message me on Instagram [@sifat.ahmed_](https://www.instagram.com/sifat.ahmed_/) or email hello@sifat.email.
-
----
-Built by [Sifat Ahmed](https://sifat.email), full-stack developer.
+Built by [Sifat Ahmed](https://sifat.codes), full-stack developer.

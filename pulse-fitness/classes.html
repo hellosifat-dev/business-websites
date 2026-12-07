@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class timetable · Pulse Fitness</title>
+<meta name="description" content="The weekly Pulse timetable: strength, boxing, engine, build and mobility classes. Filter by program, coach and time, then book a spot.">
+<link rel="canonical" href="https://pulse-fitness.sifat.codes/classes.html">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23E6FF00'%2F%3E%3Cpath%20d%3D'M8%2034h11l5-14%208%2026%207-19%204%207h13'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'5.5'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pulse Fitness">
+<meta property="og:title" content="Class timetable · Pulse Fitness">
+<meta property="og:description" content="The weekly Pulse timetable: strength, boxing, engine, build and mobility classes. Filter by program, coach and time, then book a spot.">
+<meta property="og:url" content="https://pulse-fitness.sifat.codes/classes.html">
+<meta property="og:image" content="https://pulse-fitness.sifat.codes/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulse Fitness: Built for the last rep, with a live heart-rate line across the hero">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Class timetable · Pulse Fitness">
+<meta name="twitter:description" content="The weekly Pulse timetable: strength, boxing, engine, build and mobility classes. Filter by program, coach and time, then book a spot.">
+<meta name="twitter:image" content="https://pulse-fitness.sifat.codes/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,700..900;1,700..900&family=Sofia+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/inner.css">
+<script type="module" src="js/classes.js"></script>
+</head>
+<body class="page-classes">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><i></i></div>
+<header class="site-head">
+  <a class="logo" href="index.html" aria-label="Pulse Fitness home"><svg viewBox="0 0 44 28" aria-hidden="true"><path d="M2 15h9l4-10 6 19 5-14 3 5h13"/></svg><span class="x">Pulse</span></a>
+  <nav class="menu" aria-label="Main"><a href="classes.html" aria-current="page">Classes</a><a href="coaches.html">Coaches</a><a href="membership.html">Membership</a><a href="tools.html">Calculators</a><a href="club.html">The club</a></nav>
+  <a class="btn btn-volt btn-sm head-cta magnetic" href="membership.html#signup">Start 7 free days</a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Mobile">
+  <a class="x" style="--i:0" href="index.html">Home<small>Built for the last rep</small></a>
+  <a class="x" style="--i:1" href="classes.html" aria-current="page">Classes<small>Timetable and booking</small></a>
+  <a class="x" style="--i:2" href="coaches.html">Coaches<small>Six full-time coaches</small></a>
+  <a class="x" style="--i:3" href="membership.html">Membership<small>Plans from $49</small></a>
+  <a class="x" style="--i:4" href="tools.html">Calculators<small>Zones, macros, 1RM</small></a>
+  <a class="x" style="--i:5" href="club.html">The club<small>Floor, hours, contact</small></a>
+  <a class="btn btn-volt" href="membership.html#signup">Start 7 free days <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5"/></svg></a>
+  <div class="sheet-foot"><a href="tel:+15550193344">+1 (555) 019-3344</a><span>214 Kent Ave</span></div>
+</nav>
+<main id="main" tabindex="-1">
+  <section class="page-hero wrap">
+    <h1 class="x" data-split>Class timetable.</h1>
+    <p class="lead follow">Every class is coached, capped at 14 and heart-rate tracked. Pick a day, filter by what you want to train and book a spot. Your bookings stay on this device.</p>
+    <div class="hero-meta follow">
+      <div><b class="tnum" id="mClasses">47</b><span>classes this week</span></div>
+      <div><b class="tnum">5</b><span>programs</span></div>
+      <div><b class="tnum">6</b><span>full-time coaches</span></div>
+    </div>
+  </section>
+
+  <section class="wrap tt" aria-labelledby="ttTitle">
+    <h2 class="sr" id="ttTitle">Timetable</h2>
+    <div class="tt-bar">
+      <div class="tt-days" id="ttDays" role="group" aria-label="Day"></div>
+      <div class="tt-filters">
+        <div class="tt-progs" id="ttProgs" role="group" aria-label="Program"></div>
+        <label class="sr" for="ttCoach">Coach</label>
+        <select class="input tt-coach" id="ttCoach"></select>
+        <div class="seg" id="ttTod" role="group" aria-label="Time of day">
+          <button type="button" data-v="" aria-pressed="true">Any time</button><button type="button" data-v="am" aria-pressed="false">Morning</button><button type="button" data-v="mid" aria-pressed="false">Midday</button><button type="button" data-v="pm" aria-pressed="false">Evening</button>
+        </div>
+        <div class="tt-search"><label class="sr" for="ttQ">Search classes</label><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><input id="ttQ" type="search" placeholder="Search classes, coaches, rooms" autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="tt-head">
+      <p class="tt-count" id="ttCount" aria-live="polite">Loading the timetable</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div class="seg" id="ttView" role="group" aria-label="View"><button type="button" data-v="day" aria-pressed="true">Day</button><button type="button" data-v="week" aria-pressed="false">Whole week</button></div>
+        <button type="button" class="mine-btn" id="mineBtn">My bookings <b class="tnum" id="mineN">0</b></button>
+      </div>
+    </div>
+    <div id="ttOut"></div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="kTitle">
+    <div class="sec-head"><h2 class="x" id="kTitle" data-split>How booking works.</h2><p class="follow">Simple rules, so the room is always full of people who meant to be there.</p></div>
+    <ol class="steps">
+      <li><p class="when">7 days ahead</p><h3>Spots open at 6:00</h3><p>Every class opens a week before it starts. Members on Coached 1:1 can book two weeks out.</p></li>
+      <li><p class="when">Any time</p><h3>Full? Join the waitlist</h3><p>When someone cancels, the first person on the list is booked and gets a text. No refreshing.</p></li>
+      <li><p class="when">Up to 2 hours before</p><h3>Cancel free</h3><p>Late cancels and no-shows cost one class credit on Open gym, nothing on other plans.</p></li>
+      <li><p class="when">At the door</p><h3>Grab a strap</h3><p>Pick up a heart-rate strap at the desk. Your zones show on the wall screens as soon as you start.</p></li>
+    </ol>
+  </section>
+</main>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drTitle">
+  <div class="dr-in" id="drIn"></div>
+</dialog>
+<dialog class="drawer" id="mine" aria-labelledby="mineTitle">
+  <div class="dr-in">
+    <div class="dr-top"><h2 class="x" id="mineTitle">My bookings</h2><button type="button" class="dr-close" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div>
+    <ul class="mine-list" id="mineList"></ul>
+  </div>
+</dialog>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="Pulse Fitness home"><svg viewBox="0 0 44 28" aria-hidden="true"><path d="M2 15h9l4-10 6 19 5-14 3 5h13"/></svg><span class="x">Pulse</span></a>
+        <p style="max-width:34ch;margin-top:10px">A coached training club for people who want to get measurably stronger. Brooklyn, since 2019.</p>
+        <p class="f-open" data-open-now><i></i><span>Open 5:30 to 23:00 on weekdays</span></p>
+      </div>
+      <div><h2>Visit</h2><p>214 Kent Avenue<br>Brooklyn, NY 11249</p><a href="club.html#getting-here">Getting here</a></div>
+      <div><h2>Hours</h2><p>Mon to Fri 5:30 to 23:00<br>Sat and Sun 7:00 to 20:00</p></div>
+      <div><h2>Explore</h2><ul><li><a href="classes.html">Classes</a></li><li><a href="coaches.html">Coaches</a></li><li><a href="membership.html">Membership</a></li><li><a href="tools.html">Calculators</a></li><li><a href="club.html">The club</a></li></ul></div>
+      <div><h2>Contact</h2><ul><li><a href="mailto:hello@pulse-fitness.club">hello@pulse-fitness.club</a></li><li><a href="tel:+15550193344">+1 (555) 019-3344</a></li><li><a href="club.html#contact">Send a message</a></li></ul></div>
+    </div>
+    <span class="f-big x" aria-hidden="true">Pulse club</span>
+    <div class="f-bar">
+      <span>&copy; 2026 Pulse Fitness Club LLC</span>
+      <nav aria-label="Legal"><a href="mailto:hello@pulse-fitness.club?subject=Privacy%20policy">Privacy</a><a href="mailto:hello@pulse-fitness.club?subject=Membership%20terms">Terms</a><a href="mailto:careers@pulse-fitness.club">Careers</a></nav>
+      <span class="f-by">Website by <a href="https://sifat.codes/">Sifat Ahmed</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
