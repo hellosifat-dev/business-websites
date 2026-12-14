@@ -22,9 +22,10 @@ Static HTML, CSS and JavaScript. No build step, no framework. [three.js](https:/
 | --- | --- |
 | `js/water.js` | One row of springs. Every waterline on the site asks it for a height |
 | `js/sea.js` | The shaders: water colour by depth, light shafts, caustics, the front glass, the torch |
-| `js/life.js` | Every animal as code: no model files. The shoal is a few instanced meshes and one set of rules |
+| `js/life.js` | Every animal as code: no model files. Their skins are in `tex/`. The shoal is a few instanced meshes and one set of rules |
 | `js/home.js` | The dive, stop by stop, and everything you can touch in it |
 | `js/core.js` | Menu, forms, sound, leaning headings, the 2D tank on the other pages, the crab |
+| `tools/` | Where the pictures come from: skins, sand and shore are drawn or modelled in code, lit, and saved to `tex/` and `img/` |
 | `js/data.js` | Animals, feeding times, prices, tide, how full each hour is |
 
 Headings use the tilt axes of the Tilt Warp typeface, so they lean when the water does. Sound only plays after you press something. With reduced motion turned on, the water holds still and everything still works. Without WebGL, the home page shows still pictures.

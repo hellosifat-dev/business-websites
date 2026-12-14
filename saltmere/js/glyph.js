@@ -1,6 +1,6 @@
 // A letter drawn on a canvas, traced round its edge, and cut out as a solid block.
 import { THREE } from './sea.js';
-export function glyph(ch, font, deep = 0.24) {
+export function glyph(ch, font, deep = 0.23) {
   const n = 150, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d', { willReadFrequently: true }); x.font = font(n * 0.98); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; const adv = x.measureText(ch).width / n; x.filter = 'blur(0.8px)'; x.fillText(ch, n / 2, n * 0.85);
   const d = x.getImageData(0, 0, n, n).data, at = (i, j) => (i < 0 || j < 0 || i >= n || j >= n ? 0 : d[(j * n + i) * 4 + 3]), next = new Map(), pt = new Map(), K = (a) => `${a[0].toFixed(3)},${a[1].toFixed(3)}`;
   // marching squares, always walking with the ink on the same side
@@ -12,5 +12,8 @@ export function glyph(ch, font, deep = 0.24) {
   const far = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.min(1, Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t); }, thin = (l) => { if (l.length < 3) return l; let m = 0, w = 0; for (let i = 1; i < l.length - 1; i++) { const q = far(l[i], l[0], l[l.length - 1]); if (q > m) { m = q; w = i; } } return m > 0.22 ? [...thin(l.slice(0, w + 1)).slice(0, -1), ...thin(l.slice(w))] : [l[0], l[l.length - 1]]; };
   const area = (l) => l.reduce((s, p, i) => { const q = l[(i + 1) % l.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2, V = (l) => { const h = l.length >> 1; return [...thin(l.slice(0, h + 1)).slice(0, -1), ...thin([...l.slice(h), l[0]]).slice(0, -1)].map((p) => new THREE.Vector2((p[0] + 0.5) / n - 0.5, 0.5 - (p[1] + 0.5) / n)); };
   loops.sort((a, b) => Math.abs(area(b)) - Math.abs(area(a))); const sign = Math.sign(area(loops[0])), shapes = loops.filter((l) => Math.sign(area(l)) === sign).map((l) => new THREE.Shape(V(l))); for (const l of loops) if (Math.sign(area(l)) !== sign) shapes[0].holes.push(new THREE.Path(V(l)));
-  const g = new THREE.ExtrudeGeometry(shapes, { depth: deep, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.014, bevelSegments: 2, steps: 1 }), p = g.attributes.position, u = g.attributes.uv; g.translate(0, 0, -deep / 2); for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) + 0.5, p.getY(i) + 0.5); return { geo: g, adv };
+  const g = new THREE.ExtrudeGeometry(shapes, { depth: deep, bevelEnabled: true, bevelThickness: 0.042, bevelSize: 0.020, bevelSegments: 5, steps: 1 }), p = g.attributes.position, u = g.attributes.uv; g.translate(0, 0, -deep / 2); for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) + 0.5, p.getY(i) + 0.5);
+  // round the curves: faces that nearly agree share a normal, real corners stay
+  g.computeVertexNormals(); const N = g.attributes.normal, at3 = new Map(), key = (i) => `${p.getX(i).toFixed(4)},${p.getY(i).toFixed(4)},${p.getZ(i).toFixed(4)}`; for (let i = 0; i < p.count; i++) { const k = key(i); (at3.get(k) || at3.set(k, []).get(k)).push(i); } const src = N.array.slice(); for (const l of at3.values()) for (const i of l) { let X = 0, Y = 0, Z = 0; for (const j of l) { const dot = src[i * 3] * src[j * 3] + src[i * 3 + 1] * src[j * 3 + 1] + src[i * 3 + 2] * src[j * 3 + 2]; if (dot > 0.74) { X += src[j * 3]; Y += src[j * 3 + 1]; Z += src[j * 3 + 2]; } } const m = Math.hypot(X, Y, Z) || 1; N.setXYZ(i, X / m, Y / m, Z / m); }
+  return { geo: g, adv };
 }

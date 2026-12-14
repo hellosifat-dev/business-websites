@@ -90,7 +90,7 @@ body:is([data-at="1"], [data-at="2"], [data-at="3"], [data-at="4"]) .gauge-home 
 .foot address { font-style: normal; }
 .bed { height: clamp(170px, 19vw, 260px); margin-top: 12px; }
 .bed canvas { display: block; width: 100%; height: 100%; cursor: pointer; touch-action: pan-y; }
-.legal { background: var(--sand); color: var(--ink); margin: -1px 0 0; padding: 0 var(--gut) 18px; max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; align-items: center; }
+.legal { background: #bea366; color: var(--ink); margin: -1px 0 0; padding: 0 var(--gut) 18px; max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; align-items: center; }
 .legal a { min-height: 44px; display: inline-flex; align-items: center; }
 
 /* ---- forms ---- */
