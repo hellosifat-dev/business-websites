@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmere Aquarium | Put your head under</title>
+<meta name="description" content="An aquarium in an old lifeboat station on the Norfolk coast. Feed four hundred herring, scratch a turtle, push a jelly, then bring a torch down to the dark part.">
+<link rel="canonical" href="https://saltmere.sifat.codes/">
+<meta name="theme-color" content="#25c3b4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='32' cy='32' r='30'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%23bfe6ea' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23109a9a' d='M0 34c8-7 14-7 21-1s14 6 21 0 14-6 22 0v31H0z'/%3E%3Ccircle cx='32' cy='30' r='13' fill='%23ff5a2b'/%3E%3Cpath fill='%23fff' d='M19 28h26v6H19z'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saltmere Aquarium">
+<meta property="og:title" content="Saltmere Aquarium | Put your head under">
+<meta property="og:description" content="An aquarium in an old lifeboat station on the Norfolk coast. Feed four hundred herring, scratch a turtle, push a jelly, then bring a torch down to the dark part.">
+<meta property="og:url" content="https://saltmere.sifat.codes/">
+<meta property="og:image" content="https://saltmere.sifat.codes/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&family=Tilt+Warp:XROT,YROT@-45..45,-45..45&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const k of ['ready','finished','updateCallbackDone'])v[k]?.catch(()=>{})})</script>
+<script>(function(d){try{if(!sessionStorage.getItem('saltmere-in')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('opening');sessionStorage.setItem('saltmere-in','1')}}catch(e){}})(document.documentElement)</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Aquarium","name":"Saltmere Aquarium","url":"https://saltmere.sifat.codes/","image":"https://saltmere.sifat.codes/og.jpg","telephone":"+44 1632 960184","email":"hello@saltmere.example","address":{"@type":"PostalAddress","streetAddress":"The Old Lifeboat Slip","addressLocality":"Saltmere","addressRegion":"Norfolk","addressCountry":"GB"},"openingHours":"Mo-Su 10:00-17:30","priceRange":"£9 to £16.50"}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to the main part</a>
+<header class="head">
+<a class="mark" href="index.html" aria-label="Saltmere Aquarium, home">Saltmere</a>
+<nav class="nav" aria-label="Main"><a href="animals.html">Who lives here</a><a href="today.html">Plan your day</a><a href="nights.html">After dark</a></nav>
+<a class="btn small" href="tickets.html"><span>Book tickets</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
+</header>
+<div class="menu" id="menu"><nav aria-label="Menu"><a href="index.html" style="--i:0" aria-current="page"><span>The dive</span></a><a href="animals.html" style="--i:1"><span>Who lives here</span></a><a href="today.html" style="--i:2"><span>Plan your day</span></a><a href="nights.html" style="--i:3"><span>After dark</span></a><a href="tickets.html" style="--i:4"><span>Book tickets</span></a></nav><p style="--i:5">Open every day, 10 am to 5.30 pm<br>The Old Lifeboat Slip, Saltmere<br><a href="tel:+441632960184">01632 960184</a></p></div>
+<main id="main">
+<div class="flood" aria-hidden="true"></div>
+<canvas id="scene" aria-hidden="true"></canvas><p class="gauge-home" aria-hidden="true"><i></i><span id="gauge">2 m down</span></p>
+<section class="stop surface" data-stop style="--still:url(../img/s0.webp)"><div class="stick"><div class="copy"><h1>Put your head under</h1><p>An aquarium in the old lifeboat station at Saltmere. Four hundred herring, a drainpipe with an eel in it, and one very patient turtle.</p><p class="row"><a class="btn " href="tickets.html"><span>Book tickets</span></a><button class="btn pale" type="button" id="shake"><span>Shake the tank</span></button></p></div><p class="hint">Open every day, 10 am to 5.30 pm.<br>Pick up a letter and drop it in.</p></div></section>
+<section class="stop shoal" data-stop style="--still:url(../img/s1.webp)"><div class="stick"><div class="copy"><h2>Lunch for four hundred</h2><p>Tap the water to drop food in. Every herring copies the nearest six, so it only takes one hungry one.</p><p class="row"><button class="btn " type="button" id="feed"><span>Drop some lunch</span></button></p><p class="say" id="lunches" role="status">Nobody has eaten yet</p></div></div></section>
+<section class="stop edith" data-stop style="--still:url(../img/s2.webp)"><div class="stick"><div class="copy"><h2>Edith would like a scratch</h2><p>She washed up here in the winter of 2009, a long way from Florida, with a flipper that never healed. Drag her round and rub her shell.</p><p class="row"><button class="btn " type="button" id="scratch"><span>Scratch her shell</span></button></p><p class="say" id="edith" role="status">She has been waiting.</p></div></div></section>
+<section class="stop jellies" data-stop style="--still:url(../img/s3.webp)"><div class="stick"><div class="copy"><h2>No brain, no heart, no hurry</h2><p>Push a jelly and it lights up. Each one has its own note.</p><p class="row"><button class="btn " type="button" id="push"><span>Push them all</span></button></p></div></div></section>
+<section class="stop dark" data-stop style="--still:url(../img/s4.webp)"><div class="stick"><div class="copy"><h2>You will need a torch</h2><p>Five things live down here. Sweep the light about and hold it on anything that looks back.</p><p class="row"><button class="btn " type="button" id="find"><span>Find one for me</span></button><span id="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p><p class="say" id="found" role="status">Nothing yet. Keep it slow.</p></div></div></section>
+<section class="stop night" data-stop style="--still:url(../img/s5.webp)"><div class="stick"><div class="copy"><h2>Then come back after dark</h2><p>Torch nights on Fridays, a swim in glowing water, and a sleepover under the sharks. Edith is holding your ticket.</p><p class="row"><a class="btn " href="nights.html"><span>See the nights</span></a><a class="btn pale" href="tickets.html"><span>Book a day visit</span></a></p></div></div></section>
+</main>
+<footer class="foot">
+<div class="foot-in">
+<p class="foot-big">Mind the crab</p>
+<nav aria-label="Footer"><a href="index.html">The dive</a><a href="animals.html">Who lives here</a><a href="today.html">Plan your day</a><a href="nights.html">After dark</a><a href="tickets.html">Book tickets</a></nav>
+<address>The Old Lifeboat Slip<br>Saltmere, Norfolk<br><a href="tel:+441632960184">01632 960184</a><br><a href="mailto:hello@saltmere.example">hello@saltmere.example</a></address>
+<p class="hours">Open every day, 10 am to 5.30 pm. Last people in at 4.30. Closed on Christmas Day, except to Edith.</p>
+</div>
+<div class="bed"><canvas role="img" aria-label="The sea bed, with a crab walking about on it. Point somewhere and it goes there."></canvas></div>
+<p class="legal"><span>© 2026 Saltmere. A fictional aquarium.</span> <a href="https://sifat.codes/">Website by Sifat Ahmed</a></p>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
