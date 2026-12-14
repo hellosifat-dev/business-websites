@@ -7,7 +7,7 @@ import { findShipment, nextDepartures } from './times.js';
 const root = document.documentElement, body = document.body, END = 8.5, J = $('.journey'), V = $('.road-view');
 const phone = matchMedia('(max-width: 700px)').matches;
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const DARK = u => u > 4.35 && u < 7.25 || u > 2.25 && u < 2.95; // stretches where the header needs light lettering
+const DARK = u => u > 4.62 && u < 7.25; // stretches where the header needs light lettering
 
 /* ---------- the journey ---------- */
 const span = () => J.offsetHeight - innerHeight, toU = y => clamp((y - J.offsetTop) / span()) * END, toY = u => J.offsetTop + u / END * span();
@@ -78,9 +78,9 @@ $('#load-clear').addEventListener('click', () => act(l => l.clear()));
 $('#load-price').addEventListener('click', e => { e.preventDefault(); leave(`quote.html?pallets=${Math.max(1, load.n)}&kg=${load.kg || 190}`); });
 onceNear(L, async () => {
   if (!hasGL()) { L.classList.add('none'); let slots = []; loader = { add(g) { if (slots.length >= MAX_PALLETS) return showLoad({ ...st(), note: 'full' }); slots.push(g); if (st().kg > MAX_KG) { slots.pop(); return showLoad({ ...st(), note: 'heavy' }); } showLoad(st()); }, take(g) { const i = slots.lastIndexOf(g); if (i > -1) slots.splice(i, 1); showLoad(st()); }, clear() { slots = []; showLoad(st()); } }; const st = () => ({ slots, n: slots.length, lean: 0, kg: slots.reduce((s, g) => s + GOODS.find(x => x.id === g).kg, 0), note: '' }); queue.forEach(f => f(loader)); showLoad(st()); return; }
-  const { Loader, fontsReady } = await import('./world/stage.js'); await fontsReady(); const l = new Loader($('#loader'), showLoad), c = l.canvas;
+  const { Loader, fontsReady } = await import('./world/stage.js'); await fontsReady(); const l = await new Loader($('#loader'), showLoad).build(), c = l.canvas;
   for (const [g, s] of [['wool', 2], ['wool', 5], ['bikes', 8], ['tiles', 10], ['juice', 7], ['wool', 13]]) l.put(g, s); loader = l; queue.forEach(f => f(l)); if (location.hostname === "site.test") window.__loader = l;
-  addEventListener('resize', () => l.resize()); whileVisible(L, (dt, t) => { l.step(dt, t); l.draw(); }); let mv = 0, turn = false;
+  addEventListener('resize', () => l.resize()); whileVisible(L, (dt, t) => { l.step(dt, t); l.draw(t); }); let mv = 0, turn = false;
   c.style.touchAction = 'pan-y'; c.addEventListener('touchstart', e => { const q = e.touches[0]; if (l.pick(q)) e.preventDefault(); }, { passive: false });
   c.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) { const p = l.pick(e); l.over = p && p.userData.sample ? p : null; c.style.cursor = p ? 'grab' : 'default'; const r = c.getBoundingClientRect(); l.yawT = ((e.clientX - r.left) / r.width - 0.5) * 0.35; } });
   drag(c, { start: e => { mv = 0; turn = !l.grab(e); if (turn && e.pointerType === 'mouse') return false; L.classList.toggle('held', !turn); }, move: (dx, dy, e) => { mv += Math.abs(dx) + Math.abs(dy); if (turn) l.yawT = clamp(l.yawT - dx * 0.006, -0.6, 0.6); else l.aim(e); }, end: () => { L.classList.remove('held'); if (!turn) l.release(mv < 6); } });

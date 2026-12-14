@@ -11,8 +11,8 @@ show(FLEET.some(f => '#' + f.id === location.hash) ? location.hash.slice(1) : 'b
 doors.addEventListener('input', () => { if (room) { room.openT = doors.value / 100; room.aim = true; room.v = 0; } });
 (async () => {
   if (!hasGL()) { $('.fleet-c').innerHTML = '<img src="img/still-1.jpg" alt="A Landvei lorry with its red box on the road" style="width:100%;height:100%;object-fit:cover;opacity:.9">'; return; }
-  const { Showroom, fontsReady } = await import('./world/stage.js'); await fontsReady(); const c = $('#show'); room = new Showroom(c); room.show(cur); addEventListener('resize', () => room.resize());
+  const { Showroom, fontsReady } = await import('./world/stage.js'); await fontsReady(); const c = $('#show'); const rm = new Showroom(c); await rm.ready(); room = rm; room.show(cur); addEventListener('resize', () => room.resize());
   drag(c, { start: () => { room.v = 0; room.aim = false; }, move: dx => { room.yaw -= dx * 0.008; room.v = room.v * 0.5 - dx * 0.25; }, end: () => { room.v = clamp(room.v, -5, 5); } });
   c.tabIndex = 0; c.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') room.v = -1.6; if (e.key === 'ArrowRight') room.v = 1.6; });
-  if (!reduced) room.v = 1.5; whileVisible(hero, (dt, t) => { room.step(dt, t); room.draw(); });
+  if (!reduced) room.v = 1.5; whileVisible(hero, (dt, t) => { room.step(dt, t); room.draw(t); });
 })();
