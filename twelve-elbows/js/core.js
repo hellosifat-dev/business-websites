@@ -37,6 +37,9 @@ export function setCloth(d) {
   document.documentElement.classList.toggle('on-dark', d.cloth[2] !== '#1B1430'); $('meta[name=theme-color]')?.setAttribute('content', d.cloth[0]);
 }
 
+/** A front door cut out of the picture of its house; the leaf is a picture of its own, so it can open. */
+export const doorPic = (h) => `<img class="f" src="img/st/${h.id}.webp" alt="" width="720" height="1530" loading="lazy" decoding="async"><span class="leaf"><img src="img/st/${h.id}-door.webp" alt="" width="300" height="632" loading="lazy" decoding="async"><b>${h.no}</b><img class="knk" src="img/st/knocker.webp" alt="" width="100" height="150"></span>`;
+
 /* ---------- toasts ---------- */
 export function toast(msg) {
   const box = $('#toasts'); if (!box) return; const t = document.createElement('p'); t.textContent = msg; box.append(t);
@@ -154,5 +157,5 @@ const perPage = { menu: 'paella', street: 'koftas', book: 'biryani', 404: 'carro
 setCloth(pick || dish(perPage[document.body.dataset.page]) || DISHES[0]);
 header(); tableDialog(); wipes(); paintCount();
 $$('[data-spin]').forEach((e) => { const s = spinnable(e); if (!reduced && fine) e.addEventListener('pointerenter', () => s.push(.05)); });
-{ const f = $('.foot-cloth'); if (f) { const d = pick || dish(perPage[document.body.dataset.page]); f.style.background = clothBg(d, 80); } }
+{ const f = $('.foot-cloth'); if (f) { const d = pick || dish(perPage[document.body.dataset.page]) || DISHES[0]; f.style.background = clothBg(d, 80); } }
 export { DISHES, dish, house, PHONE };

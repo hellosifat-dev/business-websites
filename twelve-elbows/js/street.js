@@ -1,4 +1,4 @@
-import { $, $$, DISHES, house, reduced, esc, clothBg, check, spinnable } from './core.js';
+import { $, $$, DISHES, house, reduced, esc, clothBg, check, spinnable, doorPic } from './core.js';
 import { HOUSES } from './data.js';
 /* washing line: seven cloths on pegs, each one swings when you brush past it */
 const WEEK = [['Mon', null], ['Tue', 'haddad'], ['Wed', 'tran'], ['Thu', 'nair'], ['Fri', 'rahman'], ['Sat', 'pugh'], ['Sun', 'soler']], LONG = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
@@ -19,7 +19,7 @@ function day(d) {
 pegs.addEventListener('click', (e) => { const p = e.target.closest('.peg'); if (p) day(p.dataset.d); });
 { const t = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date().getDay()]; day(t === "Mon" ? "Tue" : t); }
 
-$('#homes').innerHTML = HOUSES.map((h, i) => { const ds = DISHES.filter((d) => d.house === h.id); return `<article class="home" id="${h.id}"><button type="button" class="minidoor big" style="--door:${h.door}" aria-label="Knock at number ${h.no}" aria-expanded="false"><b>${h.no}</b></button><div class="home-t"><h3>${esc(h.who)}</h3><p class="home-q">“${esc(h.quote)}”</p><p>${esc(h.job)}. ${esc(h.since)}.</p><p class="home-k" hidden>How to knock: ${esc(h.knock)}</p></div><div class="home-p">${ds.map((d) => `<a href="dish.html?id=${d.id}"><img src="img/s/${d.id}.webp" alt="" width="360" height="360" loading="lazy"><span>${esc(d.name)}</span></a>`).join('')}</div></article>`; }).join('');
+$('#homes').innerHTML = HOUSES.map((h, i) => { const ds = DISHES.filter((d) => d.house === h.id); return `<article class="home" id="${h.id}"><button type="button" class="minidoor big" aria-label="Knock at number ${h.no}" aria-expanded="false">${doorPic(h)}</button><div class="home-t"><h3>${esc(h.who)}</h3><p class="home-q">“${esc(h.quote)}”</p><p>${esc(h.job)}. ${esc(h.since)}.</p><p class="home-k" hidden>How to knock: ${esc(h.knock)}</p></div><div class="home-p">${ds.map((d) => `<a href="dish.html?id=${d.id}"><img src="img/s/${d.id}.webp" alt="" width="360" height="360" loading="lazy"><span>${esc(d.name)}</span></a>`).join('')}</div></article>`; }).join('');
 $$('.home').forEach((el) => { const b = $('.minidoor', el), k = $('.home-k', el); b.addEventListener('click', () => { const o = k.hidden; k.hidden = !o; b.setAttribute('aria-expanded', o); b.classList.toggle('ajar', o); }); $$('.home-p a', el).forEach((a) => { const s = spinnable(a); a.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && !reduced && s.push(.07)); }); });
 if (location.hash.length > 1) setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 60);
 

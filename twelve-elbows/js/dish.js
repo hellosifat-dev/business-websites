@@ -1,4 +1,4 @@
-import { $, $$, DISHES, dish, house, reduced, money, esc, clothBg, spinnable, addDish, params, clamp, setCloth, store, word } from './core.js';
+import { $, $$, DISHES, dish, house, reduced, money, esc, clothBg, spinnable, addDish, params, clamp, setCloth, store, word, doorPic } from './core.js';
 const d = dish(params.get('id')) || DISHES[0], h = house(d.house), i = DISHES.indexOf(d), prev = DISHES[(i + 11) % 12], next = DISHES[(i + 1) % 12];
 setCloth(d); document.title = `${d.name} | Twelve Elbows`; $('meta[name=description]').content = d.line; $('link[rel=canonical]').href = `https://twelve-elbows.sifat.codes/dish.html?id=${d.id}`;
 const spice = ['Not spicy', 'A little warm', 'Properly warm'][d.spice], DIET = { veg: 'Vegetarian', vegan: 'Vegan', nutfree: 'No nuts', dairyfree: 'No dairy' };
@@ -9,7 +9,7 @@ $('#dish').innerHTML = `
   <div class="do-row dbuy"><b>${money(d.price)}</b><button class="btn" type="button" id="add">Put it on our table</button></div></div>
   <div class="dplate" id="dplate"><img src="img/${d.id}.webp" alt="${esc(d.name)}, seen from above" width="800" height="800"></div>
 </section>
-<section class="dstory"><div class="dhouse" style="--door:${h.door}"><span class="minidoor" aria-hidden="true"><b>${h.no}</b></span><div><h2>${esc(h.who)} at number ${h.no}</h2><p>${esc(d.story)}</p><p><a href="street.html#${h.id}">Meet the household</a></p></div></div>
+<section class="dstory"><div class="dhouse" ><span class="minidoor" aria-hidden="true">${doorPic(h)}</span><div><h2>${esc(h.who)} at number ${h.no}</h2><p>${esc(d.story)}</p><p><a href="street.html#${h.id}">Meet the household</a></p></div></div>
 <div class="dall"><h2>What is in it</h2><p>Contains ${d.allergens.map((a) => a.toLowerCase()).join(', ')}.${d.diet.length ? ' ' + d.diet.map((x) => DIET[x]).filter(Boolean).join(', ') + '.' : ''}</p><p>Our kitchen handles nuts, gluten and shellfish every day. Tell us when you book.</p></div></section>
 <section class="recipe" aria-labelledby="rc-h"><div class="rcard"><div class="rtop"><h2 id="rc-h">Make it at home</h2><div class="guests"><button type="button" id="r-less" aria-label="One person fewer">−</button><output id="r-n">4</output><button type="button" id="r-more" aria-label="One person more">+</button><span>people</span></div></div>
 <ul class="ings" id="ings"></ul></div>

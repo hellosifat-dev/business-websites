@@ -57,10 +57,10 @@ void main(){vec2 p=vW.xz;vec2 q=p*.72;
  float bs=length(p-vec2(.32,.5));float sh=1.-smoothstep(${(BOARD - .55).toFixed(2)},${(BOARD + 1.1).toFixed(2)},bs);c*=1.-.48*sh*uBoard;
  vec2 sp=p-uServe.xy-vec2(.22,.34)*(1.+uServe.w);float ss=1.-smoothstep(uServe.z*.72,uServe.z*(1.14+uServe.w*.2),length(sp));c*=1.-.46*ss*step(.01,uServe.z);
  // round tablecloth edge and the floor
- float an=atan(p.y,p.x);float fold=sin(an*46.)*.5+sin(an*29.+1.)*.5;float er=uEdge+fold*.07;float d=length(p);
- if(uEdge<40.){float drop=smoothstep(er-.55,er,d);c*=1.-drop*(.22+.14*fold);
-  vec2 t=mat2(.7071,-.7071,.7071,.7071)*p*.42;float ck=abs(sq(t.x)-sq(t.y));vec3 fl=mix(vec3(.86,.83,.78),vec3(.74,.70,.66),ck)*(.95+.07*vn(p*2.));
-  float fs=1.-smoothstep(uEdge-.2,uEdge+1.5,length(p-vec2(.4,.6)));fl*=1.-.5*fs;float aa=fwidth(d);c=mix(c,fl,smoothstep(er-aa,er+aa,d));}
+ float an=atan(p.y,p.x);float fold=sin(an*19.+.9*sin(an*5.))*.5+sin(an*31.+1.7)*.32+sin(an*53.+.4)*.18;float er=uEdge+fold*.10;float d=length(p);
+ if(uEdge<40.){float hang=d-(uEdge-.62);float drop=smoothstep(0.,.5,hang);float df=cos(an*19.+.9*sin(an*5.))*.6+cos(an*31.+1.7)*.5+cos(an*53.+.4)*.4;vec2 u=p/max(d,.01);float lt=dot(u,normalize(vec2(-.5,-.8)));float tn=dot(vec2(-u.y,u.x),normalize(vec2(-.5,-.8)));c*=1.+.09*exp(-pow((hang+.04)/.10,2.))*(.6+.6*lt);c*=1.-drop*(.24-.10*lt+.13*fold-.24*df*tn);
+  vec2 t=mat2(.7071,-.7071,.7071,.7071)*p*.42;float ck=abs(sq(t.x)-sq(t.y));vec2 tc=floor(t*2.),tf=abs(fract(t*2.)-.5);float id=h21(tc+.5);float ge=max(tf.x,tf.y),gw=fwidth(t.x)*2.;vec3 fl=mix(vec3(.83,.79,.72),vec3(.56,.52,.49),ck)*(.90+.14*id)*(.88+.22*fbm(p*1.6+id*9.))*(.96+.07*vn(p*21.));fl*=1.+.10*smoothstep(.445,.475,ge)*(1.-smoothstep(.475,.485,ge));fl=mix(fl,vec3(.33,.30,.28),smoothstep(.484-gw,.488+gw,ge)*.85);fl+=vec3(.16,.15,.13)*exp(-pow(dot(p-vec2(-7.,-5.),vec2(.8,.6))*.2+.25*(id-.5),2.))*(1.-ck*.3);fl*=1.-.016*max(d-9.,0.);
+  float fs=1.-smoothstep(uEdge-.6,uEdge+1.9,length(p-vec2(.55,.8)));fl*=1.-.62*fs;float aa=fwidth(d);c=mix(c,fl,smoothstep(er-aa,er+aa,d));}
  gl_FragColor=vec4(night(c,p),1.);}`
   }));
   scene.add(cloth);
@@ -101,11 +101,11 @@ void main(){vec2 p=vL;float r=length(p);float id=floor(p.x/1.18+.5);float o=h21(
     const m = new THREE.ShaderMaterial({ uniforms: { ...shared, map: { value: null }, on: { value: 0 }, rim: { value: rgb(d.rim) }, sauce: { value: rgb(d.sauce) }, eaten: { value: 0 }, slice: { value: 0 }, bite: { value: 0 }, seed: { value: i * 7.3 } }, vertexShader: VWORLD,
       fragmentShader: `precision highp float;varying vec3 vW;varying vec2 vL;varying vec2 vUv;uniform sampler2D map;uniform float on,eaten,slice,bite,seed;uniform vec3 rim,sauce;${NOISE}${NIGHT}
 void main(){vec2 p=vL;float r=length(p);vec3 c=mix(rim,texture2D(map,vUv).rgb,on);
- if(eaten>.001){vec3 cr=vec3(.955,.94,.91)*(1.-.10*smoothstep(.70,.74,r)*(1.-smoothstep(.74,.82,r)));cr*=.97+.03*vn(p*9.);
+ if(eaten>.001){vec2 lq=p/max(r,.05);float ld=dot(normalize(vW.xz-vec2(-3.,-9.)+vec2(.001)),vec2(0.,1.));vec3 cr=vec3(.90,.885,.85)*(1.-.10*smoothstep(.62,.70,r)*(1.-smoothstep(.72,.80,r)));cr*=1.+.05*smoothstep(.76,.86,r);cr=mix(cr,vec3(.16,.22,.42),.75*smoothstep(.012,.006,abs(r-.885)));cr+=.10*exp(-pow((p.x*.8+p.y*.6+.42)*4.,2.))*smoothstep(.95,.5,r);
   cr=mix(cr,mix(rim,vec3(.9),.55),smoothstep(.93,.95,r));
-  vec2 u=p/max(r,.05);float s=fbm(vec2(r*7.+seed,seed)+u*1.5)*1.25;float swipe=smoothstep(.62,.80,s)*smoothstep(.72,.5,r);float puddle=smoothstep(.60,.74,fbm(p*3.+seed))*smoothstep(.74,.45,r);
+  vec2 u=p/max(r,.05);float bl=fbm(p*1.9+seed*1.3);float pt=smoothstep(.34,.62,bl);float s=fbm(vec2(r*24.+seed,seed)+u*2.4);float swipe=(smoothstep(.40,.72,s)*.75+.16)*pt*smoothstep(.80,.58,r);float pd=fbm(p*3.4+seed*2.);float puddle=smoothstep(.585,.66,pd)*smoothstep(.74,.45,r);
   vec2 cg=p*13.+seed;vec2 ci=floor(cg);float ch=h21(ci);float crumb=step(.80,ch)*(1.-smoothstep(.10+.12*fract(ch*7.),.14+.12*fract(ch*7.),length(fract(cg)-.3-.4*vec2(fract(ch*31.),fract(ch*57.)))))*smoothstep(.8,.3,r);
-  cr=mix(cr,sauce,clamp(swipe*.62+puddle*.8,0.,.9));cr=mix(cr,sauce*.55,crumb*.8);
+  cr=mix(cr,mix(sauce*.75,sauce,.5),clamp(swipe*.62,0.,.8));cr=mix(cr,sauce*(.72+.35*pd),puddle*.92);cr+=vec3(.30)*puddle*smoothstep(.02,.0,abs(pd-.665))*step(0.,-p.x-p.y+.4);cr=mix(cr,sauce*.55,crumb*.8);
   float keep=0.;if(slice>.001){float q=abs(atan(p.x,p.y));float e=min((slice-q)*r,1.);keep=smoothstep(0.,.012,e);for(int k=0;k<3;k++){float f=float(k);if(bite>f){vec2 b=vec2((f-1.)*.2+.04,.86-f*.28);float w=.30;keep*=smoothstep(w-.012,w+.01,length(p-b)+.018*sin(atan(p.y-b.y,p.x-b.x)*16.));}}keep*=step(bite,3.5);
    float sh=smoothstep(.10,0.,abs(min(e,0.)))*(1.-keep);cr*=1.-.28*sh*step(q,slice+.5);}
   c=mix(c,mix(cr,c,keep),eaten);}
@@ -130,22 +130,19 @@ void main(){vec2 p=vL;float r=length(p);vec3 c=mix(rim,texture2D(map,vUv).rgb,on
 
   /* people, seen from above */
   const people = [];
-  const SKIN = ['#8d5a3b', '#e2b08c', '#c98d62', '#5d3a28', '#f0c7a6', '#a86f48'], HAIR = ['#1f1513', '#6b3d1e', '#2a2a33', '#c9c4bd', '#b5682c', '#15100f'], TOP = ['#E2503C', '#2A4EC2', '#FFC83A', '#1C6B4B', '#C41F58', '#F3EEE4', '#FF9248', '#5A4AA8'];
-  const capsule = new THREE.CapsuleGeometry(.23, 1.0, 6, 16), ball = new THREE.SphereGeometry(1, 28, 20), disc = new THREE.CylinderGeometry(.8, .62, .1, 48), inner = new THREE.CircleGeometry(.58, 40).rotateX(-Math.PI / 2), nap = new THREE.BoxGeometry(.62, .05, 1.02), shade = new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2);
-  const shadeMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec2 v;void main(){v=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'precision mediump float;varying vec2 v;void main(){gl_FragColor=vec4(.06,.03,.08,.42*smoothstep(1.,.45,length(v)));}' });
-  const utensil = (kind) => { const s = new THREE.Shape(); if (kind === 'knife') { s.moveTo(-.05, 0); s.lineTo(-.055, .62); s.lineTo(-.075, .66); s.quadraticCurveTo(-.08, 1.3, .03, 1.36); s.lineTo(.045, .62); s.lineTo(.05, 0); s.closePath(); } else { s.moveTo(-.045, 0); s.lineTo(-.03, .72); s.quadraticCurveTo(-.14, .78, -.13, .98); s.lineTo(-.13, 1.34); s.lineTo(-.08, 1.34); s.lineTo(-.075, 1.02); s.lineTo(-.025, 1.02); s.lineTo(-.025, 1.34); s.lineTo(.025, 1.34); s.lineTo(.025, 1.02); s.lineTo(.075, 1.02); s.lineTo(.08, 1.34); s.lineTo(.13, 1.34); s.lineTo(.13, .98); s.quadraticCurveTo(.14, .78, .03, .72); s.lineTo(.045, 0); s.closePath(); } return new THREE.ExtrudeGeometry(s, { depth: .04, bevelEnabled: false }).rotateX(-Math.PI / 2); };
-  const fork = utensil('fork'), knife = utensil('knife'), metal = solid('#c9ccd2');
+  // each guest is a picture of a modelled person, so twelve of them cost next to nothing. All parts sit in one sheet.
+  const SHEET = [1536, 1152], NAPKIN = ['#E2503C', '#2A4EC2', '#E9B43A', '#2C7A58', '#B93A62', '#F3EEE4', '#E08A4C', '#6A5BB0'], sheet = { value: null }, quad = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+  const part = (x, y, w, h, tint) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { ...shared, map: sheet, box: { value: new THREE.Vector4(x / SHEET[0], 1 - (y + h) / SHEET[1], w / SHEET[0], h / SHEET[1]) }, tint: { value: rgb(tint || '#ffffff') } }, vertexShader: VWORLD,
+    fragmentShader: `precision highp float;varying vec2 vUv;varying vec3 vW;uniform sampler2D map;uniform vec4 box;uniform vec3 tint;${NIGHT}void main(){vec4 c=texture2D(map,box.xy+vUv*box.zw);gl_FragColor=vec4(night(c.rgb*tint,vW.xz),c.a);}` });
+  let asked = false; const loadGuests = () => { if (asked) return; asked = true; loader.load('img/st/guests.webp', (t) => { t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = true; t.anisotropy = aniso; sheet.value = t; renderer.initTexture(t); wake(); }); };
+  const shadeMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, vertexShader: 'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'precision mediump float;varying vec2 v;void main(){gl_FragColor=vec4(.06,.03,.08,.55*smoothstep(1.,.35,length(v)));}' });
+  const setM = part(0, 864, 432, 288), napM = NAPKIN.map((c) => part(440, 864, 130, 190, c)), kinds = [];
   const makePerson = (k) => {
-    const g = new THREE.Group(), top = solid(TOP[k % TOP.length]), skin = solid(SKIN[k % SKIN.length]), hair = solid(HAIR[(k * 5 + 2) % HAIR.length]);
-    const add = (geo, mat, x, y, z, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); g.add(m); return m; };
-    const sh = add(shade, shadeMat, .25, .05, 2.55, 1.75, 1, 1.15); sh.renderOrder = 1;
-    add(disc, solid('#f7f3ea'), 0, .1, 0); add(inner, solid('#ebe5d8'), 0, .155, 0);
-    add(nap, solid(TOP[(k + 3) % TOP.length]), -1.18, .07, .02); add(fork, metal, -1.18, .1, .62); add(knife, metal, 1.0, .06, .62);
-    const body = new THREE.Group(); body.position.z = 2.5; g.add(body);
-    const badd = (geo, mat, x, y, z, sx = 1, sy = 1, sz = 1) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); body.add(m); return m; };
-    badd(ball, top, 0, .5, .15, 1.28, .5, .62); const head = badd(ball, hair, 0, 1.25, .12, .58, .58, .62); badd(ball, skin, 0, 1.12, -.12, .5, .48, .52);
-    if (k % 3 === 1) badd(ball, hair, 0, 1.4, .62, .3, .3, .3);
-    const arms = [-1, 1].map((s) => { const a = new THREE.Group(); a.position.set(s * 1.12, .42, -.05); const f = new THREE.Mesh(capsule, top); f.rotation.x = Math.PI / 2; f.position.z = -.62; const h = new THREE.Mesh(ball, skin); h.scale.set(.25, .17, .31); h.position.z = -1.42; const th = new THREE.Mesh(ball, skin); th.scale.set(.09, .09, .17); th.position.set(-s * .22, .02, -1.36); a.add(f, h, th); a.rotation.y = s * .42; body.add(a); return a; });
+    const g = new THREE.Group(), n = k % 8, M = kinds[n] ||= [part((n % 4) * 360, (n >> 2) * 264, 360, 264), part(n * 192, 528, 192, 336)];
+    const add = (to, mat, x, z, w, h, o, flip = 1) => { const m = new THREE.Mesh(quad, mat); m.position.set(x, .02 + o * .01, z); m.scale.set(w * flip, 1, h); m.renderOrder = o; to.add(m); return m; };
+    add(g, napM[(k * 3 + 2) % 8], -1.18, .0, .9, 1.3154, 1); add(g, setM, 0, 0, 3, 2, 2);
+    const body = new THREE.Group(); body.position.z = 2.62; g.add(body); add(body, shadeMat, .22, .42, 3.5, 2.3, 3);
+    const arms = [-1, 1].map((s) => { const a = new THREE.Group(); add(a, M[1], s, -.7, 1.6, 2.8, 4, s); body.add(a); return a; }), head = add(body, M[0], 0, .2, 3, 2.2, 5, k > 7 ? -1 : 1);
     g.visible = false; scene.add(g);
     return { g, body, arms, head, k, s: 0, want: 0, a: 0, reach: 0 };
   };
@@ -161,7 +158,7 @@ void main(){vec2 p=vL;float r=length(p);vec3 c=mix(rim,texture2D(map,vUv).rgb,on
     lay: () => aspect > 1.05 ? { x: -5.9, z: .1, half: Math.max(16.6, 10.4 * aspect), tilt: .02 } : { x: 0, z: 10.4, half: Math.max(10.6, 20.4 * aspect), tilt: .02 },
     end: () => aspect > 1.05 ? { x: -4.0, z: 4.3, half: Math.max(8.4, 5.25 * aspect), tilt: .44 } : { x: 0, z: 2.9, half: Math.max(4.6, 9.4 * aspect), tilt: .34 },
   };
-  function setMode(m) { if (S.mode === m && T.set) return; S.mode = m; Object.assign(T, VIEWS[m]()); T.set = true; wake(); }
+  function setMode(m) { if (m === 'lay') loadGuests(); if (S.mode === m && T.set) return; S.mode = m; Object.assign(T, VIEWS[m]()); T.set = true; wake(); }
   function resize() {
     const r = canvas.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); aspect = W / H; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     cam.aspect = aspect; cam.updateProjectionMatrix(); Object.assign(T, VIEWS[S.mode]()); wake();
@@ -265,7 +262,7 @@ void main(){vec2 p=vL;float r=length(p);vec3 c=mix(rim,texture2D(map,vUv).rgb,on
     people.forEach((p) => {
       const w = S.mode === 'lay' ? p.want : 0; const d = w - p.s; if (Math.abs(d) > .003) { p.s += reduced ? d : d * (1 - Math.exp(-dt * (w ? 6 : 12))); busy = true; } p.g.visible = p.s > .02; if (!p.g.visible) return;
       const da = wrap(p.goal - p.a); p.a += reduced ? da : da * (1 - Math.exp(-dt * 6)); const o = 6.35 + (1 - p.s) * 5; p.g.position.set(Math.sin(p.a) * o, .02, Math.cos(p.a) * o); p.g.rotation.y = p.a; const tight = S.guests > 10 ? .8 : .9; p.g.scale.setScalar(tight);
-      const near = plates.some((q) => q.show > .6 && Math.abs(wrap(slotAngle(q.i) - p.a)) < .1) ? 1 : 0; p.reach += (near - p.reach) * (1 - Math.exp(-dt * 4)); p.arms[p.k % 2].position.z = -.05 - p.reach * .55; p.body.position.z = 2.5 - p.reach * .22 + Math.sin(t * 1.3 + p.k * 2) * .03; p.head.parent.rotation.y = Math.sin(t * .6 + p.k) * .05;
+      const near = plates.some((q) => q.show > .6 && Math.abs(wrap(slotAngle(q.i) - p.a)) < .1) ? 1 : 0; p.reach += (near - p.reach) * (1 - Math.exp(-dt * 4)); p.arms[p.k % 2].position.z = -p.reach * .5; p.body.position.z = 2.62 - p.reach * .22 + Math.sin(t * 1.3 + p.k * 2) * .03; p.head.parent.rotation.y = Math.sin(t * .6 + p.k) * .05;
     });
     if (S.mode === 'end' && !reduced) busy = true;
     renderer.render(scene, cam); opts.onFrame?.(api);
@@ -278,7 +275,7 @@ void main(){vec2 p=vL;float r=length(p);vec3 c=mix(rim,texture2D(map,vUv).rgb,on
   addEventListener('resize', resize);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.documentElement.classList.add('no-gl'); });
   // build the shaders for the guests while nobody is looking, so the first scroll stays smooth
-  setTimeout(() => { if (!people.length) people.push(makePerson(0)); people.forEach((p) => { p.g.visible = true; }); renderer.compileAsync(scene, cam).catch(() => 0); people.forEach((p) => { p.g.visible = p.s > .02; }); }, 1900);
+  setTimeout(() => { loadGuests(); if (!people.length) people.push(makePerson(0)); people.forEach((p) => { p.g.visible = true; }); renderer.compileAsync(scene, cam).catch(() => 0); people.forEach((p) => { p.g.visible = p.s > .02; }); }, 1900);
   const api = { S, goTo, step, bind, setMode, setGuests, setVisible, resize, wake, toScreen, nearest, bite(n) { S.bites = n; wake(); }, start(i = 0, spin = 0) { S.theta = -i * STEP - spin; setCloth(i, true); resize(); Object.assign(C, T); if (spin) goTo(i); else S.intro = 1.6; wake(); }, SERVE: { z: SERVE_Z, r: PLATE * SERVE_S }, get fps() { return frames / acc; } };
   return api;
 }

@@ -45,18 +45,19 @@ if (T) {
 }
 
 /* ---------- the street ---------- */
-const WALL = ['#8FC3D9', '#F2D27A', '#E88F7A', '#B7CFA0', '#F0B7C4', '#D9C6A5', '#9FB4DD'], row = $('#row');
-const doorway = (no, label, img = '') => `<div class="frame"><div class="inside">${img}</div><button class="door" type="button" aria-expanded="false" aria-label="Knock at number ${no}${label}"><b>${no}</b><span class="knk"></span><span class="box"></span></button></div><span class="step"></span>`;
-const front = (h, i) => {
-  const ds = DISHES.filter((d) => d.house === h.id), bg = `<i style="background:${clothBg(ds[0], 22)}"></i>`;
-  return `<article class="hs" style="--wall:${WALL[i]};--door:${h.door}" data-h="${h.id}"><span class="chim"></span><span class="win l">${bg}${bg}</span><span class="win r">${bg}${bg}</span><span class="sill"></span><span class="bay">${bg}</span>
-  <div class="note"><h3>${esc(h.who)}</h3><p>“${esc(h.quote)}”</p><p>Cooks on ${h.day.replace('Most', 'most')}. ${ds.map((d) => `<a href="dish.html?id=${d.id}">${esc(d.name)}</a>`).join(', ')}</p></div>
-  ${doorway(h.no, ', ' + esc(h.who), `<img src="img/s/${ds[0].id}.webp" alt="" width="360" height="360" decoding="async">`)}</article>`;
-};
-const kitchen = `<article class="hs kitchen" style="--wall:#EFE3D0"><span class="chim"></span><p class="sign">Twelve Elbows</p><div class="shop"><a class="glass" href="book.html" aria-label="Number 16, our kitchen. Book a table"><img src="img/s/paella.webp" alt="" width="360" height="360" decoding="async"></a><a class="kbtn" href="book.html">Number 16. Come in</a></div><span class="awn"></span></article>`;
-const yours = `<article class="hs yours" style="--wall:#CFC8DB;--door:#5A4AA8"><span class="chim"></span><span class="win l"></span><span class="win r"></span><span class="sill"></span><span class="bay"></span><div class="note"><h3>Nobody yet</h3><p>Number 20 has a good oven and no dish on our table. If you live nearby and cook one thing better than anyone, it could be yours.</p><p><a href="street.html#apply">Offer your dish</a></p></div>${doorway(20, '')}</article>`;
+const row = $('#row');
+const pic = (n, c, at = 'src') => `<img class="${c}" ${at}="img/st/${n}.webp" alt="" width="720" height="1530" decoding="async"${at === 'src' ? ' loading="lazy"' : ''}>`;
+const doorway = (id, no, label, img = '') => `<div class="frame"><div class="inside">${img}</div><button class="door" type="button" aria-expanded="false" aria-label="Knock at number ${no}${label}"><img src="img/st/${id}-door.webp" alt="" width="300" height="632" loading="lazy" decoding="async"><b>${no}</b><img class="knk" src="img/st/knocker.webp" alt="" width="100" height="150" loading="lazy" decoding="async"></button></div>`;
+const front = (h) => { const ds = DISHES.filter((d) => d.house === h.id);
+  return `<article class="hs" data-h="${h.id}">${pic(h.id, 'face')}${pic(h.id + '-lit', 'lit', 'data-src')}
+  ${doorway(h.id, h.no, ', ' + esc(h.who), `<img src="img/s/${ds[0].id}.webp" alt="" width="360" height="360" loading="lazy" decoding="async">`)}
+  <div class="note"><h3>${esc(h.who)}</h3><p>“${esc(h.quote)}”</p><p>Cooks on ${h.day.replace('Most', 'most')}. ${ds.map((d) => `<a href="dish.html?id=${d.id}">${esc(d.name)}</a>`).join(', ')}</p></div></article>`; };
+const kitchen = `<article class="hs kitchen">${pic('kitchen', 'face')}<p class="sign">Twelve Elbows</p><a class="glass" href="book.html" aria-label="Number 16, our kitchen. Book a table">${['biryani', 'paella', 'strawberry-tart'].map((d) => `<img src="img/s/${d}.webp" alt="" width="360" height="360" loading="lazy" decoding="async">`).join('')}</a><a class="kbtn" href="book.html">Number 16. Come in</a></article>`;
+const yours = `<article class="hs yours">${pic('yours', 'face')}${pic('yours-lit', 'lit', 'data-src')}${doorway('yours', 20, '')}<div class="note"><h3>Nobody yet</h3><p>Number 20 has a good oven and no dish on our table. If you live nearby and cook one thing better than anyone, it could be yours.</p><p><a href="street.html#apply">Offer your dish</a></p></div></article>`;
 { const f = HOUSES.map(front); f.splice(5, 0, kitchen); f.splice(7, 0, yours); row.innerHTML = f.join(''); }
-const openDoor = (hs, o) => { $$('.hs.open', row).forEach((x) => { if (x !== hs) { x.classList.remove('open'); $('.door', x)?.setAttribute('aria-expanded', 'false'); } }); hs.classList.toggle('open', o); $('.door', hs).setAttribute('aria-expanded', o); };
+const light = (hs) => { const i = $('.lit[data-src]', hs); if (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); } };
+row.addEventListener('pointerover', (e) => { const h = e.target.closest('.hs'); if (h) light(h); }); row.addEventListener('focusin', (e) => light(e.target.closest('.hs') || row));
+const openDoor = (hs, o) => { light(hs); $$('.hs.open', row).forEach((x) => { if (x !== hs) { x.classList.remove('open'); $('.door', x)?.setAttribute('aria-expanded', 'false'); } }); hs.classList.toggle('open', o); $('.door', hs).setAttribute('aria-expanded', o); };
 let rowMoved = 0;
 row.addEventListener('click', (e) => {
   const b = e.target.closest('.door'); if (!b || rowMoved > 8) return; const hs = b.closest('.hs'), o = !hs.classList.contains('open'); if (!o || reduced) return openDoor(hs, o);
@@ -112,17 +113,17 @@ $('#mop-all').addEventListener('click', (e) => { if ($$('.mp.clean').length === 
 const clock = $('#clock'), SKY = [[0, '#1E1740'], [5, '#3B2A63'], [6.5, '#F29C86'], [9, '#FFD27A'], [13, '#A9DCF0'], [16.5, '#FFD08A'], [18.5, '#F2925A'], [20.5, '#5B3470'], [22.5, '#241B4A'], [24, '#1E1740']];
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const KNIFE = 'M-8 40V-60c-14-60-12-150 6-190 12 40 14 130 10 190V40c0 60-2 70-8 70s-8-10-8-70z', FORK = 'M-7 110c-5 0-7-8-7-30l8-120c-20-10-24-24-24-44v-62a5 5 0 0 1 10 0v50h6v-50a5 5 0 0 1 10 0v50h6v-50a5 5 0 0 1 10 0v50h6v-50a5 5 0 0 1 10 0v62c0 20-4 34-24 44L12 80c0 22-2 30-7 30z';
-clock.innerHTML = `<svg viewBox="-300 -300 600 600" aria-hidden="true"><defs><radialGradient id="pg"><stop offset=".58" stop-color="#fffdf8"/><stop offset=".62" stop-color="#e6dccb"/><stop offset=".68" stop-color="#fffaf0"/><stop offset="1" stop-color="#f2e9da"/></radialGradient><clipPath id="pc"><circle r="150"/></clipPath><linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#9aa0ab"/><stop offset=".4" stop-color="#f7f8fa"/><stop offset="1" stop-color="#8d93a0"/></linearGradient></defs>
-<ellipse cx="14" cy="26" rx="286" ry="284" fill="#1B1430" opacity=".25"/><circle r="286" fill="url(#pg)"/><circle r="272" fill="none" stroke="#C93524" stroke-width="7"/>${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<text x="${(Math.sin(a) * 226).toFixed(0)}" y="${(-Math.cos(a) * 226 + 15).toFixed(0)}" text-anchor="middle" font-family="Bagel Fat One" font-size="${i % 3 ? 30 : 46}" fill="#1B1430">${i || 12}</text>`; }).join('')}
-<g clip-path="url(#pc)"><image id="ck-a" x="-150" y="-150" width="300" height="300"/><image id="ck-b" x="-150" y="-150" width="300" height="300" opacity="0"/></g>
-<g id="ck-k"><path d="${KNIFE}" fill="#1B1430" opacity=".22" transform="translate(7 11)"/><path d="${KNIFE}" fill="url(#st)" stroke="#6d7280" stroke-width="1.5"/></g>
-<g id="ck-f"><path d="${FORK}" fill="#1B1430" opacity=".22" transform="translate(6 10)"/><path d="${FORK}" fill="url(#st)" stroke="#6d7280" stroke-width="1.5"/></g><circle r="11" fill="#C93524"/></svg>`;
+clock.innerHTML = `<svg viewBox="-300 -300 600 600" aria-hidden="true"><defs><radialGradient id="pg"><stop offset=".86" stop-color="#2a1408" stop-opacity="0"/><stop offset="1" stop-color="#2a1408" stop-opacity=".5"/></radialGradient><clipPath id="pc"><circle r="150"/></clipPath><radialGradient id="pin" cx=".36" cy=".3"><stop stop-color="#ff9a86"/><stop offset=".3" stop-color="#c93524"/><stop offset="1" stop-color="#6d150c"/></radialGradient></defs>
+<image href="img/st/plate.webp" x="-320.3" y="-320.3" width="640.6" height="640.6"/>${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<text x="${(Math.sin(a) * 226).toFixed(0)}" y="${(-Math.cos(a) * 226 + 15).toFixed(0)}" text-anchor="middle" font-family="Bagel Fat One" font-size="${i % 3 ? 30 : 46}" fill="#1B1430">${i || 12}</text>`; }).join('')}
+<g clip-path="url(#pc)"><image id="ck-a" x="-150" y="-150" width="300" height="300"/><image id="ck-b" x="-150" y="-150" width="300" height="300" opacity="0"/></g><circle r="150.5" fill="url(#pg)"/>
+<g id="ck-k"><path d="${KNIFE}" fill="#1B1430" opacity=".22" transform="translate(7 11)"/><image href="img/st/knife.webp" x="-18" y="-193.75" width="36" height="307.5"/></g>
+<g id="ck-f"><path d="${FORK}" fill="#1B1430" opacity=".22" transform="translate(6 10)"/><image href="img/st/fork.webp" x="-24" y="-193.75" width="48" height="307.5"/></g><circle cx="2" cy="4" r="11" fill="#1B1430" opacity=".3"/><circle r="10" fill="url(#pin)"/></svg>`;
 let mins = REEL ? 560 : (() => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); })(), shownPart = null, flip = 0;
 function paintClock() {
   mins = ((mins % 1440) + 1440) % 1440; const h = mins / 60, hh = Math.floor(h), mm = Math.floor(mins % 60), txt = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`, part = DAY.find((d) => h >= d.from && h < d.to);
   $('#ck-f').setAttribute('transform', `rotate(${h * 30})`); $('#ck-k').setAttribute('transform', `rotate(${mins * 6})`); $('#day-time').textContent = txt; clock.setAttribute('aria-valuenow', Math.round(mins)); clock.setAttribute('aria-valuetext', `${txt}, ${part.t}`);
   let i = 0; while (SKY[i + 1][0] < h) i++; const k = (h - SKY[i][0]) / (SKY[i + 1][0] - SKY[i][0]), A = hex(SKY[i][1]), B = hex(SKY[i + 1][1]), c = A.map((v, j) => Math.round(v + (B[j] - v) * k));
-  const d = $('#day'); d.style.setProperty('--sky', `rgb(${c})`); d.style.setProperty('--dayink', c[0] * .3 + c[1] * .59 + c[2] * .11 < 128 ? '#FFF6E3' : '#1B1430');
+  const d = $('#day'); d.style.setProperty('--sky', `rgb(${c})`); d.style.setProperty('--cl', (.12 + .75 * clamp((c[0] * .3 + c[1] * .59 + c[2] * .11 - 40) / 120)).toFixed(2)); d.style.setProperty('--dayink', c[0] * .3 + c[1] * .59 + c[2] * .11 < 128 ? '#FFF6E3' : '#1B1430');
   const arc = (p) => `translate(${Math.sin((p - .5) * Math.PI) * 46}vw,${-Math.cos((p - .5) * Math.PI) * 84}vh)`; $('.sun').style.transform = arc(clamp((h - 5.5) / 14.5, -.3, 1.3)); $('.moon').style.transform = arc(clamp(((h + 5.5) % 24 - .5) / 11, -.3, 1.3));
   if (part !== shownPart) {
     shownPart = part; $('#day-t').textContent = part.t; $('#day-d').textContent = part.d; $('#day-open').textContent = part.open ? 'The door is open.' : 'The door is shut. We open at seven.';
