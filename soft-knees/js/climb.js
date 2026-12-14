@@ -1,5 +1,6 @@
 // The climbing wall. Tap a hold: the nearer hand goes for it, and both feet find something to stand on.
-import { Figure, Stage, POSES, gait, blend, clamp, mix, smooth, THREE, ink, hull } from './rig.js';
+import { Figure, Stage, POSES, gait, blend, clamp, mix, smooth, THREE } from './rig.js';
+import { pic, shade } from './stuff.js';
 import { loop, reduced } from './core.js';
 
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
@@ -14,11 +15,7 @@ const TOP = 4.25, BELL = { x: .2, y: 4.28, bell: true, i: -1 };
 
 export function crag(box, canvas, holdsEl, say) {
   const st = new Stage(canvas), fig = new Figure({ line: '#ffffff', w: .018 }); st.add(fig.root);
-  const meshes = HOLDS.map((h) => { // a hold is a pebble with a bolt in it
-    const g = new THREE.IcosahedronGeometry(h.r, 3), p = g.attributes.position, s = h.i * 7.3; for (let i = 0; i < p.count; i++) { const v = V(p.getX(i), p.getY(i), p.getZ(i)); const k = 1 + .2 * Math.sin(v.x * 19 + s) + .16 * Math.cos(v.y * 23 + s * 2); p.setXYZ(i, v.x * k * 1.2, v.y * k * .82, Math.max(-.01, v.z * k * .9)); } g.computeVertexNormals();
-    const m = new THREE.Mesh(g, ink(COL[h.c], '#0B0B0C', -.04)); m.position.set(h.x, h.y, 0); const o = new THREE.Mesh(g, hull('#0B0B0C', .017)); m.add(o); const b = new THREE.Mesh(new THREE.SphereGeometry(h.r * .2, 8, 6), ink('#0B0B0C', '#0B0B0C', -1)); b.position.z = h.r * .85; m.add(b); st.add(m); return m;
-  });
-  const bell = new THREE.Group(); { const pts = [[0, .16], [.05, .155], [.075, .1], [.085, 0], [.135, -.07], [.13, -.085], [0, -.08]].map((a) => new THREE.Vector2(...a)); const g = new THREE.LatheGeometry(pts, 24); bell.add(new THREE.Mesh(g, ink('#FFC72E', '#0B0B0C', -.05)), new THREE.Mesh(g, hull('#0B0B0C', .017))); const t = new THREE.Mesh(new THREE.SphereGeometry(.035, 10, 8), ink('#0B0B0C', '#FFFFFF', -.6)); t.position.y = -.1; bell.add(t); bell.position.set(BELL.x, BELL.y, .05); st.add(bell); }
+  const art = pic('crag', () => up()), holdsArt = pic('holds', () => up()), matArt = pic('mat', () => up()), size = HOLDS.map(() => 1), turn = HOLDS.map(() => 0); let bellTurn = 0;
   // hands and feet: where they are, where they were, where they are going
   const L = {}; for (const k of ['hN', 'hF', 'fN', 'fF']) L[k] = { p: V(0, 0), a: V(0, 0), b: V(0, 0), t: 1, hold: null };
   const hip = V(0, .9, .3), hv = V(0, 0, 0), ht = V(0, .9, .3); let mode = 'out', mt = 0, light = 'all', ring = 0, fallV = 0, auto = null, autoT = 0, x0 = 0, from = 0, climbed = 0, queue = null;
@@ -28,10 +25,12 @@ export function crag(box, canvas, holdsEl, say) {
   for (const h of HOLDS.concat(BELL)) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', h.bell ? 'The bell at the top' : `${NAME[h.c]} hold, ${h.y.toFixed(1)} metres up`); b.addEventListener('click', () => { auto = null; grab(h); }); holdsEl.append(b); h.el = b; }
   const under = (c) => { // painted straight on the tiles: lane line, mat
     const u = st.unit * st.d, W = canvas.width, H = canvas.height, oy = st.oy * st.d, ox = st.ox * st.d; c.globalCompositeOperation = 'destination-over';
-    c.fillStyle = '#0B0B0C'; c.fillRect(ox - u * 1.86, oy - u * 4.62, u * 3.72, u * .06); const X = ox - u * 1.86; c.fillRect(X, oy - u * 4.62, u * .05, u * 4.62); c.fillRect(ox + u * 1.81, oy - u * 4.62, u * .05, u * 4.62);
-    c.fillStyle = 'rgba(255,255,255,.16)'; for (let y = .5; y < 4.5; y += .5) for (let x = -1.65; x < 1.8; x += .33) { c.beginPath(); c.arc(ox + x * u, oy - y * u, u * .014, 0, 7); c.fill(); }
-    c.fillStyle = '#0D4656'; c.fillRect(X, oy - u * 4.6, u * 3.7, u * 4.6); c.globalCompositeOperation = 'source-over';
-    c.fillStyle = '#FF5233'; c.strokeStyle = '#0B0B0C'; c.lineWidth = 4 * st.d; const s = squash * u * .09; c.beginPath(); c.roundRect(ox - u * 1.95, oy + s * .5, u * 3.9, H - oy + 20, 8 * st.d); c.fill(); c.stroke();
+    shade(c, u * .10, u * .12, .5);
+    // bell and holds, then the wall they are bolted to
+    const put = (n, x, y, k, a, top = 0) => { c.save(); c.translate(ox + x * u, oy - y * u); c.rotate(a); const s = u * (n === 28 ? .4 : .44) * k; c.drawImage(holdsArt, (n % 8) * 150, (n >> 3) * 150, 150, 150, -s / 2, -s / 2 - top * s, s, s); c.restore(); };
+    if (holdsArt.naturalWidth) { put(28, BELL.x, BELL.y + .2, 1, bellTurn, -.425); HOLDS.forEach((h, i) => put(h.i, h.x, h.y, size[i], -turn[i])); }
+    if (art.naturalWidth) { c.drawImage(art, ox - u * 1.87, oy - u * 4.65, u * 3.74, u * 4.65); c.save(); c.filter = 'none'; const g = c.createLinearGradient(ox + u * 1.86, 0, ox + u * 2.1, 0); g.addColorStop(0, 'rgba(4,34,43,.5)'); g.addColorStop(1, 'rgba(4,34,43,0)'); c.fillStyle = g; c.fillRect(ox + u * 1.86, oy - u * 4.5, u * .3, u * 4.5); c.restore(); } else { c.fillStyle = '#0D4656'; c.fillRect(ox - u * 1.86, oy - u * 4.6, u * 3.72, u * 4.6); }
+    c.globalCompositeOperation = 'source-over'; const s = squash * u * .09; if (matArt.naturalWidth) c.drawImage(matArt, ox - u * 1.95, oy - u * .05 + s * .5, u * 3.9, u * .5 - s * .5);
   };
   let squash = 0, squashV = 0;
   const pose = {};
@@ -68,8 +67,8 @@ export function crag(box, canvas, holdsEl, say) {
   }
   function frame(dt, t) {
     const n = t / 1000; let busy = false;
-    meshes.forEach((m, i) => { const h = HOLDS[i], on = light === 'all' || light === h.c, k = on ? 1 : .42; m.scale.setScalar(m.scale.x + (k - m.scale.x) * (1 - Math.exp(-dt * 12))); if (light !== 'all' && on && !reduced) m.rotation.z = Math.sin(n * 3 + i) * .12; if (Math.abs(m.scale.x - k) > .01) busy = true; });
-    if (ring > 0) { ring -= dt; bell.rotation.z = Math.sin(n * 34) * .5 * clamp(ring); busy = true; } else bell.rotation.z = 0;
+    HOLDS.forEach((h, i) => { const on = light === 'all' || light === h.c, k = on ? 1 : .42; size[i] += (k - size[i]) * (1 - Math.exp(-dt * 12)); if (light !== 'all' && on && !reduced) turn[i] = Math.sin(n * 3 + i) * .12; else turn[i] = 0; if (Math.abs(size[i] - k) > .01) busy = true; });
+    if (ring > 0) { ring -= dt; bellTurn = Math.sin(n * 34) * .5 * clamp(ring); busy = true; } else bellTurn = 0;
     squashV += (-squash * 190 - squashV * 13) * dt; squash += squashV * dt; if (Math.abs(squash) + Math.abs(squashV) > .004) busy = true; else squash = squashV = 0;
     if (mode === 'walk') {
       if (drop > 0) { dv += 11 * dt; drop -= dv * dt; if (drop <= 0) { drop = 0; squashV = 6; stay = .3; } fig.turn = face; blend(POSES.reach, POSES.tuck, clamp(drop), pose); fig.pose(pose); fig.place(gx, drop, 'low'); busy = true; }

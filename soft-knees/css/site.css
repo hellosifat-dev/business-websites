@@ -1,6 +1,8 @@
 /* Soft Knees: a parkour and climbing club in a drained swimming pool. Aqua tile, black lane lines, white paint, lifebuoy coral. */
 :root{--w1:#A4DDD6;--w2:#7FCBC6;--w3:#49A7AA;--w4:#1E7482;--w5:#0D4656;--ink:#0B0B0C;--white:#fff;--coral:#FF5233;--float:#FFC72E;--pad:clamp(18px,4vw,64px);--big:"Dela Gothic One","Arial Black",sans-serif;--txt:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;--out:cubic-bezier(.2,.8,.2,1);
---tile:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22176%22 height=%22176%22%3E%3Cg fill=%22%23fff%22%3E%3Cpath d=%22M44 0h44v44H44zM132 88h44v44h-44zM0 132h44v44H0z%22 opacity=%22.07%22/%3E%3Cpath d=%22M88 44h44v44H88z%22 opacity=%22.1%22/%3E%3C/g%3E%3Cpath d=%22M0 44h44v44H0zM88 132h44v44H88z%22 opacity=%22.035%22/%3E%3Cpath d=%22M0 .75h176M0 44.75h176M0 88.75h176M0 132.75h176M.75 0v176M44.75 0v176M88.75 0v176M132.75 0v176%22 stroke=%22%23fff%22 stroke-width=%221.5%22 opacity=%22.34%22/%3E%3C/svg%3E')}
+--t1:url(../img/w1.webp);--t2:url(../img/w2.webp);--t3:url(../img/w3.webp);--t4:url(../img/w4.webp);--t5:url(../img/w5.webp);--th:url(../img/wh.webp);--tile:var(--t1);
+/* daylight falls from high on the left, and every edge above throws a little shade */
+--day:radial-gradient(ellipse 75% 60% at 24% 4%,rgba(255,255,255,.20),transparent),linear-gradient(rgba(4,34,43,.30),rgba(4,34,43,.07) 46px,transparent 130px,transparent 72%,rgba(4,34,43,.17))}
 *{box-sizing:border-box;margin:0}html{overflow-x:hidden;scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--w5)}
 body{font:500 18px/1.5 var(--txt);color:var(--ink);background:var(--w1);overflow-x:clip;position:relative}
 h1,h2,h3{font-family:var(--big);font-weight:400;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}h2{font-size:clamp(38px,5.6vw,92px)}h3{font-size:clamp(21px,1.7vw,28px);line-height:1.15}
@@ -8,11 +10,12 @@ a{color:inherit;text-underline-offset:.18em}button,input,select,textarea{font:in
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
 .skip{position:fixed;left:12px;top:-80px;z-index:99;background:#fff;padding:12px 18px}.skip:focus{top:12px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.sec{position:relative;background:var(--bg,var(--w1)) var(--tile)}
+.sec{position:relative;background:var(--day),var(--tile) 0 0/528px,var(--bg,var(--w1))}
+[style*="--w2"],.find{--tile:var(--t2)}[style*="--w3"],.climb,.menu{--tile:var(--t3)}[style*="--w4"],.said{--tile:var(--t4)}[style*="--w5"],.pit{--tile:var(--t5)}
+.moves,.coach,.lib,.visit,.lap{background:var(--day),var(--th) 0 0/528px,#eef2ef!important}
 /* the white bullnose edge that runs along the top of every drop */
-.cop{position:relative;height:30px;background:linear-gradient(#fff 0 60%,#d9e6e4);border-bottom:5px solid var(--ink);z-index:2}
-.cop::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(11,11,12,.22) 118px 120px)}
-.depth{font-family:var(--big);font-size:clamp(17px,1.4vw,22px);display:inline-block;background:#fff;border:3px solid var(--ink);padding:5px 12px 6px;line-height:1.1}
+.cop{position:relative;height:34px;background:#e4e9e6 url(../img/cop.webp) 0 0/480px 34px repeat-x;z-index:2;box-shadow:0 2px 2px rgba(4,34,43,.4),0 14px 18px -4px rgba(4,34,43,.36)}
+.depth{font-family:var(--big);font-size:clamp(17px,1.4vw,22px);display:inline-block;background:radial-gradient(ellipse at 30% 0,#fff,#eef0ec 60%,#dfe3de);border:3px solid #111315;border-radius:5px;padding:5px 12px 6px;line-height:1.1;box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px rgba(0,0,0,.12),0 2px 2px rgba(4,34,43,.4),3px 6px 9px rgba(4,34,43,.35)}
 .btn{display:inline-flex;align-items:center;min-height:54px;padding:12px 24px;font-weight:700;font-size:18px;line-height:1.15;text-decoration:none;border:3px solid var(--ink);background:var(--coral);color:var(--ink);border-radius:7px;box-shadow:0 6px 0 var(--ink);transition:transform .16s var(--out),box-shadow .16s var(--out)}
 .btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--ink)}.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}.btn.pale{background:#fff}.btn[disabled]{opacity:.5}
 .no-gl .runner-still{display:block}.runner{position:absolute;left:0;top:0;z-index:30;pointer-events:none;will-change:transform}.menu-open .runner{opacity:0}
@@ -20,12 +23,12 @@ a{color:inherit;text-underline-offset:.18em}button,input,select,textarea{font:in
 /* ---------- header: floats on a rope ---------- */
 .bar{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad) 0;transition:transform .35s var(--out);pointer-events:none}.bar.up{transform:translateY(-130%)}.bar>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 21px/1 var(--big);background:var(--ink);color:#fff;padding:9px 16px 10px 10px;border-radius:7px;min-height:48px}.brand svg{width:34px;height:34px}
-.rope{display:flex;align-items:center;gap:9px;position:relative}.rope::before{content:"";position:absolute;left:-200vw;right:-40vw;top:50%;height:4px;margin-top:-2px;background:var(--ink);z-index:-1;pointer-events:none;clip-path:inset(0 0 0 calc(200vw - 40px))}
+.rope{display:flex;align-items:center;gap:9px;position:relative}.rope::before{content:"";position:absolute;left:-200vw;right:-40vw;top:50%;height:7px;margin-top:-3px;background:linear-gradient(rgba(255,255,255,.35),transparent 45%,rgba(0,0,0,.45)),repeating-linear-gradient(118deg,#2c4a86 0 4px,#16264a 4px 5px,#dfe4ea 5px 8px,#59657a 8px 9px);border-radius:4px;filter:drop-shadow(2px 5px 3px rgba(4,34,43,.35));z-index:-1;pointer-events:none;clip-path:inset(0 0 0 calc(200vw - 40px))}
 .rope a{display:flex;align-items:center;min-height:46px;padding:8px 17px;background:#fff;border:3px solid var(--ink);border-radius:13px;text-decoration:none;font-weight:700;font-size:17px;transition:transform .5s cubic-bezier(.3,2.2,.5,1)}.rope a:hover{transform:translateY(5px) rotate(-1.5deg)}.rope a[aria-current]{background:var(--float)}.rope a.go{background:var(--coral)}
 .burger{display:none;width:56px;height:50px;border:3px solid var(--ink);background:#fff;border-radius:13px;position:relative}.burger i{position:absolute;left:13px;right:13px;height:4px;background:var(--ink);transition:transform .3s var(--out),top .3s}.burger i:nth-child(1){top:12px}.burger i:nth-child(2){top:20px}.burger i:nth-child(3){top:28px}
 .menu-open .burger i{top:20px}.menu-open .burger i:nth-child(1){transform:rotate(45deg)}.menu-open .burger i:nth-child(2){transform:scaleX(0)}.menu-open .burger i:nth-child(3){transform:rotate(-45deg)}
 /* phone menu: a pool ladder let down over the edge */
-.menu{position:fixed;inset:0;z-index:55;background:var(--w3) var(--tile);display:none;visibility:hidden;transform:translateY(-100%);transition:transform .5s var(--out),visibility 0s .5s;overflow:auto}
+.menu{position:fixed;inset:0;z-index:55;background:var(--day),var(--tile) 0 0/528px,var(--w3);display:none;visibility:hidden;transform:translateY(-100%);transition:transform .5s var(--out),visibility 0s .5s;overflow:auto}
 .menu-open .menu{visibility:visible;transform:none;transition:transform .5s var(--out)}
 .ladder{position:relative;margin:0 auto;width:min(78vw,340px);padding:96px 0 40px;min-height:100%}.ladder::before,.ladder::after{content:"";position:absolute;top:-20px;bottom:30px;width:15px;background:linear-gradient(90deg,#8b9a9c,#fff 38%,#dfe8e8 60%,#7d8b8d);border:2px solid var(--ink);border-radius:8px}.ladder::before{left:0}.ladder::after{right:0}
 .ladder a{display:flex;align-items:center;justify-content:center;height:74px;margin:0 9px 22px;text-decoration:none;font:400 27px/1 var(--big);background:#fff;border:3px solid var(--ink);border-left:0;border-right:0;box-shadow:0 8px 0 var(--ink);transform:translateY(-60px);opacity:0;transition:transform .5s var(--out),opacity .2s}
@@ -48,5 +51,10 @@ input,select,textarea{min-height:54px;padding:10px 14px;border:3px solid var(--i
 .last{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 30px;margin-top:40px;padding-top:16px;border-top:3px solid #3a3a3d;font-size:16px}
 
 @media(max-width:920px){.rope{display:none}.burger{display:block}.menu{display:block}.foot-g{grid-template-columns:1fr}body{font-size:17px}}
-@media(max-width:760px){.cop{height:24px}.btn{font-size:17px;padding:12px 19px}}
+@media(max-width:760px){.cop{height:27px;background-size:400px 27px}.btn{font-size:17px;padding:12px 19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.water{display:none}}
+
+/* small print stays easy to read on tiles: the joints fade out behind it */
+.sec p,.sec .norun,.lap-note,.mv-foot p,.coaches p,.vis-g p,.vis-g li,.three li,.lb-txt p,.age label,.flip span,.hours,.key{--h:color-mix(in srgb,var(--bg,var(--w1)) 92%,#fff);text-shadow:0 0 3px var(--h),0 0 7px var(--h),0 0 12px var(--h)}
+.moves p,.lap p,.flip span,.coach p,.lib p,.visit p,.visit li{--h:#f3f6f4}.box p,.kb *,.foot p,.foot label,.found p,.menu *,.btn,.lk *,.ph .btn,.norun,.fl *{text-shadow:none!important}
+@media(max-width:860px){.hero-side p{text-shadow:none!important}}

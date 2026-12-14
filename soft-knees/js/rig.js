@@ -170,7 +170,7 @@ export class Stage {
   draw(passes) {
     const r = gl(); if (!r || !this.w) return; const W = this.c.width, H = this.c.height;
     if (W > RW || H > RH) { RW = Math.max(RW, W); RH = Math.max(RH, H); r.setSize(RW, RH, false); }
-    const u = this.unit, c = this.cam; c.left = -this.ox / u; c.right = (this.w - this.ox) / u; c.top = this.oy / u; c.bottom = -(this.h - this.oy) / u; c.updateProjectionMatrix();
+    const u = this.unit, c = this.cam; c.left = -this.ox / u; c.right = (this.w - this.ox) / u; c.top = this.oy / u; c.bottom = -(this.h - this.oy) / u; c.updateProjectionMatrix(); this.pre?.(r, W, H, RH);
     shared.uDpr.value = this.d; r.setViewport(0, RH - H, W, H); r.setScissor(0, RH - H, W, H); r.setScissorTest(true); r.clear();
     if (passes) { for (let i = 0; passes(i) !== false; i++) { r.render(this.scene, c); r.clearDepth(); } } else r.render(this.scene, c);
     this.ctx.clearRect(0, 0, W, H); this.ctx.drawImage(r.domElement, 0, 0, W, H, 0, 0, W, H);

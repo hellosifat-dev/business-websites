@@ -1,5 +1,6 @@
 // Ninety years of one swimming pool, on a slider. And what it costs to jump into it now.
 import { $, $$, reduced, loop, boot } from './core.js';
+import { speckle } from './stuff.js';
 import { Figure, Stage, POSES, blend, clamp, mix, smooth, hasGL } from './rig.js';
 
 const EVENTS = [
@@ -9,16 +10,16 @@ const EVENTS = [
   [2005, 'Empty. Pigeons mostly, and one very good echo.'], [2017, 'Kofi and Ines ask for the keys. They bring nine wooden boxes and a kettle.'],
   [2021, 'The climbing wall goes up where the high board was.'], [2026, 'Thirty-four classes a week, four thousand foam cubes, and nobody has ever found the pigeons.'],
 ];
-const svg = $('#tank-svg'), tank = $('#tank'), yr = $('#yr'); let lvl = .24, want = .24, year = 1936, W = 1, H = 1, wave, crest, boxes, board, wall, kick = 0, club = 0;
+const CONC = speckle(300, 5200, 'rgba(2,24,32,.20)', 'rgba(190,225,225,.11)', 3.4), svg = $('#tank-svg'), tank = $('#tank'), yr = $('#yr'); let lvl = .24, want = .24, year = 1936, W = 1, H = 1, wave, crest, boxes, board, wall, kick = 0, club = 0;
 const prof = (x) => x < .3 ? .5 : x < .38 ? mix(.5, .66, smooth((x - .3) / .08)) : x < .62 ? .66 : x < .7 ? mix(.66, .9, smooth((x - .62) / .08)) : .9;
 const level = (y) => y < 1994 ? .24 : y < 1996 ? .7 : 1.02;
 const el = (t, a, to = svg) => { const n = document.createElementNS('http://www.w3.org/2000/svg', t); for (const k in a) n.setAttribute(k, a[k]); to.append(n); return n; };
 function draw() {
   const r = tank.getBoundingClientRect(); W = r.width; H = r.height; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.textContent = ''; let e = ''; for (let i = 0; i <= 80; i++) e += (i ? 'L' : 'M') + `${(i / 80 * W).toFixed(1)} ${(prof(i / 80) * H).toFixed(1)}`;
-  let g = ''; for (let x = 0; x < W; x += 44) g += `M${x} 0V${H}`; for (let y = 0; y < H; y += 44) g += `M0 ${y}H${W}`; el('path', { d: g, stroke: '#fff', 'stroke-opacity': .4, 'stroke-width': 1.5 });
-  board = el('path', { d: `M${W} ${H * .12}H${W * .8}M${W * .93} ${H * .12}V${H * .9}`, stroke: '#0B0B0C', 'stroke-width': 9, fill: 'none' }); wall = el('path', { d: `M${W * .9} ${H * .9}L${W * .86} ${H * .08}H${W + 9}V${H * .9}z`, fill: '#0D4656', stroke: '#0B0B0C', 'stroke-width': 5 });
-  boxes = el('g', {}); for (const [x, w, h, c] of [[.07, .05, .13, '#EBC58E'], [.15, .045, .2, '#FF5233'], [.4, .05, .2, '#EBC58E'], [.56, .05, .3, '#FFC72E'], [.74, .05, .16, '#EBC58E']]) el('rect', { x: x * W, y: prof(x + w / 2) * H - h * H, width: w * W, height: h * H, fill: c, stroke: '#0B0B0C', 'stroke-width': 4 }, boxes);
-  wave = el('path', { fill: '#1E7482', 'fill-opacity': .72 }); crest = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 5 }); el('path', { d: e + `V${H + 9}H0z`, fill: '#0D4656' }); el('path', { d: e, fill: 'none', stroke: '#0B0B0C', 'stroke-width': 10 }); things();
+  svg.innerHTML = `<defs><pattern id="conc" width="300" height="300" patternUnits="userSpaceOnUse"><image href="${CONC}" width="300" height="300"/></pattern><linearGradient id="wet" x2="0" y2="1"><stop stop-color="#3fb0b8" stop-opacity=".62"/><stop offset="1" stop-color="#0c5566" stop-opacity=".9"/></linearGradient></defs>`;
+  board = el('path', { d: `M${W} ${H * .12}H${W * .8}M${W * .93} ${H * .12}V${H * .9}`, stroke: '#0B0B0C', 'stroke-width': 9, fill: 'none' }); wall = el('g', {}); { const d = `M${W * .9} ${H * .9}L${W * .86} ${H * .08}H${W + 9}V${H * .9}z`; el('path', { d, fill: '#04222b', 'fill-opacity': .35, transform: 'translate(-12 10)' }, wall); el('clipPath', { id: 'lean' }, wall).innerHTML = `<path d="${d}"/>`; el('image', { href: 'img/crag.webp', x: W * .85, y: H * .06, width: Math.max(W * .17, H * .7), height: H * .86, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#lean)' }, wall); el('path', { d: `M${W * .9} ${H * .9}L${W * .86} ${H * .08}H${W + 9}`, fill: 'none', stroke: '#c79a63', 'stroke-width': 8 }, wall); }
+  boxes = el('g', {}); for (const [x, w, h, c] of [[.07, .05, .13, 'p0'], [.15, .045, .2, 'b-coral'], [.4, .05, .2, 'p1'], [.56, .05, .3, 'b-float'], [.74, .05, .16, 'p2']]) { const a = { x: x * W, y: prof(x + w / 2) * H - h * H, width: w * W, height: h * H }; el('rect', { ...a, x: a.x + 9, y: a.y + 8, fill: '#04222b', 'fill-opacity': .3 }, boxes); el('image', { ...a, href: `img/${c}.webp`, preserveAspectRatio: 'xMidYMin slice' }, boxes); }
+  wave = el('path', { fill: 'url(#wet)' }); crest = el('path', { fill: 'none', stroke: '#fff', 'stroke-width': 5 }); el('path', { d: e + `V${H + 9}H0z`, fill: '#124b5b' }); el('path', { d: e + `V${H + 9}H0z`, fill: 'url(#conc)' }); for (const [c, w, y, k] of [['#6f8f92', 13, 6, ''], ['#dfeeea', 12, 5, '42 2'], ['#fff', 3, 1.5, '39 5']]) el('path', { d: e, fill: 'none', stroke: c, 'stroke-width': w, 'stroke-dasharray': k, transform: `translate(0 ${y})` }); things();
 }
 function things() { for (const [n, v] of [[board, year >= 1962 && year < 2021], [wall, year >= 2021], [boxes, year >= 2017]]) { n.style.transition = 'opacity .3s'; n.style.opacity = v ? 1 : 0; } }
 const surf = (x, t, a) => lvl * H + Math.sin(x / W * 17 + t * 1.8) * a + Math.sin(x / W * 31 - t * 2.3) * a * .5;
