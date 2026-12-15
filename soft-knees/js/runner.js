@@ -117,7 +117,7 @@ export function send(x, y, ms = 2600) { if (!s.ready) return; let g = 0, b = 1e9
 export function start({ from = -1, delay = 0, look } = {}) {
   if (!hasGL() || !document.querySelector('[data-plat]')) return false;
   canvas = document.createElement('canvas'); canvas.className = 'runner'; canvas.setAttribute('aria-hidden', 'true'); document.body.append(canvas);
-  stage = new Stage(canvas); fig = new Figure(look); stage.add(fig.root); measure();
+  stage = new Stage(canvas); stage.cast = [.07, .05, .32]; fig = new Figure(look); stage.add(fig.root); measure();
   const t = goal(), G = groups[t.g]; s.g = t.g; s.ready = true; s.mode = 'run';
   if (still) { s.x = t.x; s.p = platAt(G, t.x); s.y = G.ps[s.p].y; }
   else { const p = G.dir > 0 ? 0 : G.ps.length - 1; s.p = p; s.y = G.ps[p].y; s.x = G.dir > 0 ? G.ps[p].x0 : G.ps[p].x1; const ex = G.dir > 0 ? -H : innerWidth + H; canvas.style.visibility = 'hidden'; setTimeout(() => { const tx = s.x; s.x = ex; s.y = G.ps[p].y + (from < 0 ? H * .1 : 0); canvas.style.visibility = 'visible'; jump(t.g, p, tx + G.dir * H * .5); air.arc = H * .5; wake(); }, delay); }

@@ -1,5 +1,6 @@
 // What the place is made of: pictures of tiles, boxes and holds, and the foam. The runner stays a drawing; everything she touches is real.
-import { THREE } from './rig.js';
+import { THREE, shade } from './rig.js';
+export { shade };
 
 /** An image that calls back once, when it can be drawn. */
 const kept = {};
@@ -16,13 +17,6 @@ export function tiles(c, name, size, dx, y, w, h, dy = 0) {
   const i = pic(name); if (!ok(i)) return false; const P = Math.max(12, Math.round(size * 12)), H = Math.ceil(h); let k = i['s' + P];
   if (!k || k.height < H) { k = i['s' + P] = document.createElement('canvas'); k.width = P; k.height = H; const q = k.getContext('2d'); q.imageSmoothingQuality = 'high'; for (let t = dy % P - (dy > 0 ? P : 0); t < H; t += P) q.drawImage(i, 0, t, P, P); }
   for (let x = ((dx % P) + P) % P - P; x < w; x += P) { const a = Math.max(x, 0), b = Math.min(x + P, w); if (b > a) c.drawImage(k, a - x, 0, b - a, h, a, y, b - a, h); } return true;
-}
-/** The soft shadow that whatever is on the canvas now throws on the wall behind it. */
-const low = document.createElement('canvas'), lc = low.getContext('2d');
-export function shade(c, dx, dy, a = .4) {
-  const W = c.canvas.width, H = c.canvas.height, w = Math.ceil(W / 14), h = Math.ceil(H / 14); if (low.width < w || low.height < h) { low.width = Math.max(low.width, w); low.height = Math.max(low.height, h); }
-  lc.globalCompositeOperation = 'copy'; lc.imageSmoothingQuality = 'high'; lc.drawImage(c.canvas, 0, 0, w, h); lc.globalCompositeOperation = 'source-in'; lc.fillStyle = '#04222b'; lc.fillRect(0, 0, w, h);
-  const o = c.globalCompositeOperation; c.globalCompositeOperation = 'destination-over'; c.globalAlpha = a; c.imageSmoothingEnabled = true; c.drawImage(low, 0, 0, w, h, dx, dy, W, H); c.globalAlpha = 1; c.globalCompositeOperation = o;
 }
 /** Fine speckle for concrete and closed cell foam, made once. */
 export function speckle(size, n, dark, light, big = 0) {

@@ -23,7 +23,7 @@ function draw() {
 }
 function things() { for (const [n, v] of [[board, year >= 1962 && year < 2021], [wall, year >= 2021], [boxes, year >= 2017]]) { n.style.transition = 'opacity .3s'; n.style.opacity = v ? 1 : 0; } }
 const surf = (x, t, a) => lvl * H + Math.sin(x / W * 17 + t * 1.8) * a + Math.sin(x / W * 31 - t * 2.3) * a * .5;
-let st, f; const A = {}, B = {}; if (hasGL()) { st = new Stage($('#tk')); f = new Figure({ w: .02 }); st.add(f.root); }
+let st, f; const A = {}, B = {}; if (hasGL()) { st = new Stage($('#tk')); f = new Figure({ w: .02 }); st.add(f.root); st.cast = [.07, .05, .3]; }
 const up = loop(tank, (dt, n) => {
   const t = reduced ? 0 : n / 1000, d = want - lvl; lvl += reduced ? d : clamp(d * (1 - Math.exp(-dt * 5)), -dt * .9, dt * .9); kick *= Math.exp(-dt * 1.6); const a = (year >= 1978 && year < 1984 ? 13 : 4) + Math.abs(d) * 30 + kick;
   let p = ''; for (let i = 0; i <= 40; i++) p += (i ? 'L' : 'M') + `${(i / 40 * W).toFixed(1)} ${surf(i / 40 * W, t, a).toFixed(1)}`; crest.setAttribute('d', p); wave.setAttribute('d', p + `V${H}H0z`); wave.style.display = crest.style.display = lvl < 1 ? '' : 'none';

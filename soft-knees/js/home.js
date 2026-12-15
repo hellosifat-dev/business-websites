@@ -31,13 +31,13 @@ function drawSlope() { const r = slope.getBoundingClientRect(), W = r.width, H =
 let YS, YF, upYou = () => {};
 const tall = (a) => a >= 18 ? (a > 65 ? .96 : 1) : mix(.58, 1, smooth(clamp((a - 3) / 15)));
 if (hasGL()) {
-  YS = new Stage($('#you')); YF = new Figure({ hair: 'tail', top: '#FF5233', line: '#ffffff', w: .022 }); YS.add(YF.root); let cur = tall(9), kid = .6;
+  YS = new Stage($('#you')); YF = new Figure({ hair: 'tail', top: '#FF5233', line: '#ffffff', w: .022 }); YS.add(YF.root); YS.cast = [.07, .05, .3]; let cur = tall(9), kid = .6;
   const fit = () => { const r = slope.getBoundingClientRect(); YS.unit = r.height * .4 / 1.74; YS.ox = 0; YS.oy = 0; YS.size(r.width, r.height); drawSlope(); };
   upYou = loop(slope, (dt, n) => {
     const r = YS, d = you.w - you.x, W = r.w / r.unit, v = clamp(d * W * 4, -4.4, 4.4); if (Math.abs(d * W) > .02) { you.x += v * dt / W; you.ph += Math.abs(v) * dt * 2.7 / cur; you.face = Math.sign(v); } else you.x = you.w;
     const T = tall(you.age); cur += (T - cur) * (1 - Math.exp(-dt * 9)); const K = clamp((16 - you.age) / 13); kid += (K - kid) * (1 - Math.exp(-dt * 9)); YF.scale(cur, kid); YF.turn += (you.face - YF.turn) * (1 - Math.exp(-dt * 12));
     const amt = clamp(Math.abs(v) / 4.4), p = gait(you.ph, Math.abs(d * W) > .02 ? amt : 0, P1), still = you.x === you.w; if (you.age > 62) { p.spine += 9; p.lean += 3; p.head -= 8; } if (still) { p.spine += Math.sin(n / 600) * 1.6; if (you.hi > 0) { you.hi -= dt; blend(p, POSES.wave, smooth(clamp(you.hi * 2.4)) * smooth(clamp((1.6 - you.hi) * 4)), p); p.aN += Math.sin(n / 90) * 14 * clamp(you.hi); } }
-    YF.pose(p); YF.place(you.x * W, -prof(you.x) * r.h / r.unit + .02, 'low'); YF.M.hair.uniforms.uCol.value.set(...(you.age > 58 ? [1, 1, 1] : [.043, .043, .047])); YF.M.hair.uniforms.uInk.value.set(...(you.age > 58 ? [.04, .04, .05] : [1, 1, 1])); YF.M.hair.uniforms.uTone.value = you.age > 58 ? .05 : -.5; YS.draw(); return !still || Math.abs(T - cur) > .002 || !reduced;
+    YF.pose(p); YF.place(you.x * W, -prof(you.x) * r.h / r.unit + .02, 'low'); YF.M.hair.uniforms.uCol.value.set(...(you.age > 58 ? [.78, .77, .75] : [.11, .086, .07])); YF.M.hair.uniforms.uInk.value.set(...(you.age > 58 ? [.04, .04, .05] : [1, 1, 1])); YF.M.hair.uniforms.uTone.value = you.age > 58 ? .05 : -.5; YS.draw(); return !still || Math.abs(T - cur) > .002 || !reduced;
   }); const P1 = {}; new ResizeObserver(() => { fit(); upYou(); }).observe(slope); fit();
 } else { drawSlope(); addEventListener('resize', drawSlope); }
 const A = $('#age');
