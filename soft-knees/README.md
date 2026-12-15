@@ -18,6 +18,8 @@ Website for a parkour and climbing club that trains in a drained 1936 swimming b
 
 MIT licensed, so you can use it for your own projects. Run it locally with `npx serve .` and open http://localhost:3000. It has no build step; three.js is bundled in `vendor/`.
 
+The runner is lit by the "Studio Small 09" HDRI from [Poly Haven](https://polyhaven.com) (CC0), reduced to nine light numbers in `js/rig.js`.
+
 All demos: https://sifat.codes/#websites · Instagram: [@sifat.ahmed_](https://www.instagram.com/sifat.ahmed_/) · hello@sifat.email
 
 Built by [Sifat Ahmed](https://sifat.codes), full-stack developer.

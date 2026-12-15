@@ -43,6 +43,8 @@ attribute float occ;varying vec3 vN,vP,vL;varying float vO;void main(){
 vL=position;vO=occ;vN=normalize(mat3(modelMatrix)*objectNormal);vec4 w=modelMatrix*vec4(transformed,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
 const BF = `precision highp float;varying vec3 vN,vP,vL;varying float vO;uniform vec3 uCol;uniform vec3 uHair;uniform float uKind,uFar,uGhost,uDpr,uSeed,uShell;
 float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
+// soft light of a photographed studio (Poly Haven, CC0), stored as nine numbers
+vec3 shL(vec3 n){return vec3(0.2878,0.2805,0.2812)*.282095+vec3(0.0393,0.0421,0.0455)*(.488603*n.y)+vec3(0.0278,0.029,0.0287)*(.488603*n.z)+vec3(-0.0202,-0.0241,-0.0273)*(.488603*n.x)+vec3(-0.0399,-0.0402,-0.0417)*(1.092548*n.x*n.y)+vec3(-0.0205,-0.021,-0.0228)*(1.092548*n.y*n.z)+vec3(-0.0008,-0.0022,-0.0036)*(.315392*(3.*n.z*n.z-1.))+vec3(0.0064,0.0091,0.012)*(1.092548*n.x*n.z)+vec3(0.0003,-0.0001,-0.0004)*(.546274*(n.x*n.x-n.y*n.y));}
 float bell(float x,float c,float w){x=(x-c)/w;return exp(-x*x);}
 float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float hairAt(vec3 p){vec3 n=normalize(p);return n.y*.9-n.x*.85+.02+.05*(n3(p*60.)-.5)+.03*(n3(p*200.)-.5);}
@@ -68,7 +70,7 @@ void main(){
  float dif=sss>0.?clamp((nl+.3)/1.3,0.,1.):max(nl,0.);vec3 sc=vec3(1);if(sss>0.)sc=mix(vec3(1),vec3(1.,.62,.5),.4*smoothstep(.0,.55,1.-abs(nl+.1))*(1.-max(nl,0.)));
  float r2=ro*ro,nh=max(dot(N,H),0.),D=r2*r2/(3.1416*pow(nh*nh*(r2*r2-1.)+1.,2.)),fr=.04+.96*pow(1.-max(dot(H,V),0.),5.);float spc=D*fr*max(nl,0.)*.25*sp/.04;
  if(hair>0.){vec3 T=normalize(cross(N,vec3(0,0,1))+vec3(0,.2,0));float th=dot(T,H);spc=.10*pow(sqrt(max(0.,1.-th*th)),70.)+.05*pow(sqrt(max(0.,1.-pow(dot(T,normalize(L+V*.4)),2.))),18.)*a.r*8.;}
- float up=N.y*.5+.5;vec3 amb=mix(vec3(.12,.15,.16),vec3(.38,.44,.46),up)+vec3(.05,.10,.10)*max(-N.y,0.);float occ=vO*inside;
+ float up=N.y*.5+.5;vec3 amb=shL(N)*3.7*vec3(.9,1.02,1.05)+vec3(.04,.08,.08)*max(-N.y,0.);float occ=vO*inside;
  float rim=pow(1.-max(dot(N,V),0.),2.5);
  vec3 c=a*(dif*sc*vec3(1.32,1.28,1.22)*mix(1.,.55,uFar)*inside+amb*occ)+spc*vec3(1.5,1.45,1.35)*occ*mix(1.,.5,uFar)+a*sheen*rim*.6*occ;
  c*=mix(1.,.78,uFar);c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);gl_FragColor=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1.);}`;
