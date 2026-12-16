@@ -1,5 +1,5 @@
 // One dive: the surface, the shoal, Edith, the jellies, the dark, and back up into the night.
-import { THREE, makeSea, backdrop, glass, drift, loop, studio, LINE } from './sea.js';
+import { THREE, makeSea, backdrop, glass, drift, plunge, loop, studio, LINE } from './sea.js';
 import { glyph } from './glyph.js';
 import { limb, kit, turtle, shoal, jelly, angler, make, paintTex, halo } from './life.js';
 import { $, $$, reduced, phone, clamp, lerp, smooth, plop, hum, onShake, onTilt, REEL } from './core.js';
@@ -40,7 +40,7 @@ function frond(n) {
 export async function start() {
   const skinsP = skins();
   await Promise.race([document.fonts.load('400 100px "Tilt Warp"'), new Promise((r) => setTimeout(r, 1500))]);
-  const canvas = $('#scene'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.setClearColor('#109a9a');
+  const canvas = $('#scene'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.setClearColor('#109a9a'); renderer.debug.checkShaderErrors = false;
   const T = await skinsP, sea = makeSea(), u = sea.u;
   u.uCausT.value = T.caustics; u.uGrime.value = T.grime; const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 0.1, 60), hemi = new THREE.HemisphereLight('#ffffff', '#2a8a90', 2), key = new THREE.DirectionalLight('#fff6dd', 2.4), K = kit(u, T); scene.environment = studio(renderer); key.position.set(2, 7, 5); scene.add(backdrop(u, phone), glass(u), hemi, key); const camZ = phone ? 10.5 : 8, tan = Math.tan(16 * Math.PI / 180);
   if (phone) { sea.W.cap = 0.026; sea.W.swell = 0.5; } const G = { w: 1, h: 1, hw: 3, hh: camZ * tan }, st = { k: 0, kT: 0, night: 0, lunches: 0, light: [0.5, 0.5], find: -1, notes: 0, off: 0, first: true }, zones = [0, 1, 2, 3, 4].map(() => { const g = new THREE.Group(); scene.add(g); return g; });
@@ -93,7 +93,7 @@ float drip_ = texture2D(uGrime, vec2(vO.x * 3.1 + vO.z * 2., vO.y * .16)).r; pai
   const rocks = [];
   function place() { for (const h of hid) { const zf = (camZ - h.at[2]) / camZ; h.p.set(h.at[0] * G.hw * zf, -46 + h.at[1] * G.hh * zf, h.at[2]); if (h.id === 'crab' || h.id === 'star') h.p.y = fy + (h.id === 'crab' ? 0.46 : 0.62) * (phone ? 0.8 : 1); if (h.id === 'conger') { h.p.y = fy + 0.36; pipe.position.set(h.p.x + (phone ? 0.5 : 0.75), h.p.y, h.p.z); } h.a.root.position.copy(h.p); } zones[4].add(pipe); for (const r of rocks) zones[4].remove(r); rocks.length = 0; const w = G.hw; rocks.push(rock(-w * (phone ? 1.2 : 0.9), phone ? -3 : -2, 0.9), rock(hid[4].p.x, hid[4].p.z - 0.5, 0.62), rock(w * 1.15, -2.6, 1.1), rock(w * 0.2, -4.4, 1.3)); }
 
-  const specks = drift(u, phone ? 90 : 220, false), bubbles = drift(u, phone ? 26 : 60, true); scene.add(specks, bubbles);
+  const specks = drift(u, phone ? 90 : 220, false), bubbles = drift(u, phone ? 26 : 60, true); scene.add(specks, bubbles); const under = plunge(u, phone ? 120 : 260); scene.add(under.m); let wasUnder = null;
   await rest();
 
   /* ---- scroll ---- */
@@ -106,6 +106,7 @@ float drip_ = texture2D(uGrime, vec2(vO.x * 3.1 + vO.z * 2., vO.y * .16)).r; pai
     cam.position.set(0, lerp(A.y, B.y, e), camZ); const night = clamp((k - 4.2) / 0.5); u.uNight.value = night; u.uSkyHi.value.copy(DAY.hi).lerp(NIGHT.hi, night); u.uSkyLo.value.copy(DAY.lo).lerp(NIGHT.lo, night);
     u.uHi.value.copy(A.hi).lerp(B.hi, e); u.uLo.value.copy(A.lo).lerp(B.lo, e); u.uFog.value = lerp(A.fog, B.fog, e) * (phone ? 0.8 : 1); u.uShaft.value = lerp(A.shaft, B.shaft, e); u.uCaus.value = lerp(A.caus, B.caus, e); u.uDark.value = lerp(A.dark, B.dark, e); hemi.intensity = lerp(A.hemi, B.hemi, e); key.intensity = lerp(A.key, B.key, e); hemi.color.set('#ffffff').lerp(C.set('#a9b8ff'), night * 0.7); hemi.groundColor.copy(u.uHi.value).lerp(C.set('#4a4a48'), u.uDark.value); u.uTime.value += dt;
     sea.base = 0.5 - cam.position.y / (2 * G.hh); u.uBase.value = sea.base; scene.environmentIntensity = lerp(A.env, B.env, e); sea.W.step(dt); sea.upload(); const wet = sea.base < 1.6;
+    { const isUnder = sea.base > 0.78; if (wasUnder !== null && isUnder !== wasUnder && !reduced) { if (isUnder) under.go(lineY(0), G.hw, G.hh); else for (let j = 0; j < 5; j++) splash((Math.random() * 1.7 - 0.85) * G.hw, 0.8, 0.4); } wasUnder = isUnder; under.step(dt, lineY(0)); }
 
     /* letters */
     for (const l of letters) { l.m.visible = wet; if (!wet) continue; const nk = night * (phone ? 0.50 : 0.30), size = l.size * (1 - nk), hx = l.hx * (1 - nk) - G.hw * nk * 0.9, bob = lineY(l.x) + size * (phone ? (l.row ? 0.96 : 0.06) : 0.12); if (l.drag) { l.vx = (l.drag.x - l.x) * 14; l.vy = (l.drag.y - l.y) * 14; l.x = lerp(l.x, l.drag.x, reduced ? 1 : 0.35); l.y = lerp(l.y, l.drag.y, reduced ? 1 : 0.35); } else if (dt) { const deep = l.y - bob; l.vy += (-deep * (deep < 0 ? 30 : 34) - l.vy * (deep < 0 ? 2.4 : 1.6)) * dt; l.vy = clamp(l.vy, -9, 7); l.y += l.vy * dt; if (l.was < -size * 0.4 && deep > -0.05 && t > (l.hush || 0)) { l.hush = t + 1; splash(l.x, clamp(-l.was * 0.9, 0.3, 1.3), 0.3); l.was = 0; } l.was = Math.min(deep, l.was); if (deep > 0) l.was = 0; if (l.fall && deep < 0) { l.hush = t + 1.2; splash(l.x, 0.8, 0.3); l.fall = 0; } l.vx += ((hx - l.x) * 9 - l.vx * 2.6 - sea.W.slope(toX(l.x)) * 5 + sea.W.tv * 0.7) * dt; l.x += l.vx * dt; } else { l.x = hx; l.y = bob; }
@@ -130,9 +131,9 @@ float drip_ = texture2D(uGrime, vec2(vO.x * 3.1 + vO.z * 2., vO.y * .16)).r; pai
       const hand = ptr.in || ptr.down || (st.find >= 0 && t < st.findT) || (st.held && t - st.held.t < 4); if (n === 4 && hand) for (const [j, h] of hid.entries()) { if (h.found) continue; tmp.copy(h.a.root.position).project(cam); const d = Math.hypot((tmp.x * 0.5 + 0.5 - st.light[0]) * cam.aspect, tmp.y * 0.5 + 0.5 - st.light[1]); h.t = d < (phone ? 0.085 : 0.12) ? h.t + real : Math.max(0, h.t - real); if (h.t > 0.45) { h.found = true; const c = hid.filter((q) => q.found).length; say('#found', c === 5 ? 'All five. The night keeper would like to offer you a job.' : `${h.name}. That is ${c} of 5.`); $$('#marks i')[c - 1]?.classList.add('on'); plop(0.6 + j * 0.15); } }
     }
     specks.material.uniforms.uCam.value.copy(cam.position); bubbles.material.uniforms.uCam.value.copy(cam.position); ptr.vx *= Math.exp(-real * 5); ptr.vy *= Math.exp(-real * 5); renderer.render(scene, cam);
-    if (st.gauge !== (st.gauge = Math.round([2, 18, 9, 120, 900, 2][i] + ([2, 18, 9, 120, 900, 2][i + 1] - [2, 18, 9, 120, 900, 2][i]) * e))) say('#gauge', `${st.gauge} m down`);
+    if (st.gauge !== (st.gauge = Math.round([2, 9, 18, 120, 900, 2][i] + ([2, 9, 18, 120, 900, 2][i + 1] - [2, 9, 18, 120, 900, 2][i]) * e))) say('#gauge', `${st.gauge} m down`);
   }
-  const run = loop(renderer, canvas, (w, h, pr) => { G.w = w; G.h = h; cam.aspect = w / h; cam.updateProjectionMatrix(); G.hw = G.hh * cam.aspect; u.uRes.value.set(Math.floor(w * pr), Math.floor(h * pr)); bubbles.material.uniforms.uPx.value = specks.material.uniforms.uPx.value = h * pr / 900; layLetters(); place(); }, step, { phone });
+  const run = loop(renderer, canvas, (w, h, pr) => { G.w = w; G.h = h; cam.aspect = w / h; cam.updateProjectionMatrix(); G.hw = G.hh * cam.aspect; u.uRes.value.set(Math.floor(w * pr), Math.floor(h * pr)); under.uPx.value = h * pr / 900; bubbles.material.uniforms.uPx.value = specks.material.uniforms.uPx.value = h * pr / 900; layLetters(); place(); }, step, { phone });
   await rest();
 
   /* ---- hands ---- */
@@ -152,7 +153,9 @@ float drip_ = texture2D(uGrime, vec2(vO.x * 3.1 + vO.z * 2., vO.y * .16)).r; pai
   await rest();
 
   /* upload everything before the first frame moves, so nothing hitches on the way down */
-  zones.forEach((g) => { g.visible = true; }); for (const l of letters) l.m.visible = true; ticket.visible = shore.visible = drops.visible = true; const ni = [...letters.map((l) => l.m.material)]; for (const m of ni) m.emissiveIntensity = 0.22; herd.home(herd.st.c.set(phone ? 0 : G.hw * 0.38, -9, -1.2)); const keep = cam.position.clone(); cam.position.set(0, -20, 60); const cull = []; scene.traverse((o) => { if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; cull.push(o); } }); for (const x of Object.values(T)) { renderer.initTexture(x); await rest(); } await renderer.compileAsync(scene, cam); renderer.render(scene, cam); for (const o of cull) o.frustumCulled = true; cam.position.copy(keep);
+  zones.forEach((g) => { g.visible = true; }); for (const l of letters) l.m.visible = true; ticket.visible = shore.visible = drops.visible = under.m.visible = true; const ni = [...letters.map((l) => l.m.material)]; for (const m of ni) m.emissiveIntensity = 0.22; herd.home(herd.st.c.set(phone ? 0 : G.hw * 0.38, -9, -1.2)); const keep = cam.position.clone(); cam.position.set(0, -20, 60); const cull = []; scene.traverse((o) => { if (o.isMesh && o.frustumCulled) { o.frustumCulled = false; cull.push(o); } }); for (const x of Object.values(T)) { renderer.initTexture(x); await rest(); } await renderer.compileAsync(scene, cam);
+  { const parts = scene.children.filter((o) => !o.isLight && o.visible); for (const o of parts) o.visible = false; for (const o of parts) { const kids = o.isGroup && zones.includes(o) ? o.children.filter((c) => c.visible) : [o]; if (kids[0] !== o) { for (const c of kids) c.visible = false; o.visible = true; } for (const c of kids) { c.visible = true; renderer.render(scene, cam); await rest(); c.visible = false; } for (const c of kids) c.visible = true; o.visible = false; } for (const o of parts) o.visible = true; } // one thing at a time, so a slow phone never freezes
+  for (const o of cull) o.frustumCulled = true; cam.position.copy(keep);
   st.k = readK(); sea.base = 0.5; for (const l of letters) { l.fall = 1; l.y = 0.6 + l.i * 0.12; if (reduced || st.k > 0.5) { l.fall = 0; l.y = TOP; } } step(0, performance.now() / 1000); run.start(); canvas.classList.add('ready'); const root = document.documentElement, flood = $('.flood'); root.classList.add('gl'); Promise.all((flood?.getAnimations() || []).map((a) => a.finished)).catch(() => {}).then(() => flood?.animate([{ opacity: 1 }, { opacity: 0 }], 260).finished).catch(() => {}).then(() => root.classList.remove('opening'));
   const api = { st, S, sea, cam, letters, herd, jellies, hid, ed, spin, shake, feed, renderer, stops, ptr }; window.__saltmere = api; if (REEL) reel(api); return api;
 }

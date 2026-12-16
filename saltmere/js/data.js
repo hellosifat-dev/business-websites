@@ -2,8 +2,8 @@
 export const pounds = (n) => '£' + n.toFixed(2).replace('.00', '');
 export const ANIMALS = [
   { id: 'lump', name: 'Lumpsucker', who: 'Clementine', depth: 4, zone: 'shore', awake: 'day', food: 'Shrimp', text: 'Her belly fins have grown into a sucker. She has held on to the same pane of glass since March.' },
-  { id: 'turtle', name: 'Loggerhead turtle', who: 'Edith', depth: 9, zone: 'shore', awake: 'day', food: 'Squid and crab', text: 'Washed up here in the winter of 2009, a long way from Florida. One flipper never healed, so she stayed.' },
-  { id: 'herring', name: 'Atlantic herring', who: 'All four hundred', depth: 18, zone: 'kelp', awake: 'day', food: 'Plankton', text: 'Each one copies the nearest six. That is the whole trick.' },
+  { id: 'herring', name: 'Atlantic herring', who: 'All four hundred', depth: 9, zone: 'kelp', awake: 'day', food: 'Plankton', text: 'Each one copies the nearest six. That is the whole trick.' },
+  { id: 'turtle', name: 'Loggerhead turtle', who: 'Edith', depth: 18, zone: 'shore', awake: 'day', food: 'Squid and crab', text: 'Washed up here in the winter of 2009, a long way from Florida. One flipper never healed, so she stayed.' },
   { id: 'wrasse', name: 'Cuckoo wrasse', who: 'Malcolm', depth: 26, zone: 'kelp', awake: 'day', food: 'Mussels', text: 'Born female, orange and modest. Turned blue and male the week the last male died.' },
   { id: 'crab', name: 'Spider crab', who: 'Aunt Vi', depth: 35, zone: 'kelp', awake: 'night', food: 'Anything', text: 'Plants weed on her own back as a disguise. She prunes it.' },
   { id: 'ray', name: 'Thornback ray', who: 'Biscuit', depth: 48, zone: 'sand', awake: 'day', touch: true, food: 'Sand eels', text: 'Comes up to the side of the low pool to be stroked. Two fingers, flat hand, no poking.' },

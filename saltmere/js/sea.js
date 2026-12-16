@@ -1,6 +1,7 @@
 // The water: one waterline on the front glass, everything behind it fades with distance, and a torch for the dark part.
 import * as THREE from '../vendor/three.min.js';
 import { Water } from './water.js';
+import { REEL } from './core.js';
 export { THREE };
 const lin = (hex) => new THREE.Color(hex);
 export const N = 96;
@@ -69,6 +70,16 @@ float rim = smoothstep(-5.5, -3.2, d) * smoothstep(-.2, -2.2, d), lip = smoothst
 vec3 c = mix(uHi * 1.15 + .05, vec3(.97, 1., .98) * (1. - uNight * .25), clamp(lip * (.62 + w * .6) + foam, 0., 1.)); float a = max(max(lip * (.62 + w * .5), body), foam) ; c = mix(c, uLo * .35, rim * (1. - lip)); a = max(a, rim * .34); gl_FragColor = vec4(c, a * (1. - uDark)); if (gl_FragColor.a < .004) discard;
 #include <colorspace_fragment>
 }`, u, { transparent: true }); m.renderOrder = 100; return m; }
+// the air you drag under with you: a burst of bubbles that breaks up on its way back to the surface
+export function plunge(u, count) {
+  const p = new Float32Array(count * 3).fill(-999), r = new Float32Array(count), v = new Float32Array(count * 2), g = new THREE.BufferGeometry(), pa = new THREE.BufferAttribute(p, 3), ra = new THREE.BufferAttribute(r, 1); g.setAttribute('position', pa); g.setAttribute('aS', ra);
+  const uPx = { value: 1 }, m = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: { ...u, uPx }, transparent: true, depthWrite: false, vertexShader: 'attribute float aS; varying float vS; uniform float uPx; void main(){ vS = aS; vec4 mv = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * mv; gl_PointSize = uPx * aS * 1500. / -mv.z; }', fragmentShader: `${LINE} varying float vS; void main(){ vec2 s = gl_FragCoord.xy / uRes; if (s.y > lineAt(s.x)) discard; vec2 c = gl_PointCoord - .5; float r = length(c); if (r > .5) discard; float rim = smoothstep(.5, .45, r) * smoothstep(.28, .47, r), top = smoothstep(.46, .30, length(c - vec2(0., .16))) * .22, glint = smoothstep(.11, .04, length(c - vec2(-.17, -.19))); gl_FragColor = vec4(mix(uHi * 1.25 + .12, vec3(.96, 1., .98), clamp(rim * .7 + glint, 0., 1.)), clamp(rim * .85 + top + glint, 0., 1.) * smoothstep(0., .012, vS));
+#include <colorspace_fragment>
+}` })); m.frustumCulled = false; m.visible = false; m.renderOrder = 60;
+  let t = 0, live = false;
+  return { m, uPx, go(y, hw, hh) { for (let i = 0; i < count; i++) { const big = Math.random(); p[i * 3] = (Math.random() * 2 - 1) * hw * 1.1; p[i * 3 + 1] = y - Math.random() * hh * 2.2; p[i * 3 + 2] = -2.5 + Math.random() * 4.6; r[i] = 0.018 + big ** 4 * 0.10; v[i * 2] = 0.9 + Math.sqrt(r[i]) * 6 + Math.random() * 0.6; v[i * 2 + 1] = Math.random() * 6.3; } t = 0; live = m.visible = true; pa.needsUpdate = ra.needsUpdate = true; },
+    step(dt, top) { if (!live) return; t += dt; let any = false; for (let i = 0; i < count; i++) { if (r[i] <= 0) continue; p[i * 3 + 1] += v[i * 2] * dt * Math.min(1, 0.25 + t * 1.6); p[i * 3] += Math.sin(t * (5 + v[i * 2]) + v[i * 2 + 1]) * 0.35 * dt; r[i] -= dt * 0.010 * (t > 0.8 ? 1 : 0); if (p[i * 3 + 1] > top || r[i] <= 0) { r[i] = 0; p[i * 3 + 1] = -999; } else any = true; } pa.needsUpdate = ra.needsUpdate = true; if (!any) live = m.visible = false; } };
+}
 // specks that drift past at every depth, and bubbles that only go up
 export function drift(u, count, bubbles) {
   const p = new Float32Array(count * 3), r = new Float32Array(count); for (let i = 0; i < count; i++) { p[i * 3] = Math.random(); p[i * 3 + 1] = Math.random(); p[i * 3 + 2] = Math.random(); r[i] = Math.random(); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('aR', new THREE.BufferAttribute(r, 1)); const uu = { ...u, uCam: { value: new THREE.Vector3() }, uPx: { value: 1 } };
@@ -79,7 +90,7 @@ export function drift(u, count, bubbles) {
 export function loop(renderer, canvas, size, step, { phone = false } = {}) {
   let raf = 0, last = 0, on = false, live = false, seen = true, slow = 0, n = 0, pr = 1; const cap = () => Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75) * pr;
   const fit = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setPixelRatio(cap()); renderer.setSize(w, h, false); size(w, h, cap()); };
-  const go = (t) => { raf = requestAnimationFrame(go); const raw = (t - last) / 1000; last = t; step(Math.min(0.05, raw), t / 1000); if (++n > 60 && raw < 0.2) { slow = slow * 0.95 + raw * 0.05; if (slow > 0.0235 && pr > 0.75) { pr -= 0.15; slow = 0.014; n = 0; fit(); } } };
+  const go = (t) => { raf = requestAnimationFrame(go); const raw = (t - last) / 1000; last = t; step(Math.min(0.05, raw), t / 1000); if (++n > 60 && raw < 0.2) { slow = slow * 0.95 + raw * 0.05; if (slow > 0.0235 && pr > 0.75 && !REEL) { pr -= 0.15; slow = 0.014; n = 0; fit(); } } };
   const want = () => { const w = on && seen && !document.hidden; if (w && !raf) { last = performance.now(); raf = requestAnimationFrame(go); } else if (!w && raf) { cancelAnimationFrame(raf); raf = 0; } };
   new ResizeObserver(() => { fit(); if (!raf && live) step(0, last / 1000); }).observe(canvas); new IntersectionObserver((e) => { seen = e[0].isIntersecting; want(); }).observe(canvas); document.addEventListener('visibilitychange', want); fit();
   return { start() { on = live = true; want(); }, stop() { on = false; want(); }, fit };

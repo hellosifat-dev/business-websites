@@ -121,10 +121,11 @@ body:is([data-at="1"], [data-at="2"], [data-at="3"], [data-at="4"]) .gauge-home 
 .beast.l { padding-right: 14vw; }
 .beast.r { grid-template-columns: minmax(260px, 27em) minmax(0, calc(var(--w) * 1vw)); padding-left: 14vw; }
 .beast.r .swim { order: 2; }
-.b-lump, .b-turtle { color: var(--ink); }
+.b-lump, .b-herring { color: var(--ink); }
 .swim { cursor: grab; touch-action: pan-y; will-change: transform; user-select: none; -webkit-user-select: none; }
 .swim:active { cursor: grabbing; }
 .swim img { display: block; width: 100%; pointer-events: none; }
+.beast[data-face="-1"] .swim img { transform: scaleX(-1); } /* every portrait is drawn facing right */
 .beast h2 { font-size: clamp(2rem, 3.9vw, 4.2rem); }
 .beast p { margin: 0.7rem 0 0; }
 .kind { font-weight: 700; }
@@ -383,3 +384,6 @@ input[type="range"]::-moz-range-thumb { width: 38px; height: 38px; border-radius
 @media (min-width: 600px) and (max-width: 900px) { .beast, .beast.r { margin-bottom: 12vh; } .swim { width: calc(var(--w) * 1.5vw); } .i1, .i2 { width: 60vw; } .lap { width: 52vw; } .jars { overflow: visible; } .jar { flex: 1 1 0; } }
 @media (max-height: 760px) and (min-width: 901px) { .stop .copy p { font-size: 1.125rem; margin-top: 0.8rem; } .stick { padding-bottom: 26px; } h2 { font-size: clamp(2.2rem, 4vw, 4rem); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* reading and touch */
+::selection { background: var(--lemon); color: var(--navy); }
