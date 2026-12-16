@@ -387,3 +387,4 @@ input[type="range"]::-moz-range-thumb { width: 38px; height: 38px; border-radius
 
 /* reading and touch */
 ::selection { background: var(--lemon); color: var(--navy); }
+@media (min-width: 350px) { .stop .copy :is(h1, h2) { white-space: nowrap; } } /* the letters lean, the lines stay put */
