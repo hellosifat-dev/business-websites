@@ -1,4 +1,4 @@
-import { $, $$, DISHES, dish, house, reduced, REEL, clamp, money, word, order, addDish, toast, setCloth, clothBg, check, esc } from './core.js';
+import { $, $$, params, DISHES, dish, house, reduced, REEL, clamp, money, word, order, addDish, toast, setCloth, clothBg, check, esc } from './core.js';
 import { HOUSES, DAY, REVIEWS, feast } from './data.js';
 import { createTable } from './table.js';
 
@@ -12,7 +12,7 @@ function paintServed(i) {
   served.classList.toggle('long', d.name.length > 16); served.classList.remove('swap', 'away'); void served.offsetWidth; served.classList.add('swap'); $('#nogl').src = `img/${d.id}.webp`;
 }
 const T = createTable(canvas, {
-  reduced,
+  reduced, sharp: REEL,
   onServe: (i) => { if (T.S.mode === 'hero') paintServed(i); },
   onSpin: () => { if (!spun) { spun = true; $('#hint').textContent = 'Tap a plate to bring it round.'; } },
   onPick: (i) => { if (T.S.mode === 'hero') addFrom(i); },
@@ -44,6 +44,9 @@ if (T) {
   $('#prev').addEventListener('click', () => go(-1)); $('#next').addEventListener('click', () => go(1));
 }
 
+/* the words leave before the street slides over the table */
+{ let was = -1; const leave = () => { const o = +clamp(1 - (scrollY / innerHeight - .04) / .26).toFixed(2); if (o === was) return; was = o; hero.style.setProperty('--stay', o); }; addEventListener('scroll', leave, { passive: true }); leave(); }
+
 /* ---------- the street ---------- */
 const row = $('#row');
 const pic = (n, c, at = 'src') => `<img class="${c}" ${at}="img/st/${n}.webp" alt="" width="720" height="1530" decoding="async"${at === 'src' ? ' loading="lazy"' : ''}>`;
@@ -55,7 +58,13 @@ const front = (h) => { const ds = DISHES.filter((d) => d.house === h.id);
 const kitchen = `<article class="hs kitchen">${pic('kitchen', 'face')}<p class="sign">Twelve Elbows</p><a class="glass" href="book.html" aria-label="Number 16, our kitchen. Book a table">${['biryani', 'paella', 'strawberry-tart'].map((d) => `<img src="img/s/${d}.webp" alt="" width="360" height="360" loading="lazy" decoding="async">`).join('')}</a><a class="kbtn" href="book.html">Number 16. Come in</a></article>`;
 const yours = `<article class="hs yours">${pic('yours', 'face')}${pic('yours-lit', 'lit', 'data-src')}${doorway('yours', 20, '')}<div class="note"><h3>Nobody yet</h3><p>Number 20 has a good oven and no dish on our table. If you live nearby and cook one thing better than anyone, it could be yours.</p><p><a href="street.html#apply">Offer your dish</a></p></div></article>`;
 { const f = HOUSES.map(front); f.splice(5, 0, kitchen); f.splice(7, 0, yours); row.innerHTML = f.join(''); }
-const light = (hs) => { const i = $('.lit[data-src]', hs); if (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); } };
+/* whoever's night it is has the lights on and the chimney going */
+const tonight = HOUSES.find((h) => h.day === new Date().toLocaleDateString('en-GB', { weekday: 'long' }));
+const plume = (n) => `<span class="smoke" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i};--n:${n};--x:${[8, 22, 14, 30, 4, 26, 18, 11, 33][i % 9]}px"></i>`).join('')}</span>`;
+$$('.hs', row).forEach((hs, i) => { const on = !!tonight && hs.dataset.h === tonight.id; if (on) hs.classList.add('tonight'); if (on || i % 3 === 1) hs.insertAdjacentHTML('beforeend', plume(on ? 14 : 8)); });
+if (tonight) $('.street-top p').append(` Tonight the lights are on at number ${tonight.no}.`);
+new IntersectionObserver(([e]) => { row.classList.toggle('live', e.isIntersecting); if (e.isIntersecting && tonight) light($('.tonight', row)); }, { rootMargin: '200px 0px' }).observe(row);
+function light(hs) { const i = $('.lit[data-src]', hs); if (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); } }
 row.addEventListener('pointerover', (e) => { const h = e.target.closest('.hs'); if (h) light(h); }); row.addEventListener('focusin', (e) => light(e.target.closest('.hs') || row));
 const openDoor = (hs, o) => { light(hs); $$('.hs.open', row).forEach((x) => { if (x !== hs) { x.classList.remove('open'); $('.door', x)?.setAttribute('aria-expanded', 'false'); } }); hs.classList.toggle('open', o); $('.door', hs).setAttribute('aria-expanded', o); };
 let rowMoved = 0;
@@ -124,7 +133,10 @@ function paintClock() {
   $('#ck-f').setAttribute('transform', `rotate(${h * 30})`); $('#ck-k').setAttribute('transform', `rotate(${mins * 6})`); $('#day-time').textContent = txt; clock.setAttribute('aria-valuenow', Math.round(mins)); clock.setAttribute('aria-valuetext', `${txt}, ${part.t}`);
   let i = 0; while (SKY[i + 1][0] < h) i++; const k = (h - SKY[i][0]) / (SKY[i + 1][0] - SKY[i][0]), A = hex(SKY[i][1]), B = hex(SKY[i + 1][1]), c = A.map((v, j) => Math.round(v + (B[j] - v) * k));
   const d = $('#day'); d.style.setProperty('--sky', `rgb(${c})`); d.style.setProperty('--cl', (.12 + .75 * clamp((c[0] * .3 + c[1] * .59 + c[2] * .11 - 40) / 120)).toFixed(2)); d.style.setProperty('--dayink', c[0] * .3 + c[1] * .59 + c[2] * .11 < 128 ? '#FFF6E3' : '#1B1430');
-  const arc = (p) => `translate(${Math.sin((p - .5) * Math.PI) * 46}vw,${-Math.cos((p - .5) * Math.PI) * 84}vh)`; $('.sun').style.transform = arc(clamp((h - 5.5) / 14.5, -.3, 1.3)); $('.moon').style.transform = arc(clamp(((h + 5.5) % 24 - .5) / 11, -.3, 1.3));
+  const arc = (p) => `translate(${Math.sin((p - .5) * Math.PI) * 46}vw,${-Math.cos((p - .5) * Math.PI) * 84}vh)`; $('.sun').style.transform = arc(clamp((h - 5.5) / 14.5, -.3, 1.3)); 
+  // the moon rises on the far side, behind the plate, and only shows once it is clear of the words
+  const mp = clamp(((h + 5.5) % 24 - .5) / 11, -.3, 1.3), up = Math.cos((mp - .5) * Math.PI), wide = innerWidth > 760, moon = $('.moon').style;
+  moon.transform = `translate(${wide ? 47 - 90 * Math.min(mp, .53) : 36 - 72 * mp}vw,${-up * 96}vh)`; moon.opacity = clamp((up - (wide ? .3 : .7)) / .18);
   if (part !== shownPart) {
     shownPart = part; $('#day-t').textContent = part.t; $('#day-d').textContent = part.d; $('#day-open').textContent = part.open ? 'The door is open.' : 'The door is shut. We open at seven.';
     flip = 1 - flip; const on = $(flip ? '#ck-b' : '#ck-a'), off = $(flip ? '#ck-a' : '#ck-b'); on.setAttribute('href', `img/s/${part.plate}.webp`); on.style.cssText = 'opacity:1;transition:opacity .35s'; off.style.cssText = 'opacity:0;transition:opacity .35s';
@@ -149,17 +161,18 @@ $('#bite').addEventListener('click', () => { const tell = () => { $('#end').data
 $('[data-form=tart]').addEventListener('submit', (e) => { e.preventDefault(); const f = e.target; if (!check(f)) return; f.innerHTML = '<h3 tabindex="-1">You are on the tart list</h3><p>One short email when the oven door opens. Run.</p>'; $('h3', f).focus(); });
 
 /* ---------- filming: ?reel plays the page by itself ---------- */
-if (REEL) {
+if (REEL && T) window.table = T;
+if (REEL && params.get('reel') !== 'film') {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms)), ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const run = (ms, f) => new Promise((r) => { const t0 = performance.now(); const k = (n) => { const p = clamp((n - t0) / ms); f(ease(p)); if (p < 1) requestAnimationFrame(k); else r(); }; requestAnimationFrame(k); });
   document.documentElement.style.scrollBehavior = 'auto'; const to = (sel, ms, off = 0) => { const y0 = scrollY, y1 = $(sel).getBoundingClientRect().top + scrollY + off; return run(ms, (p) => scrollTo(0, y0 + (y1 - y0) * p)); };
   addEventListener('load', async () => {
     await wait(2300); T?.goTo(5); await wait(2300); T?.goTo(2); await wait(2100);
-    await to('#street', 1100, innerHeight * .2); row.style.scrollSnapType = 'none'; const s0 = row.scrollLeft; run(2600, (p) => { row.scrollLeft = s0 + 700 * p; }); await wait(700); $('.hs[data-h=soler] .door')?.click(); await wait(2300);
+    await to('#row', 1200, row.offsetHeight - innerHeight); row.style.scrollSnapType = 'none'; const s0 = row.scrollLeft; run(2600, (p) => { row.scrollLeft = s0 + 700 * p; }); await wait(700); $('.hs[data-h=soler] .door')?.click(); await wait(2300);
     await to('#lay', 1000); for (let n = 2; n <= 8; n++) { range.value = n; lay(); await wait(230); } await wait(900);
     await to('#mop', 900, 40); const p = plates[0]; bread.classList.add('on'); let lx = null, ly = null;
     await run(1900, (k) => { const r = p.el.getBoundingClientRect(), a = k * 22, q = k * 270, x = 320 + Math.cos(a) * q, y = 320 + Math.sin(a) * q; p.wipe(lx ?? x, ly ?? y, x, y); lx = x; ly = y; bread.style.transform = `translate(${r.left + x / 640 * r.width - 60}px,${r.top + y / 640 * r.height - 55}px) rotate(${Math.sin(a) * 20}deg)`; }); p.done(); await wait(800);
-    await to('#day', 900); await run(2400, (k) => { mins = 560 + 800 * k; paintClock(); }); await wait(300);
+    await to('#day', 900); await run(2400, (k) => { mins = 560 + 930 * k; paintClock(); }); await wait(300);
     await to('#end', 1100); await wait(1300); for (let i = 0; i < 3; i++) { $('#bite').click(); await wait(600); }
   });
 }

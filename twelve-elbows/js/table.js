@@ -18,24 +18,42 @@ float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.1;
 const NIGHT = `
 uniform float uNight;uniform float uFlick;
 vec3 night(vec3 c,vec2 p){float d=length(p-vec2(0.,4.4));float g=exp(-d*d*.034)*uFlick;vec3 n=c*(vec3(.10,.09,.17)+vec3(1.25,.82,.46)*g);return mix(c,n,uNight);}`;
+// Daylight through a window with a tree outside: soft leaf shadows that sway over cloth, wood and food.
+const SUN = `
+uniform float uSun;uniform sampler2D uLeaf;
+vec3 sun(vec3 c,vec2 p){float t=uSun;vec2 q=mat2(.82,-.57,.57,.82)*p;q+=vec2(sin(t*.62+q.y*.55),sin(t*.47+q.x*.6))*.16;
+ float l=texture2D(uLeaf,(q*vec2(.62,.40)+vec2(t*.04,0.))*.125).r*.66+texture2D(uLeaf,(q*vec2(1.9,1.05)+vec2(sin(t*.8)*.14,3.))*.125).r*.34;l=smoothstep(.30,.66,l);
+ float bar=smoothstep(.02,.15,abs(fract(q.x*.11+.31)-.5))*smoothstep(.01,.10,abs(fract(q.y*.085+.18)-.5));
+ float k=l*bar;vec3 d=c*mix(vec3(.865,.875,.91),vec3(1.065,1.05,1.0),k);return mix(d,c,uNight);}`;
+const VPLATE = `varying vec3 vW;varying vec2 vL;varying vec2 vUv;varying vec2 vR;void main(){vUv=uv;vL=position.xz;vR=normalize(modelMatrix[0].xz);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
 const VWORLD = `varying vec3 vW;varying vec2 vL;varying vec2 vUv;void main(){vUv=uv;vL=position.xz;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
+
+/** Soft light and dark patches, made once as a small repeating picture so the shaders only have to look it up. */
+function leafShade() {
+  const S = 128, G = 8, g = Array.from({ length: G * G }, (_, i) => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }), px = new Uint8Array(S * S * 4), f = (v) => v * v * (3 - 2 * v);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const u = x / S * G, v = y / S * G, i = u | 0, j = v | 0, a = f(u - i), b = f(v - j), at = (m, n) => g[(n % G) * G + m % G];
+    px.fill(255 * mix(mix(at(i, j), at(i + 1, j), a), mix(at(i, j + 1), at(i + 1, j + 1), a), b), (y * S + x) * 4, (y * S + x) * 4 + 3); px[(y * S + x) * 4 + 3] = 255;
+  }
+  const t = new THREE.DataTexture(px, S, S); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
 
 export function createTable(canvas, opts = {}) {
   let renderer;
   const small = matchMedia('(max-width: 760px)').matches;
-  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !small || devicePixelRatio < 2, powerPreference: 'high-performance' }); } catch { return null; }
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: opts.sharp || !small || devicePixelRatio < 2, powerPreference: 'high-performance' }); } catch { return null; }
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // shaders below write final colours
-  const maxDpr = small ? 1.5 : 1.75; let dpr = Math.min(devicePixelRatio || 1, maxDpr);
+  const maxDpr = opts.sharp ? 3 : small ? 1.5 : 1.75; let dpr = Math.min(devicePixelRatio || 1, maxDpr);
   renderer.setPixelRatio(dpr);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1.6, 1, 120);
-  const shared = { uNight: { value: 0 }, uFlick: { value: 1 }, uTime: { value: 0 } };
+  const shared = { uNight: { value: 0 }, uFlick: { value: 1 }, uTime: { value: 0 }, uSun: { value: 0 }, uLeaf: { value: leafShade() } };
 
   /* cloth */
   const shadowPos = Array.from({ length: N }, () => new THREE.Vector4());
   const cloth = new THREE.Mesh(new THREE.PlaneGeometry(90, 90).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
     uniforms: { ...shared, a1: { value: rgb(DISHES[0].cloth[0]) }, b1: { value: rgb(DISHES[0].cloth[1]) }, p1: { value: 0 }, a2: { value: rgb(DISHES[0].cloth[0]) }, b2: { value: rgb(DISHES[0].cloth[1]) }, p2: { value: 0 }, uSpill: { value: 99 }, uServe: { value: new THREE.Vector4(0, SERVE_Z, 0, 0) }, uEdge: { value: 60 }, uBoard: { value: 1 } },
     vertexShader: VWORLD,
-    fragmentShader: `precision highp float;varying vec3 vW;uniform vec3 a1,b1,a2,b2;uniform float p1,p2,uSpill,uEdge,uBoard,uTime;uniform vec4 uServe;${NOISE}${NIGHT}
+    fragmentShader: `precision highp float;varying vec3 vW;uniform vec3 a1,b1,a2,b2;uniform float p1,p2,uSpill,uEdge,uBoard,uTime;uniform vec4 uServe;${NOISE}${NIGHT}${SUN}
 float sq(float x){float w=fwidth(x)*1.2;return clamp((abs(fract(x)-.5)-.25)/w+.5,0.,1.);}
 float ln(float x){float w=fwidth(x)*1.2;return 1.-clamp((abs(fract(x)-.5)-.085)/w+.5,0.,1.);}
 float pat(vec2 q,float t){
@@ -61,7 +79,7 @@ void main(){vec2 p=vW.xz;vec2 q=p*.72;
  if(uEdge<40.){float hang=d-(uEdge-.62);float drop=smoothstep(0.,.5,hang);float df=cos(an*19.+.9*sin(an*5.))*.6+cos(an*31.+1.7)*.5+cos(an*53.+.4)*.4;vec2 u=p/max(d,.01);float lt=dot(u,normalize(vec2(-.5,-.8)));float tn=dot(vec2(-u.y,u.x),normalize(vec2(-.5,-.8)));c*=1.+.09*exp(-pow((hang+.04)/.10,2.))*(.6+.6*lt);c*=1.-drop*(.24-.10*lt+.13*fold-.24*df*tn);
   vec2 t=mat2(.7071,-.7071,.7071,.7071)*p*.42;float ck=abs(sq(t.x)-sq(t.y));vec2 tc=floor(t*2.),tf=abs(fract(t*2.)-.5);float id=h21(tc+.5);float ge=max(tf.x,tf.y),gw=fwidth(t.x)*2.;vec3 fl=mix(vec3(.83,.79,.72),vec3(.56,.52,.49),ck)*(.90+.14*id)*(.88+.22*fbm(p*1.6+id*9.))*(.96+.07*vn(p*21.));fl*=1.+.10*smoothstep(.445,.475,ge)*(1.-smoothstep(.475,.485,ge));fl=mix(fl,vec3(.33,.30,.28),smoothstep(.484-gw,.488+gw,ge)*.85);fl+=vec3(.16,.15,.13)*exp(-pow(dot(p-vec2(-7.,-5.),vec2(.8,.6))*.2+.25*(id-.5),2.))*(1.-ck*.3);fl*=1.-.016*max(d-9.,0.);
   float fs=1.-smoothstep(uEdge-.6,uEdge+1.9,length(p-vec2(.55,.8)));fl*=1.-.62*fs;float aa=fwidth(d);c=mix(c,fl,smoothstep(er-aa,er+aa,d));}
- gl_FragColor=vec4(night(c,p),1.);}`
+ gl_FragColor=vec4(night(sun(c,p),p),1.);}`
   }));
   scene.add(cloth);
 
@@ -69,7 +87,7 @@ void main(){vec2 p=vW.xz;vec2 q=p*.72;
   const board = new THREE.Group(); scene.add(board);
   const wood = new THREE.Mesh(new THREE.CircleGeometry(BOARD, 128).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
     uniforms: { ...shared, sp: { value: shadowPos } }, vertexShader: VWORLD,
-    fragmentShader: `precision highp float;varying vec3 vW;varying vec2 vL;uniform vec4 sp[${N}];${NOISE}${NIGHT}
+    fragmentShader: `precision highp float;varying vec3 vW;varying vec2 vL;uniform vec4 sp[${N}];${NOISE}${NIGHT}${SUN}
 void main(){vec2 p=vL;float r=length(p);float id=floor(p.x/1.18+.5);float o=h21(vec2(id,3.7));vec2 g=vec2(p.x*2.1+o*40.,p.y*.17+o*13.);
  float warp=fbm(g*1.3)*2.2;float gr=fbm(vec2(g.x*3.4+warp,g.y*2.));float line=.5+.5*sin((g.x*5.+warp*5.)*2.4);
  vec3 c=mix(vec3(.33,.185,.105),vec3(.60,.375,.215),gr*.75+o*.22);c*=.86+.16*line;c*=.95+.1*vn(vec2(p.x*90.,p.y*2.5));
@@ -78,7 +96,7 @@ void main(){vec2 p=vL;float r=length(p);float id=floor(p.x/1.18+.5);float o=h21(
  float sh=0.;for(int i=0;i<${N};i++){vec4 s=sp[i];if(s.z>.01){float d=length(vW.xz-s.xy-vec2(.16,.24)*(1.+s.w*1.6));sh=max(sh,1.-smoothstep(s.z*.8,s.z*(1.16+s.w*.3),d));}}
  c*=1.-.55*sh;
  vec2 w=vW.xz;float sheen=exp(-pow(dot(w-vec2(-2.4,-3.2),vec2(.78,.62))*.36,2.));c+=vec3(1.,.93,.82)*sheen*.085*(1.-sh*.8);
- c*=1.-.25*smoothstep(${(BOARD - .2).toFixed(2)},${BOARD.toFixed(2)},r);
+ c*=1.-.25*smoothstep(${(BOARD - .2).toFixed(2)},${BOARD.toFixed(2)},r);c=sun(c,vW.xz);
  gl_FragColor=vec4(night(c,vW.xz),1.);}`
   }));
   wood.position.y = 0.42; board.add(wood);
@@ -98,8 +116,9 @@ void main(){vec2 p=vL;float r=length(p);float id=floor(p.x/1.18+.5);float o=h21(
   const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const plates = DISHES.map((d, i) => {
     const g = new THREE.Group();
-    const m = new THREE.ShaderMaterial({ uniforms: { ...shared, map: { value: null }, on: { value: 0 }, rim: { value: rgb(d.rim) }, sauce: { value: rgb(d.sauce) }, eaten: { value: 0 }, slice: { value: 0 }, bite: { value: 0 }, seed: { value: i * 7.3 } }, vertexShader: VWORLD,
-      fragmentShader: `precision highp float;varying vec3 vW;varying vec2 vL;varying vec2 vUv;uniform sampler2D map;uniform float on,eaten,slice,bite,seed;uniform vec3 rim,sauce;${NOISE}${NIGHT}
+    const m = new THREE.ShaderMaterial({ uniforms: { ...shared, map: { value: null }, on: { value: 0 }, rim: { value: rgb(d.rim) }, sauce: { value: rgb(d.sauce) }, eaten: { value: 0 }, slice: { value: 0 }, bite: { value: 0 }, seed: { value: i * 7.3 } }, vertexShader: VPLATE,
+      fragmentShader: `precision highp float;varying vec3 vW;varying vec2 vL;varying vec2 vUv;uniform sampler2D map;uniform float on,eaten,slice,bite,seed;uniform vec3 rim,sauce;varying vec2 vR;${NOISE}${NIGHT}${SUN}
+float lum(vec2 u){return dot(texture2D(map,u).rgb,vec3(.3,.59,.11));}
 void main(){vec2 p=vL;float r=length(p);vec3 c=mix(rim,texture2D(map,vUv).rgb,on);
  if(eaten>.001){vec2 lq=p/max(r,.05);float ld=dot(normalize(vW.xz-vec2(-3.,-9.)+vec2(.001)),vec2(0.,1.));vec3 cr=vec3(.90,.885,.85)*(1.-.10*smoothstep(.62,.70,r)*(1.-smoothstep(.72,.80,r)));cr*=1.+.05*smoothstep(.76,.86,r);cr=mix(cr,vec3(.16,.22,.42),.75*smoothstep(.012,.006,abs(r-.885)));cr+=.10*exp(-pow((p.x*.8+p.y*.6+.42)*4.,2.))*smoothstep(.95,.5,r);
   cr=mix(cr,mix(rim,vec3(.9),.55),smoothstep(.93,.95,r));
@@ -110,7 +129,11 @@ void main(){vec2 p=vL;float r=length(p);vec3 c=mix(rim,texture2D(map,vUv).rgb,on
    float sh=smoothstep(.10,0.,abs(min(e,0.)))*(1.-keep);cr*=1.-.28*sh*step(q,slice+.5);}
   c=mix(c,mix(cr,c,keep),eaten);}
  c*=1.04-.10*smoothstep(-1.,1.,(p.x*0.)+ (vW.z-vW.x)*.0);
- float ring=smoothstep(.965,.985,r);c=mix(c,c*1.12+.03,ring*.6);
+ float ring=smoothstep(.965,.985,r);c=mix(c,c*1.12+.03,ring*.6);c=sun(c,vW.xz);
+ // wet food: the picture's own light and dark give it a surface, and the window glints off it as the table turns
+ if(on>.5&&eaten<.5){float e=.0035,l0=lum(vUv);vec2 gr=vec2(lum(vUv+vec2(e,0.))-l0,l0-lum(vUv+vec2(0.,e)));vec2 gw=gr.x*vR+gr.y*vec2(-vR.y,vR.x);
+  vec3 n=normalize(vec3(-gw.x*4.2,1.,-gw.y*4.2));vec3 h=normalize(normalize(vec3(-5.,7.,-6.)-vW)+normalize(vec3(0.,18.,9.)-vW));float s=max(0.,pow(max(dot(n,h),0.),46.)-pow(max(h.y,0.),46.)*.9);
+  c+=vec3(1.,.96,.88)*s*.55*smoothstep(.90,.72,r)*smoothstep(.10,.42,l0)*(1.-uNight);}
  gl_FragColor=vec4(night(c,vW.xz),1.);}` });
     g.add(new THREE.Mesh(topGeo, m), new THREE.Mesh(sideGeo, solid(d.rim)));
     scene.add(g);
@@ -222,13 +245,13 @@ void main(){vec2 p=vL;float r=length(p);vec3 c=mix(rim,texture2D(map,vUv).rgb,on
 
   /* loop */
   const ease = (t) => 1 - Math.pow(1 - t, 3), back = (t) => { const c = 1.35; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
-  let slow = 0, frames = 0, acc = 0;
+  let slow = 0, frames = 0, acc = 0, odd = false;
   function frame(now) {
     raf = 0; if (!visible) return;
-    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; const t = now / 1000; shared.uTime.value = t;
+    const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; const t = now / 1000; shared.uTime.value = t; if (!reduced) shared.uSun.value += dt;
     // quality follows the machine
     acc += dt; frames++; if (acc > 1.2) { const f = frames / acc; if (f < 42 && dpr > .8) { if (++slow > 1) { dpr = Math.max(.8, dpr * .82); slow = 0; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); } } else slow = 0; acc = 0; frames = 0; }
-    let busy = false;
+    let busy = false, calm = false;
     S.intro = Math.min(1.6, S.intro + dt);
     // turn
     if (S.grabbing) busy = true;
@@ -257,15 +280,15 @@ void main(){vec2 p=vL;float r=length(p);vec3 c=mix(rim,texture2D(map,vUv).rgb,on
       const ea = S.mode === 'end' || S.night > .5 ? 1 : 0; p.m.uniforms.eaten.value = ea; p.m.uniforms.slice.value = ea && p.d.id === 'apple-tart' && S.bites < 4 ? .42 : 0; p.m.uniforms.bite.value = S.bites;
     });
     if (sv) u.uServe.value.set(sv.g.position.x, sv.g.position.z, PLATE * mix(1, SERVE_S, ease(sv.serve)) * smooth(sv.serve), clamp(sv.g.position.y - .2, 0, 2)); else u.uServe.value.z = 0;
-    const st = sv && sv.d.hot && S.mode === 'hero' && !reduced ? clamp((sv.serve - .7) / .3) : 0, su = steam.material.uniforms.k; su.value += (st - su.value) * (1 - Math.exp(-dt * (st ? 1.6 : 8))); steam.visible = su.value > .01; if (steam.visible) { steam.position.set(0, 1.2, SERVE_Z); busy = true; }
+    const st = sv && sv.d.hot && S.mode === 'hero' && !reduced ? clamp((sv.serve - .7) / .3) : 0, su = steam.material.uniforms.k; su.value += (st - su.value) * (1 - Math.exp(-dt * (st ? 1.6 : 8))); steam.visible = su.value > .01; if (steam.visible) { steam.position.set(0, 1.2, SERVE_Z); calm = !busy; busy = true; }
     // people lean in as plates go by
     people.forEach((p) => {
       const w = S.mode === 'lay' ? p.want : 0; const d = w - p.s; if (Math.abs(d) > .003) { p.s += reduced ? d : d * (1 - Math.exp(-dt * (w ? 6 : 12))); busy = true; } p.g.visible = p.s > .02; if (!p.g.visible) return;
       const da = wrap(p.goal - p.a); p.a += reduced ? da : da * (1 - Math.exp(-dt * 6)); const o = 6.35 + (1 - p.s) * 5; p.g.position.set(Math.sin(p.a) * o, .02, Math.cos(p.a) * o); p.g.rotation.y = p.a; const tight = S.guests > 10 ? .8 : .9; p.g.scale.setScalar(tight);
       const near = plates.some((q) => q.show > .6 && Math.abs(wrap(slotAngle(q.i) - p.a)) < .1) ? 1 : 0; p.reach += (near - p.reach) * (1 - Math.exp(-dt * 4)); p.arms[p.k % 2].position.z = -p.reach * .5; p.body.position.z = 2.62 - p.reach * .22 + Math.sin(t * 1.3 + p.k * 2) * .03; p.head.parent.rotation.y = Math.sin(t * .6 + p.k) * .05;
     });
-    if (S.mode === 'end' && !reduced) busy = true;
-    renderer.render(scene, cam); opts.onFrame?.(api);
+    const still = !busy || (steam.visible && calm); if (S.mode !== 'lay' && !reduced) busy = true; // the candle, or the leaves outside the window
+    if (!(small && still && (odd = !odd))) renderer.render(scene, cam); opts.onFrame?.(api);
     idle = busy ? 0 : idle + 1; if (idle < 8) raf = requestAnimationFrame(frame);
   }
   const smooth = (x) => x * x * (3 - 2 * x);
