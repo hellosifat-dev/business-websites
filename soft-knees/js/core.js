@@ -16,7 +16,16 @@ export function loop(el, fn) {
   let raf = 0, vis = false, last = 0;
   const go = (n) => { raf = 0; if (!vis || document.hidden) return; const dt = Math.min(.04, (n - last) / 1000 || .016); last = n; if (fn(dt, n) !== false) raf = requestAnimationFrame(go); };
   const up = () => { if (!raf && vis) { last = performance.now() - 16; raf = requestAnimationFrame(go); } };
-  new IntersectionObserver(([e]) => { vis = e.isIntersecting; up(); }, { rootMargin: '60px' }).observe(el); document.addEventListener('visibilitychange', up); return up;
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) el.primed = true; up(); }, { rootMargin: '60px' }).observe(el); document.addEventListener('visibilitychange', up); addEventListener('stage-ready', up);
+  PRIME.push({ el, fn }); primeSoon(); return up;
+}
+/* The first frame of a stage is the slow one. Each stage draws it once, in turn, while the page is idle. */
+const PRIME = []; let priming = 0;
+const idle = (f) => setTimeout(() => requestAnimationFrame(() => setTimeout(f, 0)), 220);
+function primeSoon() {
+  if (priming) return; priming = 1;
+  const next = () => { const p = PRIME.filter((q) => !q.el.primed).sort((x, y) => x.el.getBoundingClientRect().top - y.el.getBoundingClientRect().top)[0]; if (!p) { priming = 0; return; } p.el.primed = true; try { p.fn(0.001, performance.now()); } catch { /* it will draw when seen */ } idle(next); };
+  const go = () => setTimeout(() => idle(next), 600); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 }
 
 /* ---------- header and menu ---------- */

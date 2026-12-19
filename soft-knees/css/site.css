@@ -58,3 +58,8 @@ input,select,textarea{min-height:54px;padding:10px 14px;border:3px solid var(--i
 .sec p,.sec .norun,.lap-note,.mv-foot p,.coaches p,.vis-g p,.vis-g li,.three li,.lb-txt p,.age label,.flip span,.hours,.key{--h:color-mix(in srgb,var(--bg,var(--w1)) 92%,#fff);text-shadow:0 0 3px var(--h),0 0 7px var(--h),0 0 12px var(--h)}
 .moves p,.lap p,.flip span,.coach p,.lib p,.visit p,.visit li{--h:#f3f6f4}.box p,.kb *,.foot p,.foot label,.found p,.menu *,.btn,.lk *,.ph .btn,.norun,.fl *{text-shadow:none!important}
 @media(max-width:860px){.hero-side p{text-shadow:none!important}}
+
+/* reading and touch */
+::selection { background: var(--float); color: var(--ink); }
+.lap-note { max-width: min(40em, 100%); }
+@media (max-width: 800px) { .foot a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; } }

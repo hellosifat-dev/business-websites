@@ -240,27 +240,49 @@ export class Figure {
 let renderer = null, failed = false, RW = 0, RH = 0;
 function gl() {
   if (renderer || failed) return renderer;
-  try { const c = document.createElement('canvas'); renderer = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setPixelRatio(1); renderer.setClearColor(0, 0); renderer.autoClear = false; }
+  try { const c = document.createElement('canvas'); renderer = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setPixelRatio(1); renderer.setClearColor(0, 0); renderer.autoClear = false; renderer.debug.checkShaderErrors = false; }
   catch { failed = true; document.documentElement.classList.add('no-gl'); }
   return renderer;
 }
 export const hasGL = () => !!gl();
 export const DPR = () => Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 1.75);
+/* Shaders compile in the background (the browser does it off the page's thread). A stage draws nothing until its
+   programs are ready, so the page never freezes for a compile; the stage is woken with a 'stage-ready' event. */
+const STAGES = []; let warm = 0;
+function warmUp() {
+  if (warm) return; warm = setTimeout(function next() { const st = STAGES.find((s) => !s.prepping && !s.ownGL && !s.sync); if (!st) { warm = 0; return; } st.prep(); warm = setTimeout(next, 90); }, 300);
+}
 /** A canvas on the page. unit = CSS pixels for one metre. Origin: ox, oy in CSS pixels from its top left; y points up. */
 export class Stage {
-  constructor(canvas, { unit = 100, ox = 0, oy = 0 } = {}) { this.c = canvas; this.ctx = canvas.getContext('2d'); this.unit = unit; this.ox = ox; this.oy = oy; this.scene = new THREE.Scene(); this.cam = new THREE.OrthographicCamera(); this.cam.position.set(0, 0, 10); this.cam.near = .1; this.cam.far = 30; this.w = this.h = 0; this.passes = null; }
+  constructor(canvas, { unit = 100, ox = 0, oy = 0, own = false } = {}) { this.c = canvas; this.ownGL = own; this.ctx = own ? null : canvas.getContext('2d'); STAGES.push(this); warmUp(); this.ready = false; this.unit = unit; this.ox = ox; this.oy = oy; this.scene = new THREE.Scene(); this.cam = new THREE.OrthographicCamera(); this.cam.position.set(0, 0, 10); this.cam.near = .1; this.cam.far = 30; this.w = this.h = 0; this.passes = null; }
   size(w, h) { const d = this.d = DPR(); w = Math.round(w); h = Math.round(h); if (w === this.w && h === this.h && this.c.width === Math.round(w * d)) return; this.w = w; this.h = h; this.c.width = Math.round(w * d); this.c.height = Math.round(h * d); this.c.style.width = w + 'px'; this.c.style.height = h + 'px'; }
   /** Draws the scene. passes: a function called before each repeat, returns false to stop. */
   draw(passes) {
-    const r = gl(); if (!r || !this.w) return; const W = this.c.width, H = this.c.height;
+    if (this.ownGL) return this.drawOwn(); const r = gl(); if (!r || !this.w) return; const W = this.c.width, H = this.c.height;
+    if (!this.ready && !this.sync) { this.prep(r); this.ctx.clearRect(0, 0, W, H); return false; }
     if (W > RW || H > RH) { RW = Math.max(RW, W); RH = Math.max(RH, H); r.setSize(RW, RH, false); }
     const u = this.unit, c = this.cam; c.left = -this.ox / u; c.right = (this.w - this.ox) / u; c.top = this.oy / u; c.bottom = -(this.h - this.oy) / u; c.updateProjectionMatrix(); this.pre?.(r, W, H, RH);
     shared.uDpr.value = this.d; r.setViewport(0, RH - H, W, H); r.setScissor(0, RH - H, W, H); r.setScissorTest(true); r.clear();
     if (passes) { for (let i = 0; passes(i) !== false; i++) { r.render(this.scene, c); r.clearDepth(); } } else r.render(this.scene, c);
     this.ctx.clearRect(0, 0, W, H); this.ctx.drawImage(r.domElement, 0, 0, W, H, 0, 0, W, H); if (this.cast) { const k = u * this.d; shade(this.ctx, k * this.cast[0], k * this.cast[1], this.cast[2]); }
   }
+  /** A stage with a WebGL context of its own draws straight to its canvas: no copy into 2D, and its shadow is a CSS filter. */
+  drawOwn() {
+    if (!this.own) { if (!gl()) return; try { this.own = new THREE.WebGLRenderer({ canvas: this.c, alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); } catch { this.ownGL = false; this.ctx = this.c.getContext('2d'); return; } const r = this.own; r.outputColorSpace = THREE.LinearSRGBColorSpace; r.setPixelRatio(1); r.setClearColor(0, 0); r.debug.checkShaderErrors = false; }
+    const r = this.own, W = this.c.width, H = this.c.height; if (!this.w) return; if (!this.ready) { this.prep(r); return false; } if (r.getSize(_sz).x !== W || _sz.y !== H) { r.setSize(W, H, false); }
+    const u = this.unit, c = this.cam; c.left = -this.ox / u; c.right = (this.w - this.ox) / u; c.top = this.oy / u; c.bottom = -(this.h - this.oy) / u; c.updateProjectionMatrix();
+    shared.uDpr.value = this.d; r.setViewport(0, 0, W, H); r.render(this.scene, c);
+    if (this.cast && this.shadowAt !== this.unit) { this.shadowAt = this.unit; const k = this.unit, [x, y, a] = this.cast; this.c.style.filter = `drop-shadow(${(k * x).toFixed(1)}px ${(k * y).toFixed(1)}px ${(8.1 / this.d).toFixed(1)}px rgba(4,34,43,${a}))`; }
+  }
+  /** Starts the background compile of every material in the scene, hidden objects included. */
+  prep(r = this.own || gl()) {
+    if (this.prepping || !r) return; this.prepping = true; const hid = []; this.scene.traverse((o) => { if (!o.visible) { hid.push(o); o.visible = true; } });
+    let p; try { p = r.compileAsync(this.scene, this.cam); } catch { p = Promise.resolve(); } hid.forEach((o) => { o.visible = false; });
+    p.catch(() => {}).then(() => { this.ready = true; dispatchEvent(new Event('stage-ready')); });
+  }
   add(o) { this.scene.add(o); return o; }
 }
+const _sz = new THREE.Vector2();
 /** The soft shadow that whatever is on the canvas now throws on the wall behind it. */
 const low = document.createElement('canvas'), lc = low.getContext('2d');
 export function shade(c, dx, dy, a = .4) {

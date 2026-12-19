@@ -13,7 +13,7 @@ const AT = { land: .74, kong: .5, cat: .52, roll: .68, speed: .5, wallrun: .4, l
 function stills() { // one figure sits for all eight portraits
   if (!S) return; const f = new Figure({ w: .03 });
   $$('#reel button').forEach((b) => {
-    const m = MOVES.find((x) => x.id === b.dataset.m), st = new Stage($('canvas', b)), w = b.clientWidth - 10, h = w * .95; st.unit = w / 2.5; st.size(w, h); st.add(f.root);
+    const m = MOVES.find((x) => x.id === b.dataset.m), st = Object.assign(new Stage($('canvas', b)), { sync: true }), w = b.clientWidth - 10, h = w * .95; st.unit = w / 2.5; st.size(w, h); st.add(f.root);
     setMove(f, m, AT[m.id]); const p = f.root.position; st.ox = w / 2 - p.x * st.unit; st.oy = h * .5 + (p.y + .05) * st.unit; st.cast = [.06, .05, .3]; st.draw(); st.scene.remove(f.root);
     const c = st.ctx, k = st.unit * st.d; c.globalCompositeOperation = 'destination-over'; for (const [x, y, a, hh] of m.boxes) boxArt(c, 'b-teal', st.ox * st.d + x * k, st.oy * st.d - (y + hh) * k - k * .035, a * k, hh * k + k * .035, k); c.globalCompositeOperation = 'source-over';
   });

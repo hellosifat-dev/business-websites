@@ -16,7 +16,7 @@ export function strip(box, canvas, { ghosts = 9, look, onU, shift = 0 } = {}) {
     st.unit = Math.min((r.width - 40) / (m.len + .5), (r.height - 60) / top); st.ox = (r.width - m.len * st.unit) / 2 + shift * r.width; st.oy = r.height - 46; st.size(r.width, r.height); n = r.width < 700 ? Math.min(7, ghosts) : ghosts; dirty = true;
   };
   const print = () => { // the ghosts are drawn once and kept
-    fig.ghost(.56); st.draw((i) => { if (i >= n) return false; blocks.forEach((b) => { b.visible = i === 0; }); setMove(fig, m, i / (n - 1)); });
+    fig.ghost(.56); if (!st.ready) { st.prep(); fig.ghost(0); return; } st.draw((i) => { if (i >= n) return false; blocks.forEach((b) => { b.visible = i === 0; }); setMove(fig, m, i / (n - 1)); });
     bg.width = canvas.width; bg.height = canvas.height; const c = bg.getContext('2d'), k = st.unit * st.d; c.drawImage(canvas, 0, 0); c.globalCompositeOperation = 'destination-over'; for (const [x, y, w, h] of m.boxes) boxArt(c, 'b-teal', st.ox * st.d + x * k, st.oy * st.d - (y + h) * k - k * .035, w * k, h * k + k * .035, k); shade(c, k * .09, k * .07, .3); fig.ghost(0); blocks.forEach((b) => { b.visible = false; }); dirty = false;
   };
   const paint = () => { if (dirty) print(); setMove(fig, m, u); st.draw(); const c = st.ctx; c.globalCompositeOperation = 'destination-over'; c.drawImage(bg, 0, 0); c.globalCompositeOperation = 'source-over'; onU?.(u); };
