@@ -88,9 +88,10 @@ export function drift(u, count, bubbles) {
 }` })); m.frustumCulled = false; m.renderOrder = 50; return m;
 }
 export function loop(renderer, canvas, size, step, { phone = false } = {}) {
-  let raf = 0, last = 0, on = false, live = false, seen = true, slow = 0, n = 0, pr = 1; const cap = () => Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75) * pr;
+  let raf = 0, last = 0, on = false, live = false, seen = true, slow = 0, n = 0, pr = 1, cost = 0, half = false, odd = false, T = 0; const cap = () => Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75) * pr;
   const fit = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setPixelRatio(cap()); renderer.setSize(w, h, false); size(w, h, cap()); };
-  const go = (t) => { raf = requestAnimationFrame(go); const raw = (t - last) / 1000; last = t; step(Math.min(0.05, raw), t / 1000); if (++n > 60 && raw < 0.2) { slow = slow * 0.95 + raw * 0.05; if (slow > 0.0235 && pr > 0.75 && !REEL) { pr -= 0.15; slow = 0.014; n = 0; fit(); } } };
+  // a phone that needs more than 7 ms for one frame of the sea draws it every other frame, so the page keeps scrolling smoothly and the picture keeps its sharpness
+  const go = (t) => { raf = requestAnimationFrame(go); if (half && (odd = !odd)) return; const raw = (t - last) / 1000; last = t; const w0 = performance.now(); step(Math.min(0.05, raw), t / 1000); T += raw; if (T > 2 && raw < 0.2) { cost = cost * 0.94 + (performance.now() - w0) * 0.06; if (!half && cost > 7) half = true; else if (half && cost < 3.5) half = false; } if (!half && ++n > 60 && raw < 0.2) { slow = slow * 0.95 + raw * 0.05; if (slow > 0.0235 && pr > 0.75 && !REEL) { pr -= 0.15; slow = 0.014; n = 0; fit(); } } };
   const want = () => { const w = on && seen && !document.hidden; if (w && !raf) { last = performance.now(); raf = requestAnimationFrame(go); } else if (!w && raf) { cancelAnimationFrame(raf); raf = 0; } };
   new ResizeObserver(() => { fit(); if (!raf && live) step(0, last / 1000); }).observe(canvas); new IntersectionObserver((e) => { seen = e[0].isIntersecting; want(); }).observe(canvas); document.addEventListener('visibilitychange', want); fit();
   return { start() { on = live = true; want(); }, stop() { on = false; want(); }, fit };
