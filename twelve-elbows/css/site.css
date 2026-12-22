@@ -205,3 +205,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#C93524;border
 @media(max-width:760px){.no-gl .lay::after{position:relative;display:block;right:auto;top:auto;translate:none;width:86vw;margin:20px auto;box-sizing:border-box}.no-gl .end::after{width:70vw;right:15vw;top:44svh}}
 .no-gl .end{background:radial-gradient(circle at 70% 50%,#b4621f,#3a2012 46%,#1d1422)}
 .turn button{flex:0 0 auto}
+
+/* reading and touch */
+::selection { background: #FFC83A; color: #1B1430; }
+@media (max-width: 800px) { .foot li a, .foot nav a, .foot p a, .foot-end a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; } }
