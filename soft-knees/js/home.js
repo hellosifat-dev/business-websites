@@ -156,3 +156,14 @@ if (REEL && !reduced) {
 }
 
 boot();
+
+// The first time the browser paints a new kind of gradient, mask or soft shadow it builds a small program for the graphics card, and on
+// the way down the page that can stop everything for a moment. So once, while the page is idle, a copy of the sections below is painted
+// where nobody can see it (almost fully transparent, no pictures, nothing to click or read), and taken away a second later.
+function primePaint() {
+  const box = document.createElement('div'); box.setAttribute('aria-hidden', 'true'); box.inert = true;
+  box.style.cssText = 'position:fixed;inset:0;overflow:hidden;opacity:.004;pointer-events:none;z-index:2147483646;contain:strict';
+  for (const s of document.querySelectorAll('main > section:not(.hero), body > footer')) for (let y = 0; y < Math.min(s.offsetHeight, innerHeight * 4); y += innerHeight) { const c = s.cloneNode(true); c.querySelectorAll('[id]').forEach((e) => e.removeAttribute('id')); c.removeAttribute('id'); c.querySelectorAll('canvas, img, video').forEach((e) => e.replaceWith()); c.style.position = 'absolute'; c.style.inset = `${-y}px 0 auto`; box.append(c); } // each section in screen-high slices
+  document.body.append(box); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => { box.replaceWith(); r(); }, 1000))));
+}
+{ const go = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(() => primePaint(), { timeout: 1500 }), 900); if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true }); }
