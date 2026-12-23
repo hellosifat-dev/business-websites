@@ -1,6 +1,7 @@
 // The journey as one scene. Everything is a pure function of u (0 = factory gate, END = shop door), so it runs both ways.
 import * as THREE from '../../vendor/three.min.js';
 import { Kit, C, paint, fontsReady } from './kit.js';
+import { loadModel } from './model.js';
 import { U, SMALL, herd, makeSky, makeWaterMat } from './look.js';
 import { makeBox, makeLorry, makeFerry, makeTrain, makeCrane, makePerson, BOX } from './vehicles.js';
 import { ground, roads, places, roadY, smooth, clamp, mix, WATER, rnd } from './scenery.js';
@@ -54,7 +55,7 @@ const ENV = [
 const CAM = [
   [0, [14.5, 2.1, 14.5], [-0.6, 3.3, -2.5], 38], [0.55, [12, 3.2, 17], [1.5, 3.4, -4], 38], [1.05, [4, 5.4, 25], [3.5, 3.4, -5], 36], [1.5, [-19, 9, 19], [8, 2.6, -3], 38], [2.0, [3, 5, 25], [5, 4.2, -4], 36],
   [2.5, [15, 3.4, 13], [1, 2.8, -1], 38], [2.95, [2, 7, 28], [3, 4, -6], 36], [3.45, [-20, 17, 27], [14, 1, -5], 38], [3.9, [-5, 10, 33], [2, 3, -5], 38], [4.3, [26, 5.5, 27], [2, 3.5, -5], 38], [4.62, [1, 4.2, 37], [1, 5.2, -6], 38],
-  [5.05, [-22, 9, 25], [7, 3.5, -4], 38], [5.45, [-13, 6.5, 21], [0, 5.5, -5], 40], [5.75, [-10, 10, 23], [0, 5.5, 2], 40], [6.1, [13, 5, 26], [3, 3, 0], 38], [6.45, [26, 4.6, 19], [7, 3.2, 0], 36], [6.8, [2, 5, 30], [4, 4.4, 0], 36], [7.15, [-21, 12, 30], [9, 5, 0], 40],
+  [5.05, [-22, 9, 25], [7, 3.5, -4], 38], [5.45, [-6, 6, 25], [0, 5.2, -5], 40], [5.75, [-2.5, 7.5, 27], [0, 5.3, 0], 40], [6.1, [13, 5, 26], [3, 3, 0], 38], [6.45, [26, 4.6, 19], [7, 3.2, 0], 36], [6.8, [2, 5, 30], [4, 4.4, 0], 36], [7.15, [-21, 12, 30], [9, 5, 0], 40],
   [7.5, [-14, 7.5, 24], [2, 6.5, -6], 40], [7.85, [-9, 6, 24], [6, 5.4, -6], 40], [8.2, [3, 3.8, 20], [4.2, 3.4, -5], 38], [8.5, [6.5, 3.2, 18], [3.9, 3.2, -6], 38]
 ];
 function camAt(u, out) {
@@ -93,12 +94,12 @@ export class World {
     this.mir = new THREE.WebGLRenderTarget(mobile ? 256 : 640, mobile ? 320 : 400, { type: THREE.HalfFloatType, colorSpace: THREE.SRGBColorSpace }); this.mir.isXRRenderTarget = true; /* same output as the screen, so each material keeps one programme */ this.eye = new THREE.PerspectiveCamera(); this.eye.layers.set(1); U.uMir.value = this.mir.texture;
   }
   async build() {
-    await fontsReady();
+    await Promise.all([fontsReady(), loadModel('mill')]);
     const s = this.scene, breathe = () => new Promise(r => setTimeout(r));
     s.add(this.sky = makeSky(), await ground()); await breathe();
     s.add(roads()); this.places = places(); s.add(this.places); await breathe();
     this.lorryA = makeLorry(C.white, C.red); await breathe(); this.lorryB = makeLorry(C.spruce, C.white); await breathe(); this.box = makeBox(); await breathe(); this.ferry = makeFerry(); this.train = makeTrain();
-    this.crane = makeCrane(); this.crane.position.x = X_CRANE; this.crane2 = makeCrane(); this.crane2.position.x = X_CRANE2; await breathe();
+    const fl = this.flood = new THREE.SpotLight("#FFE9C2", 0, 46, 0.62, 0.6, 1.2); s.add(fl, fl.target); this.crane = makeCrane(); this.crane.position.x = X_CRANE; this.crane2 = makeCrane(); this.crane2.position.x = X_CRANE2; await breathe();
     for (const o of [this.lorryA, this.lorryB, this.box, this.ferry, this.train]) o.traverse(q => { if (q.isMesh && q !== o.userData.under && q !== o.userData.beam) q.layers.enable(1); });
     s.add(this.lorryA, this.lorryB, this.box, this.ferry, this.train, this.crane, this.crane2);
     this.person = makePerson(C.yellow); this.person.position.set(X_SHOP + 12, 0.16, -5); this.person.rotation.y = -0.9;
@@ -176,6 +177,7 @@ export class World {
     this.placeLorry(this.lorryA, s.lorryA, s.on === 'sea' ? bob + 0.06 : 0, u < 5.4, roll); this.placeLorry(this.lorryB, s.lorryB, 0, u > 7.7, 0);
     const carried = s.on === 'road' || s.on === 'sea', src = u < 6 ? this.lorryA : this.lorryB, body = src.userData.body;
     this.box.position.set(s.x, s.y + (carried ? src.position.y + body.position.y : 0), s.z); this.box.rotation.set(roll, 0, carried ? src.rotation.z + body.rotation.z : 0);
+    this.flood.position.set(X_CRANE - 3, 13.5, 13); this.flood.target.position.set(X_CRANE, s.on === 'crane' ? s.y : 3, u > 5.4 && u < 6.4 ? s.z : LANE); this.flood.intensity = 170 * smooth(5.15, 5.4, u) * (1 - smooth(6.1, 6.4, u));
     if (s.on === 'crane') this.box.rotation.x = Math.sin(t * 1.6) * 0.012 * clamp((s.y - 2) / 3);
     this.train.position.set(s.train, 0, RAIL); this.train.visible = u > 4.6;
     const beams = [[this.lorryA, Math.max(E.night > 0.62 ? (E.night - 0.62) / 0.38 : E.rain * 0.45, u < 0.8 ? 0.5 * (1 - u) : 0)], [this.lorryB, u > 7.7 ? 0.25 : 0], [this.train, u > 5.9 ? E.night * 0.9 * (1 - smooth(7.2, 7.4, u)) : 0]];
@@ -195,11 +197,20 @@ export class World {
     const zc = u > 5.4 && u < 7.62 ? mix(LANE, RAIL, smooth(5.5, 6.1, u) * (1 - smooth(7.3, 7.6, u))) : LANE, L = this.lean;
     L[0] += (this.ptr[0] - L[0]) * Math.min(1, dt * 3); L[1] += (this.ptr[1] - L[1]) * Math.min(1, dt * 3); L[2] += (clamp(this.vel * 0.03, -2.4, 2.4) - L[2]) * Math.min(1, dt * 4);
     q.fov = c.fov + T * 5; q.position.set(s.x + c.p[0] * back - L[2] + L[0] * 1.3, gy + c.p[1] * (1 + T * 0.5) - L[1] * 0.7, zc + c.p[2] * back);
-    const k = LK.set(s.x + c.l[0] * (1 - T * 0.75) - L[2], gy + c.l[1] - T * 2.6, zc + c.l[2]); q.lookAt(k);
-    if (this.offX || this.offY) q.setViewOffset(this.w, this.h, this.offX * this.w, (this.offY || 0) * this.h, this.w, this.h);
-    q.updateProjectionMatrix(); this.sky.position.copy(q.position); 
+    const k = LK.set(s.x + c.l[0] * (1 - T * 0.75) - L[2], gy + c.l[1], zc + c.l[2]); q.clearViewOffset(); q.lookAt(k); this.frame(q, k, s, dt);
+    this.sky.position.copy(q.position); 
     for (const o of [this.rain, this.snow]) o.material.uniforms.o.value.copy(k).lerp(q.position, 0.55);
     this.sun.target.position.set(s.x + 4, 0, zc - 4); this.sun.position.copy(this.sun.target.position).addScaledVector(this.dir, 90); if (this.dir.y < 0.25) this.sun.position.y = this.sun.target.position.y + 90 * 0.25;
+  }
+  // room: the part of the screen that no text covers, in pixels. The load is moved into it, and on a narrow screen the camera steps back until all of it fits
+  frame(q, k, s, dt) {
+    const R = this.room, W = this.w, H = this.h; q.updateProjectionMatrix(); if (!R) return;
+    const a = s.x - 4.4, b = s.x + (s.on === 'road' || s.on === 'sea' ? 7 : 4.4), y = this.box.position.y - 1.25, z = s.z, m = this.ext ||= [0, 0, 0, 0];
+    const see = () => { q.updateMatrixWorld(); q.matrixWorldInverse.copy(q.matrixWorld).invert(); m[0] = m[2] = 1e9; m[1] = m[3] = -1e9; for (let i = 0; i < 8; i++) { MT.set(i & 1 ? a : b, y + (i & 2 ? 0 : 4), z + (i & 4 ? 1.25 : -1.25)).project(q); const X = (MT.x + 1) / 2 * W, Y = (1 - MT.y) / 2 * H; if (X < m[0]) m[0] = X; if (X > m[1]) m[1] = X; if (Y < m[2]) m[2] = Y; if (Y > m[3]) m[3] = Y; } };
+    see(); const big = Math.max((m[1] - m[0]) / (R.r - R.l), (m[3] - m[2]) / (R.b - R.t)); if (big > 1) { q.position.sub(k).multiplyScalar(Math.min(big, 1.7)).add(k); see(); }
+    let x = -0.11 * W, v = 0; if (R.stack) { x = (m[0] + m[1]) / 2 - (R.l + R.r) / 2; v = (m[2] + m[3]) / 2 - (R.t + (R.b - R.t) * 0.56); } else { const lo = m[0] - R.l, hi = m[1] - R.r; if (x > lo) x = lo; if (x < hi) x = Math.min(hi, lo); }
+    const o = this.off, e = !o || this.reduced ? 1 : 1 - Math.exp(-dt * 4.5); if (!o) this.off = [x, v]; else { o[0] += (x - o[0]) * e; o[1] += (v - o[1]) * e; }
+    q.setViewOffset(W, H, this.off[0], this.off[1], W, H); q.updateMatrixWorld();
   }
   placeLorry(l, x, y, active, roll) {
     const land = x < 440, b = l.userData.body;

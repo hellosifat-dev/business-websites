@@ -1,8 +1,8 @@
 // A small stage for single objects: the open box on its scale, the vehicles on the fleet page, the lorry in the footer.
 import * as THREE from '../../vendor/three.min.js';
 import { Kit, C, glow, machine, fontsReady, standing } from './kit.js';
-import { U, L, SMALL, light, land, road, foliage, makeWaterMat } from './look.js';
-import { pine, instanced } from './scenery.js';
+import { U, L, SMALL, light, land, road, makeWaterMat } from './look.js';
+import { plants } from './plants.js';
 import { makeBox, makeLorry, makeFerry, makeTrain, BOX } from './vehicles.js';
 import { GOODS, MAX_PALLETS, MAX_KG } from '../data.js';
 import { reduced, clamp } from '../core.js';
@@ -117,7 +117,7 @@ export class Showroom extends Stage {
     const ferry = new THREE.Group(), F = makeFerry(), l3 = makeLorry(), b3 = makeBox(); b3.position.y = BOX.deck; l3.add(b3); l3.userData.beam.visible = false; l3.position.set(-2, 0.06, 1.5); F.add(l3); F.position.y = 2.4; for (const r of F.userData.ramps) r.rotation.z = r.userData.s * 1.25; ferry.add(F); this.ferry = F;
     const sea = new THREE.Mesh(new THREE.CircleGeometry(31, 72).rotateX(-Math.PI / 2), makeWaterMat(SMALL)); sea.material.userData.u.wa.value = 0.12; sea.position.y = 0.5; sea.receiveShadow = true; ferry.add(sea);
     const train = new THREE.Group(), T = makeTrain(), b4 = makeBox(); b4.position.y = 1.24; T.add(b4); T.userData.beam.visible = false; T.position.x = 4; train.add(T); const tr = new Kit(); tr.box(112, 0.2, 4.4, ['#77736c', 0.95, 0, L.gravel], -26, -0.05, 0); for (let i = 0; i < 160; i++) tr.bx(0.26, 0.1, 2.5, 0.01, ['#6f665c', 0.9, 0, L.wood], -81 + i * 0.7, 0.07, 0); for (const z of [0.72, -0.72]) { tr.box(112, 0.13, 0.05, ['#5b4436', 0.8, 0.2], -26, 0.19, z); tr.box(112, 0.035, 0.075, ['#c9cdcd', 0.18, 1], -26, 0.272, z); tr.box(112, 0.02, 0.14, ['#5b4436', 0.8, 0.2], -26, 0.13, z); } train.add(tr.mesh()); T.position.y = -0.1;
-    this.set = { box: [boxG, 15, 2.5, 5], lorry: [lorry, 19, 2.1, 5.5], ferry: [ferry, 68, 6, 22], train: [train, 34, 2.6, 8] }; for (const k in this.set) { this.set[k][0].visible = false; this.scene.add(this.set[k][0]); }
+    this.set = { box: [boxG, 16.5, 1.75, 5], lorry: [lorry, 20.5, 1.9, 5.5], ferry: [ferry, 78, 5, 25], train: [train, 34, 2.6, 8] }; for (const k in this.set) { this.set[k][0].visible = false; this.scene.add(this.set[k][0]); }
     this.camV = [19, 2.1, 5.5]; this.onSize = a => { this.far = a < 1.1 ? clamp(1.5 / a, 1, 1.9) : 1.1; if (this.w > 1060) this.camera.setViewOffset(this.w, this.h, -0.15 * this.w, -0.07 * this.h, this.w, this.h); else this.camera.clearViewOffset(); }; this.onSize(this.w / this.h);
   }
   show(id) { if (id === this.cur) return; this.next = id; this.swap = this.cur ? 0 : 0.5; if (!this.cur) this.use(id); }
@@ -126,7 +126,7 @@ export class Showroom extends Stage {
     dt = Math.min(dt, 0.04); if (this.swap < 1) { const b = this.swap; this.swap = Math.min(1, b + dt * (reduced ? 9 : 1.7)); if (b < 0.5 && this.swap >= 0.5) this.use(this.next); } const s = this.swap, off = s < 0.5 ? s * s * 4 : -((1 - s) ** 2) * 4, g = this.set[this.cur]; const ob = g[0]; ob.position.x = (this.cur === 'lorry' ? -1.2 : 0) + off * g[1] * 0.9;
     this.yaw += this.v * dt; this.v *= Math.exp(-dt * 3); const roll = ob.position.x; this.lorry.userData.wheels.forEach(w => { w.rotation.z = -roll / 0.52 - this.yaw * 3; }); this.ferry.rotation.z = reduced ? 0 : Math.sin(t * 0.8) * 0.012; this.ferry.position.y = 2.4 + (reduced ? 0 : Math.sin(t) * 0.16);
     if (this.openT > 0.02 && this.cur === 'box') { const w = -1.86, d = Math.atan2(Math.sin(w - this.yaw), Math.cos(w - this.yaw)); if (!this.held) this.yaw += d * Math.min(1, dt * 3) * (this.aim ? 1 : 0); } this.open += (this.openT - this.open) * Math.min(1, dt * 4); this.box.userData.doors.forEach(d => { d.rotation.y = d.userData.s * this.open * 2.75; }); this.cargo.visible = this.open > 0.01; this.box.children.at(-1).visible = this.open < 0.01;
-    const d = g[1] * this.far, a = this.yaw; this.camera.position.set(Math.sin(a) * d, g[3], Math.cos(a) * d); this.camera.lookAt(0, g[2], 0);
+    const d = g[1] * (this.cur === 'box' && this.w < 1061 ? Math.max(1, this.far * 0.7) : this.far), a = this.yaw; this.camera.position.set(Math.sin(a) * d, g[3], Math.cos(a) * d); this.camera.lookAt(0, g[2], 0);
   }
 }
 
@@ -144,10 +144,10 @@ export class NightDrive extends Stage {
   async build() {
     const s = this.scene; await rest(); this.lorry = makeLorry(C.white, C.red); await rest(); this.box = makeBox(); await rest(); this.box.position.y = BOX.deck; this.lorry.userData.body.add(this.box); this.lorry.position.set(-1, 0, 1.85); this.lorry.rotation.y = Math.PI; s.add(this.lorry);
     let q = 5; const rn = () => { q = (q * 16807) % 2147483647; return q / 2147483647; }, list = []; for (let i = 0; i < (SMALL ? 60 : 110); i++) { const x = rn() * 160 - 80, z = -8.5 - rn() * rn() * 46, f = 0.7 + rn() * 0.8; list.push([x, -0.2, z, f], [x + 160, -0.2, z, f]); }
-    this.trees = instanced(pine(true), foliage(), list, false); this.trees.frustumCulled = false; s.add(this.trees); await rest();
+    this.trees = plants(list, ['snow0', 'snow1', 'snow2', 'snow3'], 9, { shadow: false }); this.trees.frustumCulled = false; s.add(this.trees); await rest();
     const n = new Float32Array(SMALL ? 900 : 1800); for (let i = 0; i < n.length; i += 3) { n[i] = rn() * 50 - 25; n[i + 1] = rn() * 14; n[i + 2] = rn() * 22 - 8; } const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(n, 3)); const fl = document.createElement('canvas'); fl.width = fl.height = 32; const fc = fl.getContext('2d'), gr = fc.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.7)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); fc.fillStyle = gr; fc.fillRect(0, 0, 32, 32);
     this.snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: '#dfe9ff', size: 0.11, map: new THREE.CanvasTexture(fl), transparent: true, depthWrite: false })); this.snow.frustumCulled = false; s.add(this.snow);
-    this.onSize = a => { this.far = a < 1.4 ? 1.5 : 1; }; this.onSize(this.w / this.h); this.step(0.016, 0); return this.ready();
+    this.onSize = a => { this.far = a < 1.4 ? Math.max(1.5, 1.06 / a) : 1; }; this.onSize(this.w / this.h); this.step(0.016, 0); return this.ready();
   }
   hoot() { this.flash = 1; this.boost = 3; this.bv = 2.6; }
   step(dt, t) {

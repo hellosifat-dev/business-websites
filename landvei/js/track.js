@@ -24,7 +24,7 @@ show(findShipment(new URLSearchParams(location.search).get('no') || '') || findS
 
 (async () => {
   if (!hasGL()) { $('.live').style.background = '#17304C url(img/still-3.jpg) center / cover'; $('#live').style.opacity = 0; return; }
-  const { World } = await import('./world/world.js'), phone = matchMedia('(max-width: 700px)').matches; const w = new World($('#live'), { mobile: phone, reduced }); await w.build(); w.offX = phone ? 0 : -0.12; w.offY = phone ? -0.13 : 0; world = w; addEventListener('resize', () => world.resize());
+  const { World } = await import('./world/world.js'), phone = matchMedia('(max-width: 700px)').matches; const w = new World($('#live'), { mobile: phone, reduced }); const room = () => { const L = $('.live'), ui = $('.live-ui'), now = $('.now'), W = L.clientWidth, H = L.clientHeight, stack = W < 900; w.room = stack ? { stack, l: W * 0.045, r: W * 0.955, t: ui.offsetTop + ui.offsetHeight + 14, b: now.offsetTop - 14 } : { l: ui.offsetLeft + ui.offsetWidth + 60, r: W - 36, t: 96, b: now.offsetTop - 14 }; }; await w.build(); room(); world = w; addEventListener('resize', () => { world.resize(); room(); });
   whileVisible($('.live'), (dt, t, ms) => { u = reduced ? want : u + (want - u) * (1 - Math.exp(-dt * 2.6)); world.set(u); world.step(dt, t); world.draw(); if (t > 4) world.pace(ms); });
 })();
 

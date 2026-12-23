@@ -12,6 +12,7 @@ const DARK = u => u > 4.62 && u < 7.25; // stretches where the header needs ligh
 /* ---------- the journey ---------- */
 const span = () => J.offsetHeight - innerHeight, toU = y => clamp((y - J.offsetTop) / span()) * END, toY = u => J.offsetTop + u / END * span();
 const sheets = $$('.sheet'), range = $('#drive'), stops = $$('.drive li'), facts = $$('.facts dd'), stampBox = $('.stamps'), hint = $('.hint');
+const docket = $('.docket'), pile = $('.sheets');
 let world = null, u = 0, cur = -1, wasDriven = false;
 const at = (v, k) => { let i = 1; while (i < LOG.length - 1 && LOG[i][0] < v) i++; const a = LOG[i - 1], b = LOG[i], t = clamp((v - a[0]) / (b[0] - a[0])); return a[k] + (b[k] - a[k]) * t; };
 STAGES.forEach((s, i) => { const e = document.createElement('div'); e.className = 'stamp'; e.style.setProperty('--r', [-9, 12, -15, 8, -6, 14, -11, 6][i] + 'deg'); e.innerHTML = `<b>${esc(s.stamp)}</b>${esc(s.place)}`; stampBox.append(e); });
@@ -27,19 +28,29 @@ function paint(v) {
     const old = sheets[cur], fwd = n > cur; cur = n;
     if (old) { old.classList.remove('on'); old.inert = true; if (fwd) { old.classList.add('torn'); setTimeout(() => old.classList.remove('torn'), 560); } }
     sheets[n].classList.remove('torn'); sheets[n].classList.add('on'); sheets[n].inert = false; stamps.forEach((s, i) => s.classList.toggle('on', i === n - 1));
-    stops.forEach((s, i) => s.classList.toggle('on', i === Math.max(0, n - 1))); V.dataset.still = v < 3.2 ? 1 : v < 5.4 ? 2 : v < 7.4 ? 3 : 4;
+    stops.forEach((s, i) => { s.classList.toggle('on', i === Math.max(0, n - 1)); s.classList.toggle('past', i < n - 1); }); fold(); V.dataset.still = v < 3.2 ? 1 : v < 5.2 ? 2 : v < 7.2 ? 3 : 4;
   }
   const h = at(v, 2), d = Math.floor(h / 24), m = Math.floor(h % 1 * 60 / 5) * 5; put(facts[0], `${DAYS[d]} ${String(Math.floor(h % 24)).padStart(2, '0')}:${String(m).padStart(2, '0')}`); put(facts[1], `${Math.round(at(v, 1)).toLocaleString('en-GB')} km`); put(facts[2], `${Math.round(at(v, 3)).toString().replace('-', '−')} °C`);
   if (document.activeElement !== range || !range.matches(':active')) range.value = v; range.setAttribute('aria-valuetext', `${STAGES[Math.max(0, cur - 1)].place}, ${facts[0].textContent}`);
   const h1 = heroH; if (v < 0.6 || h1.style.visibility !== 'hidden') { h1.style.opacity = 1 - clamp((v - 0.16) / 0.22); h1.style.transform = `translateY(${-v * 120}px)`; h1.style.visibility = v > 0.4 ? 'hidden' : ''; } hint.classList.toggle('off', v > 0.3 || wasDriven);
 }
 
+// the docket is as tall as what it says; the picture gets the rest
+let room = null;
+function fold() {
+  if (cur < 0) return; const h = sheets[cur].offsetHeight; pile.style.height = h + 'px';
+  const W = V.clientWidth, H = V.clientHeight, stack = W / H < 1, top = H - parseFloat(getComputedStyle(docket).bottom) - (docket.offsetHeight - pile.offsetHeight + h), head = stack && cur === 0 ? heroH.offsetTop + heroH.offsetHeight + 4 : stack ? 84 : 76;
+  room = stack ? { stack, l: W * 0.045, r: W * 0.955, t: head, b: top - 12 } : { l: docket.offsetLeft + docket.offsetWidth + 72, r: W - 36, t: head, b: H - 96 }; if (world) world.room = room;
+}
+document.fonts && document.fonts.ready.then(fold);
+
 async function startWorld() {
   if (!hasGL()) throw new Error('no webgl');
-  const { World } = await import('./world/world.js'); const w = new World($('#world'), { mobile: phone, reduced }); await w.build(); w.offX = phone ? 0 : -0.11; world = w; u = toU(scrollY); world.set(u); world.step(0.016, 0); world.draw();
+  const { World } = await import('./world/world.js'); const w = new World($('#world'), { mobile: phone, reduced }); w.room = room; await w.build(); w.room = room; world = w; u = toU(scrollY); world.set(u); world.step(0.016, 0); world.draw(); root.classList.add('gl-on');
 }
-startWorld().catch(() => { world = null; root.classList.add('no-gl'); }).finally(() => { openDoors(); setTimeout(bootReel, 900); });
-setTimeout(openDoors, 2600);
+// the first picture is a photograph of the same scene, so the doors need not wait for it to be built
+requestAnimationFrame(() => setTimeout(openDoors, 40));
+startWorld().catch(() => { world = null; root.classList.add('no-gl'); $$('.still[data-src]').forEach(i => { i.src = i.dataset.src; }); }).finally(() => setTimeout(bootReel, 900));
 
 let fling = 0, held = false;
 whileVisible(J, (dt, t, ms) => {
@@ -48,7 +59,7 @@ whileVisible(J, (dt, t, ms) => {
   if (world) { world.set(u); world.step(dt, t); world.draw(); if (t > 4) world.pace(ms); }
 });
 paint(toU(scrollY));
-addEventListener('resize', () => { lastV = -1; world && world.resize(); });
+addEventListener('resize', () => { lastV = -1; fold(); world && world.resize(); });
 
 // take hold of the lorry: drag it forwards or back and the page follows
 const canvas = $('#world'); let vx = 0, lastT = 0;

@@ -16,7 +16,7 @@ Overland freight between Central Europe and the far north, shown as one continuo
 
 ## Use it
 
-MIT licensed. Run `npx serve .` and open http://localhost:3000. There is no build step, and three.js is bundled in `vendor/`. Add `?reel` to the address for a hands-free tour.
+MIT licensed. Run `npx serve .` and open http://localhost:3000. There is no build step, and three.js is bundled in `vendor/`. The lorry, the mill, the trees and the car are own models made in Blender, with their shade baked in. Surface photographs, leaves and firs come from [Poly Haven](https://polyhaven.com) (CC0). The typefaces Anybody and Overpass (SIL Open Font License) are served from `fonts/`. Add `?reel` to the address for a hands-free tour.
 
 All demos: https://sifat.codes/#websites · Instagram: [@sifat.ahmed_](https://www.instagram.com/sifat.ahmed_/) · hello@sifat.email
 

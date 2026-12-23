@@ -2,7 +2,9 @@
 import * as THREE from '../../vendor/three.min.js';
 import { SimplexNoise } from '../../vendor/three.min.js';
 import { Kit, C, paint, glow, standing, textTexture, board } from './kit.js';
-import { SMALL, L, Cards, foliage, land, road, herd } from './look.js';
+import { SMALL, L, land, road, herd, body } from './look.js';
+import { rows } from './plants.js';
+import { model, shape } from './model.js';
 import { tank } from './lorry.js';
 
 let seed = 7;
@@ -111,42 +113,6 @@ export function instanced(geo, mat, list, shadow = true) {
   list.forEach(([x, y, z, s = 1, sy = s], i) => { o.position.set(x, y, z); o.rotation.set((x * 7.1 % 1) * 0.05, (x * 3.7 + z) % 6.28, (z * 5.3 % 1) * 0.05); o.scale.set(s, sy, s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); const v = 0.8 + Math.abs(x * 12.9898 + z * 78.233) % 1 * 0.42; m.setColorAt(i, c.setRGB(v * (0.94 + Math.abs(z * 3.3) % 1 * 0.2), v, v * 0.94)); });
   m.castShadow = shadow; m.receiveShadow = true; m.computeBoundingSphere(); return m;
 }
-// long rows are split so that only the part in view is drawn
-function rows(geo, mat, list, shadow, step = 90) {
-  const g = new THREE.Group(), by = {}; for (const p of list) (by[Math.floor(p[0] / step)] ||= []).push(p); for (const b of Object.values(by)) g.add(instanced(geo, mat, b, shadow)); return g;
-}
-const unit = v => { const l = Math.hypot(...v) || 1; return v.map(q => q / l); }, lin = h => { const c = K(h); return [c.r, c.g, c.b]; }, dim = (c, k) => c.map(v => v * k);
-function trunk(c, h, r, col, bend = 0) { const n = SMALL ? 4 : 6, k = dim(lin(col), 1.1); for (let i = 0; i < n; i++) { const a = i / n * 6.283, b = (i + 1) / n * 6.283, m = (a + b) / 2; c.card('bark', [Math.cos(m) * r * 0.87, -0.3, Math.sin(m) * r * 0.87], [Math.cos(m) * r * 0.2 + bend, h, Math.sin(m) * r * 0.2], [-Math.sin(m) * r * 0.5, 0, Math.cos(m) * r * 0.5], [Math.cos(m), 0.1, Math.sin(m)], dim(k, 0.6), k); } }
-// a spruce: whorls of drooping branches, older and wider towards the ground
-export function pine(snowy) {
-  const c = new Cards(), lv = SMALL ? 8 : 13, kind = snowy ? 'snowpine' : 'pine', tip = snowy ? [0.36, 0.43, 0.40] : lin('#647f50'), H = 6.6; trunk(c, H - 0.3, 0.2, '#6a5444');
-  for (let l = 0; l < lv; l++) {
-    const t = l / (lv - 1), y = 0.7 + t * (H - 1.1), R = 1.95 * (1 - t) ** 0.82 + 0.22, n = Math.round((SMALL ? 5 : 7) - t * 2.5), o = l * 2.4;
-    for (let i = 0; i < n; i++) {
-      const a = o + i / n * 6.283 + (rnd() - 0.5) * 0.5, r = R * (0.82 + rnd() * 0.3), dx = Math.cos(a), dz = Math.sin(a), droop = r * (0.30 + rnd() * 0.14) - t * 0.3, A = [dx * 0.06, y, dz * 0.06], B = [dx * r, y - droop, dz * r], hw = r * 0.40 + 0.12, sh = 0.34 + t * 0.2, roll = (i % 2 ? 1 : -1) * (0.45 + rnd() * 0.35);
-      const nr = unit([dx * 0.75, 0.75, dz * 0.75]), w = [-dz * Math.cos(roll) * hw, Math.sin(roll) * hw, dx * Math.cos(roll) * hw]; c.card(kind, A, B, w, [unit([dx * 0.4, 0.9, dz * 0.4]), nr], dim(tip, sh), dim(tip, 0.92 + rnd() * 0.25), i % 2);
-      if (!SMALL) { const r2 = roll - Math.sign(roll) * 1.35; c.card(kind, A, [B[0], B[1] - 0.06, B[2]], [-dz * Math.cos(r2) * hw * 0.85, Math.sin(r2) * hw * 0.85, dx * Math.cos(r2) * hw * 0.85], nr, dim(tip, sh * 0.85), dim(tip, 0.8)); }
-    }
-  }
-  for (let i = 0; i < 2; i++) c.card(kind, [0, H - 1.0, 0], [0, H + 0.5, 0], [Math.cos(i * 1.57) * 0.22, 0, Math.sin(i * 1.57) * 0.22], [0, 1, 0], tip, tip);
-  return c.geometry();
-}
-// leaves in clumps over the crown; a: half width, b: half height, y: middle
-function crown(c, n, a, b, y, size, hex, x0 = 0, z0 = 0) {
-  const k = lin(hex); for (let i = 0; i < n; i++) {
-    const v = 0.94 - 1.88 * (i + 0.5) / n, ph = i * 2.39996, q = Math.sqrt(1 - v * v), r = 0.62 + rnd() * 0.42, d = [Math.cos(ph) * q, v, Math.sin(ph) * q], P = [x0 + d[0] * a * r, y + d[1] * b * r, z0 + d[2] * a * r], s = size * (0.75 + rnd() * 0.5);
-    const f = rnd() * 6.28, e = (rnd() - 0.5) * 1.2, w = [Math.cos(f) * s, Math.sin(e) * s * 0.4, Math.sin(f) * s], u = unit([(rnd() - 0.5) * 0.9, 1, (rnd() - 0.5) * 0.9]), nr = unit([d[0], d[1] * 0.8 + 0.35, d[2]]), sh = (0.42 + 0.58 * smooth(0.62, 1.0, r)) * (0.62 + 0.38 * smooth(-0.8, 0.7, v)) * (0.85 + rnd() * 0.3);
-    c.card('leaf', P.map((p, j) => p - u[j] * s), P.map((p, j) => p + u[j] * s), w, nr, dim(k, sh * 0.86), dim(k, sh));
-  }
-}
-function poplar() { const c = new Cards(); trunk(c, 8, 0.24, '#8a7a66'); crown(c, SMALL ? 44 : 190, 1.1, 4.4, 5.5, SMALL ? 0.85 : 0.5, '#5d7440'); return c.geometry(); }
-function lime() { const c = new Cards(); trunk(c, 4.5, 0.26, '#7d6c5a'); const m = SMALL ? 0.35 : 1; crown(c, 84 * m | 0, 2.3, 2.0, 4.6, SMALL ? 1.2 : 0.72, '#586d3a'); crown(c, 36 * m | 0, 1.4, 1.3, 6.2, SMALL ? 1.1 : 0.66, '#63783f', 0.5, 0.2); crown(c, 30 * m | 0, 1.3, 1.0, 3.9, SMALL ? 1 : 0.62, '#536836', -1.6, 0.5); return c.geometry(); }
-function bush() { const c = new Cards(); crown(c, SMALL ? 10 : 34, 0.85, 0.6, 0.5, SMALL ? 0.46 : 0.36, '#586b39'); crown(c, SMALL ? 4 : 9, 0.5, 0.4, 0.35, 0.36, '#7d8a45', 0.8, 0.2); return c.geometry(); }
-function birch() {
-  const c = new Cards(); trunk(c, 5.6, 0.12, '#d9d4c8', 0.25); const k = [0.42, 0.36, 0.34]; for (let i = 0; i < (SMALL ? 9 : 18); i++) { const a = i * 2.4, y = 1.9 + i / (SMALL ? 9 : 18) * 3.4, l = 2.1 - (y - 1.9) * 0.28, dx = Math.cos(a), dz = Math.sin(a), q = rnd() * 3.1, w = 0.75 * l / 2; c.card('twig', [0.1, y, 0], [dx * l * 0.72, y + l * 0.72, dz * l * 0.72], [-dz * Math.cos(q) * w, Math.sin(q) * w, dx * Math.cos(q) * w], unit([dx, 0.6, dz]), k, dim(k, 1.5)); } return c.geometry();
-}
-function tuft(hex, h = 0.62) { const c = new Cards(), k = lin(hex); for (let i = 0; i < 3; i++) { const a = i * 1.047 + 0.2, w = 0.42; c.card('grass', [Math.sin(a) * 0.1, -0.04, 0], [Math.sin(a) * 0.1 + 0.05, h, 0.04], [Math.cos(a) * w, 0, Math.sin(a) * w], [0, 1, 0.12], dim(k, 0.42), k); } return c.geometry(); }
-
 function gable(d, w, h) { // ridge runs along x
   const s = new THREE.Shape([new THREE.Vector2(-d / 2, 0), new THREE.Vector2(d / 2, 0), new THREE.Vector2(0, h)]);
   const g = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false }); g.translate(0, 0, -w / 2); g.rotateY(Math.PI / 2);
@@ -168,23 +134,14 @@ function house(k, gl, x, z, w, h, d, wall, roof, y = null, wood = false) {
   k.box(0.7, 1.5, 0.7, C.brickDark, x + w * 0.25, gy + h + d * 0.4, z - d * 0.12); k.box(0.84, 0.12, 0.84, ['#8a8780', 0.9, 0, L.concrete], x + w * 0.25, gy + h + d * 0.4 + 0.78, z - d * 0.12); if (snowy) k.bx(0.8, 0.14, 0.8, 0.05, C.snow, x + w * 0.25, gy + h + d * 0.4 + 0.9, z - d * 0.12);
 }
 
+// the mill, its chimney and the gate are models with baked shade; here only their lights
+const arch = (cx, w, y0, y1, rise) => { const h = w / 2, R = (h * h + rise * rise) / (2 * rise), a = Math.asin(h / R), p = [[cx - h, y0], [cx + h, y0]]; for (let i = 0; i <= 8; i++) { const t = a - i / 4 * a; p.push([cx + R * Math.sin(t), y1 + rise - R + R * Math.cos(t)]); } return p; };
 function mill(g, k, gl) {
-  const bay = [[0, 0], [7, 0], [7, 5.2], [0, 8.4]], QC = ['#bcb6a6', 0.85, 0, L.concrete]; k.box(66, 0.08, 11.3, ['#6f6d68', 0.9, 0, L.concrete], -13, 0.0, -10.7);
-  for (let i = 0; i < 6; i++) {
-    const x = -32 + i * 7;
-    k.ext(bay, 17, C.brick, x, 0, -25);
-    k.ext([[0, 5.1], [0.3, 5.1], [0.3, 8.3], [0, 8.3]], 16, C.glass, x - 0.12, 0, -25);
-    k.ext([[0, 8.4], [7.1, 5.2], [7.1, 5.38], [0, 8.62]], 17.6, [C.spruce, 0.5, 0.2, L.seam], x, 0, -25); k.ext([[0, 8.3], [7.1, 5.06], [7.1, 5.22], [0, 8.46]], 17.3, ['#c9c4b6', 0.8, 0, L.plaster], x, 0, -25); k.box(0.55, 5.1, 0.3, C.brick, x, 2.55, -16.45); k.cyl(0.06, 0.06, 5, ['#4d5553', 0.5, 0.6], x + 0.42, 2.6, -16.38, 0, 0, 0, 8);
-    for (let j = 0; j < 3; j++) { const wx = x + 1.5 + j * 2; if (i === 4 && j < 2) { if (!j) { k.bx(3.4, 3.5, 0.12, 0.03, ['#51615d', 0.5, 0.3, L.seam], wx + 1, 1.75, -16.46); k.box(3.8, 0.24, 0.3, QC, wx + 1, 3.6, -16.4); } continue; } k.box(1.5, 0.16, 0.3, QC, wx, 1.2, -16.4); k.box(1.6, 0.26, 0.16, C.brickDark, wx, 3.85, -16.44); k.box(1.36, 2.5, 0.1, ['#2b3433', 0.5, 0.4], wx, 2.5, -16.49); gl.box(1.24, 2.38, 0.1, [C.lamp, 0.1, 0, 0, 0.55 + (i * 3 + j) % 4 * 0.12], wx, 2.5, -16.475); for (const q of [-0.31, 0, 0.31]) k.box(0.035, 2.4, 0.12, ['#2b3433', 0.5, 0.4], wx + q, 2.5, -16.46); for (let q = 1; q < 5; q++) k.box(1.3, 0.035, 0.12, ['#2b3433', 0.5, 0.4], wx, 1.31 + q * 0.48, -16.46); }
-  }
-  k.box(43, 0.34, 0.34, QC, -11, 4.72, -16.4); k.box(43, 0.5, 0.2, ['#5b5852', 0.9, 0, L.concrete], -11, 0.25, -16.42);
-  k.cyl(1.1, 1.9, 24, C.brick, 15, 12, -28, 0, 0, 0, 28); k.cyl(1.35, 1.15, 0.8, C.brickDark, 15, 24.0, -28, 0, 0, 0, 28); k.cyl(1.0, 1.0, 0.1, ['#050505', 1], 15, 24.42, -28, 0, 0, 0, 20); for (const y of [4, 8, 12, 16]) k.cyl(1.9 - y * 0.0333 + 0.03, 1.9 - y * 0.0333 + 0.04, 0.12, ['#4a4340', 0.7, 0.4], 15, y, -28, 0, 0, 0, 28);
-  for (const y of [19.5, 21.2]) k.cyl(1.35, 1.42, 0.7, C.white, 15, y, -28, 0, 0, 0, 14);
-  // gatehouse, gateposts, wall, barrier
-  k.box(5.2, 3.4, 4, C.brick, 13.6, 1.7, -8.6, 0, 0, 0, 0.7); k.bx(6, 0.22, 4.8, 0.04, [C.spruce, 0.5, 0.2], 13.6, 3.5, -8.6); k.box(5.5, 0.3, 4.3, QC, 13.6, 0.15, -8.6); k.bx(3.7, 1.6, 0.08, 0.02, WIN, 13.6, 2, -6.6); for (const q of [-0.85, 0, 0.85]) k.box(0.07, 1.4, 0.14, WIN, 13.6 + q, 2, -6.55); k.bx(0.08, 1.6, 2.7, 0.02, WIN, 16.2, 2, -8.6); k.box(0.14, 1.4, 0.07, WIN, 16.25, 2, -8.6);
-  gl.box(3.4, 1.3, 0.1, C.lamp, 13.6, 2, -6.56); gl.box(0.1, 1.3, 2.4, C.lamp, 16.24, 2, -8.6);
-  for (const z of [-5.3, 5.6]) { k.box(1.1, 4.4, 1.1, C.brick, 18.4, 2.2, z, 0, 0, 0, 0.65); k.bx(1.46, 0.2, 1.46, 0.04, QC, 18.4, 4.45, z); k.bx(1.26, 0.16, 1.26, 0.04, QC, 18.4, 4.62, z); k.box(1.3, 0.5, 1.3, QC, 18.4, 0.25, z); k.cyl(0.16, 0.2, 0.18, C.dark, 18.4, 4.78, z, 0, 0, 0, 14); gl.add(new THREE.SphereGeometry(0.34, 18, 12), ['#FFF3CF', 0.1, 0, 0, 0.9], 18.4, 5.16, z); }
-  for (let i = 0; i < 9; i++) { const y = roadY(22 + i * 7) * 0.9; k.box(7, 3.2, 0.36, C.brick, 22.4 + i * 7.2, 0.6 + y, -14.4, 0, 0, 0, 0.6); k.box(0.6, 3.5, 0.56, C.brick, 18.9 + i * 7.2, 0.7 + y, -14.4, 0, 0, 0, 0.6); k.bx(7.1, 0.12, 0.56, 0.03, QC, 22.4 + i * 7.2, 2.26 + y, -14.4); k.bx(0.8, 0.14, 0.76, 0.03, QC, 18.9 + i * 7.2, 2.5 + y, -14.4); }
+  const m = model('mill'), QC = ['#bcb6a6', 0.85, 0, L.concrete], paint = { brick: '#8A4A3B', brickd: '#5E3329' }; for (const n of ['mill', 'tall', 'gate']) { const o = new THREE.Mesh(shape(m, n, paint), body); o.castShadow = o.receiveShadow = true; g.add(o); }
+  k.box(66, 0.08, 11.3, ['#6f6d68', 0.9, 0, L.concrete], -13, 0.0, -10.7);
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { if (i === 4 && j < 2) continue; gl.ext(arch(-30.5 + i * 7 + j * 2, 1.34, 1.2, 3.61, 0.26), 0.02, [C.lamp, 0.1, 0, 0, 0.55 + (i * 3 + j) % 4 * 0.12], 0, 0, -16.75); }
+  gl.ext(arch(13.6, 3.46, 1.05, 2.44, 0.3), 0.02, C.lamp, 0, 0, -6.80); gl.box(0.02, 1.62, 2.4, C.lamp, 16.0, 1.86, -8.6);
+  for (const z of [-5.3, 5.6]) gl.add(new THREE.SphereGeometry(0.32, 20, 14), ['#FFF3CF', 0.1, 0, 0, 0.9], 18.4, 5.13, z);
   const bar = new THREE.Group(), bk = new Kit();
   for (let i = 0; i < 9; i++) bk.bx(0.07, 0.13, 1.002, 0.02, [i % 2 ? C.white : C.red, 0.35], 0, 0, 0.5 + i);
   bk.bx(0.4, 0.5, 0.7, 0.04, [C.dark, 0.6, 0.3], 0, 0, -0.5);
@@ -275,7 +232,7 @@ function north(g, k, gl) {
 }
 
 function woods(g) {
-  const F = foliage(), pop = [], lm = [], bs = [], p1 = [], p2 = [], b1 = [], gr = [], dry = [], m = SMALL ? 0.6 : 1;
+  const pop = [], lm = [], bs = [], p1 = [], p2 = [], b1 = [], gr = [], dry = [], m = SMALL ? 0.6 : 1;
   for (let x = 88; x < 246; x += 7.5) if (x < 180 || x > 232) pop.push([x, roadY(x) - 0.2, -6.9 - rnd() * 0.5, 0.9 + rnd() * 0.2, 0.85 + rnd() * 0.4]);
   for (let i = 0; i < 130 * m; i++) { const x = -60 + rnd() * 320, z = -44 - rnd() * 100; (i % 4 ? lm : pop).push([x, height(x, z) - 0.4, z, 0.9 + rnd() * 0.6, 0.8 + rnd() * 0.5]); }
   for (let i = 0; i < 190 * m; i++) { const x = 24 + rnd() * 410, z = rnd() > 0.5 ? 8 + rnd() * 12 : -17 - rnd() * 22; if (Math.abs(x - 322) > 18) bs.push([x, height(x, z) - 0.1, z, 0.5 + rnd() * 0.9]); }
@@ -285,12 +242,13 @@ function woods(g) {
     if (y < 0 || x > 905 && z < -24 || Math.abs(x - 833) < 13 && z > -30 || Math.abs(x - 856) < 19 && z > -29 || x > 730 && x < 800 && z > -31 || x > 922 && z > -26 || Math.abs(x - 792) < 7 || Math.abs(x - 868) < 6) continue;
     p2.push([x, y - 0.3, z, 0.65 + rnd() * 1.0]);
   }
-  for (let x = 776; x < 890; x += 17) p2.push([x + rnd() * 5, -0.5, 9.5 + rnd() * 5, 0.8 + rnd() * 0.3]);
   for (let i = 0; i < 70; i++) { const x = 740 + rnd() * 200, z = -14.5 - rnd() * 9; if (x > 800 && Math.abs(x - 833) > 13 && Math.abs(x - 856) > 17) b1.push([x, height(x, z) - 0.2, z, 0.9 + rnd() * 0.4]); }
   // grass along the verge, thick beside the road and thinner away from it
-  for (let i = 0; i < (SMALL ? 2600 : 12000); i++) { const x = -60 + rnd() * 496, r = rnd(), near = rnd() > 0.42, z = near ? 5.1 + r * r * 17 : -5.1 - r * r * 13; if (Math.abs(x - 322) < 19 || !near && x < 62 || x > 428) continue; gr.push([x, Math.abs(z) < 7 ? roadY(x) - 0.06 : height(x, z), z, 0.8 + rnd() * 0.9, (0.28 + rnd() * rnd() * 0.75) * (Math.abs(z) < 6 ? 0.8 : 1)]); }
+  for (let i = 0; i < (SMALL ? 6000 : 26000); i++) { const x = -60 + rnd() * 496, r = rnd(), near = rnd() > 0.42, z = near ? 5.1 + r * r * 17 : -5.1 - r * r * 13; if (Math.abs(x - 322) < 19 || !near && x < 62 || x > 428) continue; gr.push([x, Math.abs(z) < 7 ? roadY(x) - 0.06 : height(x, z), z, 0.8 + rnd() * 0.9, (0.28 + rnd() * rnd() * 0.75) * (Math.abs(z) < 6 ? 0.8 : 1)]); }
   for (let i = 0; i < (SMALL ? 260 : 900); i++) { const x = 668 + rnd() * 290, z = rnd() > 0.4 ? 5.4 + rnd() * 14 : -12.5 - rnd() * 7; dry.push([x, height(x, z) - 0.03, z, 0.6 + rnd() * 0.6, 0.5 + rnd() * 0.7]); }
-  g.add(rows(poplar(), F, pop), rows(lime(), F, lm), rows(bush(), F, bs, false), rows(pine(false), F, p1), rows(pine(true), F, p2), rows(birch(), F, b1), rows(tuft('#79793a'), F, gr, false, 45), rows(tuft('#a08a58', 0.5), F, dry, false, 60));
+  const T = h => new THREE.Color(h);
+  g.add(rows(pop, ['poplar0', 'poplar1'], 11.5), rows(lm, ['lime0', 'lime1'], 8.4), rows(bs, ['bush0', 'bush1', 'bush2'], 2.0, { shadow: false }), rows(p1, ['firA0', 'firA2', 'firB1', 'firA0'], 9.5), rows(p2, ['snow0', 'snow1', 'snow2', 'snow3'], 9), rows(b1, ['birch0', 'birch1'], 6.4),
+    rows(gr, ['tuft0', 'tuft1', 'tuft2', 'tuft3'], 0.95, { shadow: false, low: true, wide: 0.42, vary: 0.4, tint: T('#e4ecb0') }, 45), rows(dry, ['tuft0', 'tuft1', 'tuft2', 'tuft3'], 0.8, { shadow: false, low: true, wide: 0.5, tint: T('#ffd9a0') }, 60));
 }
 
 export function places() {

@@ -11,9 +11,9 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Landvei"><meta property="og:title" content="Landvei, overland freight from factory gate to shop door"><meta property="og:description" content="One sealed box by lorry, ferry and night train, from Central Europe to northern Norway. Drive the journey, balance a load, drag two pins for a price."><meta property="og:url" content="https://landvei.sifat.codes/"><meta property="og:image" content="https://landvei.sifat.codes/og.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Landvei, overland freight from factory gate to shop door"><meta name="twitter:description" content="One sealed box by lorry, ferry and night train, from Central Europe to northern Norway. Drive the journey, balance a load, drag two pins for a price."><meta name="twitter:image" content="https://landvei.sifat.codes/og.jpg">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Overpass:wght@400..800&amp;display=swap">
+<link rel="preload" href="fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="img/first.webp" media="(min-width: 701px)" fetchpriority="high"><link rel="preload" as="image" href="img/first-s.webp" media="(max-width: 700px)" fetchpriority="high">
 <link rel="modulepreload" href="js/core.js">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MovingCompany","name":"Landvei","url":"https://landvei.sifat.codes/","description":"One sealed box by lorry, ferry and night train, from Central Europe to northern Norway. Drive the journey, balance a load, drag two pins for a price.","telephone":"+48 22 555 0100","email":"load@landvei.example","address":{"@type":"PostalAddress","streetAddress":"ul. Przędzalniana 84","postalCode":"90-338","addressLocality":"Łódź","addressCountry":"PL"},"areaServed":["Poland","Czechia","Austria","Germany","Sweden","Norway","Finland"]}</script>
 </head>
@@ -34,9 +34,9 @@
 <main id="main">
 <section class="journey" id="journey" aria-labelledby="h1">
 <div class="road-view" data-still="1">
-  <img class="still s1" src="img/still-1.jpg" alt="" loading="lazy" width="1440" height="900"><img class="still s2" src="img/still-2.jpg" alt="" loading="lazy" width="1440" height="900"><img class="still s3" src="img/still-3.jpg" alt="" loading="lazy" width="1440" height="900"><img class="still s4" src="img/still-4.jpg" alt="" loading="lazy" width="1440" height="900">
+  <picture><source media="(max-width: 700px)" srcset="img/first-s.webp"><img class="still s1" src="img/first.webp" alt="" fetchpriority="high" width="1920" height="1200"></picture><script>requestAnimationFrame(function () { setTimeout(function () { document.documentElement.classList.add('doors-open'); }, 40); });</script><img class="still s2" data-src="img/still-2.jpg" alt="" width="1440" height="900"><img class="still s3" data-src="img/still-3.jpg" alt="" width="1440" height="900"><img class="still s4" data-src="img/still-4.jpg" alt="" width="1440" height="900">
   <canvas id="world" role="img" aria-label="A red freight box travels from a mill in Łódź by lorry, ferry and night train to a wool shop in Narvik"></canvas>
-  <div class="hero-h"><h1 id="h1"><span>From factory gate</span> <span>to shop door, in one box</span></h1></div>
+  <div class="hero-h"><h1 id="h1"><span>From factory gate</span> <span>to shop door, <br>in one box</span></h1></div>
   <div class="docket">
     <div class="stamps" aria-hidden="true"></div>
     <div class="docket-top"><b>Consignment LV 2048 117</b><span>Łódź to Narvik</span></div>

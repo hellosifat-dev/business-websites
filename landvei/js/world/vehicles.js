@@ -1,23 +1,16 @@
 // Ferry, night train, crane and people; the lorry and its box live in lorry.js.
 import * as THREE from '../../vendor/three.min.js';
 import { Kit, C, glow, machine } from './kit.js';
-import { SMALL, L } from './look.js';
+import { SMALL, L, body } from './look.js';
+import { model, shape } from './model.js';
 import { tank, beamMat } from './lorry.js';
 export { BOX, makeBox, makeLorry } from './lorry.js';
 
 const W = [C.white, 0.42, 0.02, L.plate], rail = (k, x0, x1, y, z, n, c = ['#e4e1d8', 0.4, 0.2]) => { for (const q of [0.35, 0.7, 1.05]) k.box(x1 - x0, 0.035, 0.035, c, (x0 + x1) / 2, y + q, z); for (let i = 0; i <= n; i++) k.box(0.045, 1.08, 0.045, c, x0 + (x1 - x0) * i / n, y + 0.54, z); };
-// a parked car: lower body, cabin with glass, wheels, lamps
-function car(k, gl, x, z, c, van = 0) {
-  const P = [c, 0.28, 0.25, 0], G = [C.glass, 0.05, 0, 0], l = 2.15;
-  k.ext([[-l, 0.32], [l - 0.05, 0.3], [l, 0.5], [l - 0.06, 0.72], [1.25, 0.92], [-l + 0.06, 0.98], [-l - 0.03, 0.7]], 1.74, P, x, 0.06, z, 0.09);
-  k.ext(van ? [[-2.05, 0.9], [1.3, 0.9], [0.75, 1.7], [0.5, 1.82], [-2.0, 1.82]] : [[-1.75, 0.9], [1.15, 0.88], [0.35, 1.36], [0.1, 1.42], [-1.0, 1.4]], 1.56, G, x, 0.06, z, 0.06); k.ext(van ? [[-2.03, 1.7], [0.62, 1.7], [0.45, 1.86], [-2.0, 1.86]] : [[-1.12, 1.34], [0.36, 1.32], [0.08, 1.45], [-0.98, 1.44]], 1.5, P, x, 0.06, z, 0.03);
-  if (van) k.box(1.6, 0.75, 1.6, P, x - 1.15, 1.36, z);
-  for (const a of [-1.32, 1.32]) for (const b of [-0.8, 0.8]) { k.cyl(0.33, 0.33, 0.2, C.tyre, x + a, 0.36, z + b, Math.PI / 2, 0, 0, 18); k.cyl(0.2, 0.2, 0.21, ['#a9aeae', 0.35, 0.8], x + a, 0.36, z + b, Math.PI / 2, 0, 0, 12); }
-  for (const b of [-0.62, 0.62]) { gl.box(0.05, 0.11, 0.3, ['#FFF3DC', 0.1, 0, 0, 0.5], x + l - 0.02, 0.68, z + b); gl.box(0.05, 0.12, 0.26, ['#FF2A18', 0.1, 0, 0, 0.6], x - l, 0.82, z + b); }
-}
+const car = (g, x, z, pnt, back) => { const o = new THREE.Mesh(shape(model('car'), 'car', { pnt }), body); o.position.set(x, 0.06, z); if (back) o.rotation.y = Math.PI; o.castShadow = o.receiveShadow = true; g.add(o); };
 
 export function makeFerry() {
-  const g = new THREE.Group(), k = new Kit(), gl = new Kit(), RU = ['#8d4a3a', 0.7, 0.1, L.plate];
+  const g = new THREE.Group(), cars = new THREE.Group(), k = new Kit(), gl = new Kit(), RU = ['#8d4a3a', 0.7, 0.1, L.plate];
   const hull = s => [[-23 * s, -3.5], [-18, -7.2], [18, -7.2], [23 * s, -3.5], [23 * s, 3.5 + 1], [18, 7.2], [-18, 7.2], [-23 * s, 3.5 + 1]];
   k.plan(hull(0.94), 1.2, ['#6e231b', 0.8, 0.05, L.plate], 0, -3.6, 0); k.plan(hull(0.98), 1.5, [C.spruce, 0.4, 0.05, L.plate], 0, -2.5, 0); k.plan(hull(1), 1.0, W, 0, -1.0, 0); k.plan(hull(1.004), 0.1, ['#c9c5b8', 0.5], 0, -1.02, 0);
   for (let i = -8; i <= 8; i++) { k.cyl(0.13, 0.13, 0.06, ['#161b1c', 0.3], i * 2.1, -1.9, 7.2, Math.PI / 2, 0, 0, 12); if (i % 3 === 0) k.box(0.05, 0.4, 0.012, RU, i * 2.1 + 0.5, -0.8, 7.2); }
@@ -36,12 +29,12 @@ export function makeFerry() {
   k.cyl(0.08, 0.14, 4.6, C.white, 1, 10, -4.4, 0, 0, 0, 8); k.box(0.1, 0.1, 2.2, C.white, 1, 10.8, -4.4); gl.box(0.22, 0.22, 0.22, '#FFF3CF', 1, 12.3, -4.4);
   for (const x of [-17, -9, 9, 17]) { k.cyl(0.06, 0.08, 4.4, C.steel, x, 2.2, 6.8, 0, 0, 0, 6); gl.box(0.5, 0.14, 0.3, '#FFF3CF', x, 4.4, 6.6); }
   // other passengers
-  car(k, gl, 14.2, 1.6, '#2C5F80', 1); car(k, gl, -12.6, 5.2, '#b98f3c'); car(k, gl, 7.8, 5.2, '#7d8f95'); car(k, gl, 14.6, 5.2, '#e4e2da'); car(k, gl, -7.2, 5.2, '#5b2622');
+  for (const c of [[14.2, 1.6, '#2C4F68'], [-12.6, 5.2, '#A8843F'], [7.8, 5.2, '#6F8087'], [14.6, 5.2, '#D9D7CF'], [-7.2, 5.2, '#4E2320']]) car(cars, ...c);
   for (const x of [-16, -5, 6, 16]) { k.cyl(0.26, 0.3, 0.5, C.dark, x, 0.25, 6.3, 0, 0, 0, 12); k.cyl(0.34, 0.34, 0.07, C.dark, x, 0.5, 6.3, 0, 0, 0, 12); }
-  const body = new THREE.Group(); body.add(k.mesh(machine), gl.mesh(glow, false)); g.add(body);
+  const hold = new THREE.Group(); hold.add(k.mesh(machine), gl.mesh(glow, false), cars); g.add(hold);
   // bow and stern ramps
-  g.userData.ramps = [1, -1].map(s => { const r = new THREE.Group(); r.position.set(s * 22.4, 0.02, 0.5); const q = new Kit(); q.box(6, 0.16, 7, C.steel, s * 3, 0, 0); for (let i = 1; i < 6; i++) q.box(0.12, 0.06, 6.6, C.yellow, s * i, 0.1, 0); r.add(q.mesh(machine)); r.userData.s = s; body.add(r); return r; });
-  g.userData.body = body;
+  g.userData.ramps = [1, -1].map(s => { const r = new THREE.Group(); r.position.set(s * 22.4, 0.02, 0.5); const q = new Kit(); q.box(6, 0.16, 7, C.steel, s * 3, 0, 0); for (let i = 1; i < 6; i++) q.box(0.12, 0.06, 6.6, C.yellow, s * i, 0.1, 0); r.add(q.mesh(machine)); r.userData.s = s; hold.add(r); return r; });
+  g.userData.body = hold;
   return g;
 }
 
@@ -54,7 +47,7 @@ export function makeTrain() {
   const g = new THREE.Group();
   // engine
   const k = new Kit(), gl = new Kit(), E = 13.6;
-  k.ext([[-6.6, 1.0], [6.6, 1.0], [7.1, 1.9], [6.2, 3.9], [5.6, 4.1], [-5.6, 4.1], [-6.2, 3.9], [-7.1, 1.9]], 2.8, [C.spruce, 0.34, 0.05, L.plate], E, 0, 0, 0.14);
+  k.ext([[-6.6, 1.0], [6.6, 1.0], [7.1, 1.9], [6.2, 3.9], [5.6, 4.1], [-5.6, 4.1], [-6.2, 3.9], [-7.1, 1.9]], 2.8, [C.spruce, 0.34, 0.05, 0], E, 0, 0, 0.14);
   k.ext([[-7.1, 1.55], [7.0, 1.55], [7.12, 1.9], [7.0, 2.1], [-7.0, 2.1], [-7.12, 1.9]], 2.83, [C.yellow, 0.4, 0.05], E, 0, 0);
   k.ext([[6.84, 2.5], [6.38, 3.5], [6.46, 3.5], [6.94, 2.5]], 2.2, C.glass, E, 0, 0); k.ext([[5.0, 2.5], [6.1, 2.5], [5.75, 3.4], [5.0, 3.4]], 2.86, C.glass, E, 0, 0); k.ext([[-5.0, 2.5], [-6.1, 2.5], [-5.75, 3.4], [-5.0, 3.4]], 2.86, C.glass, E, 0, 0);
   for (const s of [1, -1]) { for (let i = 0; i < 5; i++) { const x = E - 3.4 + i * 1.7; k.bx(1.34, 0.84, 0.05, 0.02, ['#173b37', 0.5, 0.3], x, 3.02, s * 1.4); k.box(1.2, 0.7, 0.03, ['#070a0a', 0.9], x, 3.02, s * 1.415); for (let j = 0; j < 7; j++) k.box(1.2, 0.04, 0.05, ['#5c6b68', 0.4, 0.7], x, 2.73 + j * 0.097, s * 1.425, s * 0.5); }
@@ -79,8 +72,8 @@ export function makeTrain() {
 }
 
 export function makeCrane() {
-  const g = new THREE.Group(), k = new Kit(), gl = new Kit(), Y = [C.yellow, 0.5, 0.08, L.plate];
-  for (const z of [6.5, -14]) { for (const x of [-5.6, 5.6]) { k.bx(0.8, 13, 0.7, 0.05, Y, x, 6.5, z); k.bx(0.96, 0.1, 0.86, 0.02, Y, x, 6.4, z); k.bx(2.2, 0.6, 0.9, 0.06, Y, x, 1.0, z); for (const q of [-0.7, 0, 0.7]) k.cyl(0.3, 0.3, 0.3, C.dark, x + q, 0.34, z, Math.PI / 2, 0, 0, 16); for (let i = 0; i < 24; i++) k.box(0.04, 0.04, 0.4, C.steel, x + Math.sign(x) * 0.5, 1.2 + i * 0.46, z); } k.bx(12, 0.7, 0.6, 0.05, Y, 0, 12.6, z); k.bx(11, 0.4, 0.4, 0.04, Y, 0, 3.4, z); for (const s of [1, -1]) k.box(0.2, 7.2, 0.2, Y, s * 2.9, 8.2, z, 0, 0, s * 0.82); }
+  const g = new THREE.Group(), k = new Kit(), gl = new Kit(), Y = [C.yellow, 0.5, 0.08, 0];
+  for (const z of [6.5, -14]) { for (const x of [-5.6, 5.6]) { k.bx(0.8, 13, 0.7, 0.05, Y, x, 6.5, z); k.bx(0.96, 0.1, 0.86, 0.02, Y, x, 6.4, z); k.bx(2.2, 0.6, 0.9, 0.06, Y, x, 1.0, z); for (const q of [-0.7, 0, 0.7]) k.cyl(0.3, 0.3, 0.3, C.dark, x + q, 0.34, z, Math.PI / 2, 0, 0, 16); for (let i = 0; i < 24; i++) k.box(0.04, 0.04, 0.4, C.steel, x + Math.sign(x) * 0.5, 1.2 + i * 0.46, z); } k.bx(12, 0.7, 0.6, 0.05, Y, 0, 12.6, z); k.bx(11, 0.5, 0.5, 0.04, Y, 0, 1.05, z); for (const s of [1, -1]) k.box(0.22, 3.6, 0.22, Y, s * 4.1, 11.1, z, 0, 0, s * 0.82); }
   for (const x of [-4, 4]) { k.bx(0.8, 1.1, 27, 0.05, Y, x, 13.5, -3.7); rail(k, x - 0.4, x + 0.4, 14.05, 9.7, 1); for (let i = 0; i < 13; i++) k.box(0.84, 1.14, 0.06, Y, x, 13.5, -16 + i * 2.1); } k.box(0.3, 0.8, 27, C.red, 4.5, 13.5, -3.7);
   for (let i = 0; i < 6; i++) gl.box(0.5, 0.15, 0.5, '#FFF3CF', i % 2 ? 4 : -4, 12.85, 4 - i * 3.2);
   g.add(k.mesh(machine), gl.mesh(glow, false));

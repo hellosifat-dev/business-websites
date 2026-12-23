@@ -1,6 +1,8 @@
 // Small modelling kit: parts with their own colour, gloss and surface merged into few meshes, so a whole ferry is one draw call.
 import * as THREE from '../../vendor/three.min.js';
 import { L, paint, glow, machine, dress, surfaces } from './look.js';
+import { loadModel } from './model.js';
+import { loadPlants } from './plants.js';
 export { paint, glow, machine };
 
 export const C = {
@@ -68,7 +70,7 @@ export class Kit {
 
 export async function fontsReady() {
   try { await Promise.race([Promise.all([document.fonts.load('900 ultra-expanded 80px Anybody', 'ŁÓDŹ Landvei'), document.fonts.load('600 40px Overpass')]), new Promise(r => setTimeout(r, 1800))]); } catch (e) { /* falls back to the system face */ }
-  await surfaces();
+  await Promise.all([loadModel('lorry'), loadModel('car', true), surfaces(), loadPlants()]);
 }
 
 export function textTexture(w, h, draw) {
@@ -106,6 +108,6 @@ export function standing(word, height, face = C.white, side = '#b9b3a4', lit = f
   const g = new THREE.ExtrudeGeometry(shapes.map(o => o.s), { depth: height * 0.15, bevelEnabled: true, bevelSize: 0.035, bevelOffset: -0.035, bevelThickness: 0.035, bevelSegments: 1, curveSegments: 1 }); g.translate(0, 0, -height * 0.15);
   const parts = new Kit(), grp = new THREE.Group(), f = g.groups; // faces first, then edges
   const cutOut = i => { const t = new THREE.BufferGeometry(), a = [], b = []; for (const r of f) if (r.materialIndex === i) { a.push(...g.attributes.position.array.slice(r.start * 3, (r.start + r.count) * 3)); b.push(...g.attributes.normal.array.slice(r.start * 3, (r.start + r.count) * 3)); } t.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); t.setAttribute('normal', new THREE.Float32BufferAttribute(b, 3)); return t; };
-  if (lit) { const k = new Kit(); k.add(cutOut(0), [face, 0.4, 0, 0, 1.5]); grp.add(k.mesh(glow, false)); } else parts.add(cutOut(0), [face, 0.5, 0.05, L.plate]);
-  parts.add(cutOut(1), [side, 0.55, 0.2, L.plate]); grp.add(parts.mesh()); grp.userData.w = tw * s; return grp;
+  if (lit) { const k = new Kit(); k.add(cutOut(0), [face, 0.4, 0, 0, 1.5]); grp.add(k.mesh(glow, false)); } else parts.add(cutOut(0), [face, 0.5, 0.05, 0]);
+  parts.add(cutOut(1), [side, 0.55, 0.2, 0]); grp.add(parts.mesh()); grp.userData.w = tw * s; return grp;
 }
