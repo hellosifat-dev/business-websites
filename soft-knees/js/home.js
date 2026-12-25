@@ -1,6 +1,6 @@
 // Home: the towers, the strip of moves, the class finder, the climbing wall, the length and the foam pit.
 import { $, $$, reduced, REEL, esc, store, loop, boot, onSolo, send, runner, remeasure, wake } from './core.js';
-import { Figure, Stage, POSES, gait, blend, keys, clamp, mix, smooth, THREE, hasGL } from './rig.js';
+import { Figure, Stage, POSES, gait, pace, step, take, blend, keys, clamp, mix, smooth, THREE, hasGL } from './rig.js';
 import { MOVES, setMove } from './moves.js';
 import { strip } from './strip.js';
 import { crag } from './climb.js';
@@ -34,10 +34,10 @@ if (hasGL()) {
   YS = new Stage($('#you')); YF = new Figure({ hair: 'tail', top: '#FF5233', line: '#ffffff', w: .022 }); YS.add(YF.root); YS.cast = [.07, .05, .3]; let cur = tall(9), kid = .6;
   const fit = () => { const r = slope.getBoundingClientRect(); YS.unit = r.height * .4 / 1.74; YS.ox = 0; YS.oy = 0; YS.size(r.width, r.height); drawSlope(); };
   upYou = loop(slope, (dt, n) => {
-    const r = YS, d = you.w - you.x, W = r.w / r.unit, v = clamp(d * W * 4, -4.4, 4.4); if (Math.abs(d * W) > .02) { you.x += v * dt / W; you.ph += Math.abs(v) * dt * 2.7 / cur; you.face = Math.sign(v); } else you.x = you.w;
+    const r = YS, d = you.w - you.x, W = r.w / r.unit, v = clamp(d * W * 4, -4.4, 4.4); if (Math.abs(d * W) > .02) { you.x += v * dt / W; you.ph += Math.abs(v) * dt * step(Math.abs(v) / cur) / cur; you.face = Math.sign(v); } else you.x = you.w;
     const T = tall(you.age); cur += (T - cur) * (1 - Math.exp(-dt * 9)); const K = clamp((16 - you.age) / 13); kid += (K - kid) * (1 - Math.exp(-dt * 9)); YF.scale(cur, kid); YF.turn += (you.face - YF.turn) * (1 - Math.exp(-dt * 12));
-    const amt = clamp(Math.abs(v) / 4.4), p = gait(you.ph, Math.abs(d * W) > .02 ? amt : 0, P1), still = you.x === you.w; if (you.age > 62) { p.spine += 9; p.lean += 3; p.head -= 8; } if (still) { p.spine += Math.sin(n / 600) * 1.6; if (you.hi > 0) { you.hi -= dt; blend(p, POSES.wave, smooth(clamp(you.hi * 2.4)) * smooth(clamp((1.6 - you.hi) * 4)), p); p.aN += Math.sin(n / 90) * 14 * clamp(you.hi); } }
-    YF.pose(p); YF.place(you.x * W, -prof(you.x) * r.h / r.unit + .02, 'low'); YF.M.hair.uniforms.uCol.value.set(...(you.age > 58 ? [.78, .77, .75] : [.11, .086, .07])); YF.M.hair.uniforms.uInk.value.set(...(you.age > 58 ? [.04, .04, .05] : [1, 1, 1])); YF.M.hair.uniforms.uTone.value = you.age > 58 ? .05 : -.5; YS.draw(); return !still || Math.abs(T - cur) > .002 || !reduced;
+    const amt = pace(Math.abs(v) / cur), p = gait(you.ph, Math.abs(d * W) > .02 ? amt : 0, P1), still = you.x === you.w; if (you.age > 62) { p.spine += 9; p.lean += 3; p.head -= 8; } if (still) { p.spine += Math.sin(n / 600) * 1.6; if (you.hi > 0) { you.hi -= dt; blend(p, POSES.wave, smooth(clamp(you.hi * 2.4)) * smooth(clamp((1.6 - you.hi) * 4)), p); p.aN += Math.sin(n / 90) * 14 * clamp(you.hi); } }
+    YF.pose(p); YF.place(you.x * W, -prof(you.x) * r.h / r.unit + .02, 'low'); YF.grey(smooth(clamp((you.age - 44) / 24))); YS.draw(); return !still || Math.abs(T - cur) > .002 || !reduced;
   }); const P1 = {}; new ResizeObserver(() => { fit(); upYou(); }).observe(slope); fit();
 } else { drawSlope(); addEventListener('resize', drawSlope); }
 const A = $('#age');
@@ -63,7 +63,7 @@ const lapEl = $('#lap-stage'); let lapGo = () => {};
 if (hasGL()) {
   const st = new Stage($('#lp')), f = new Figure({ line: '#ffffff', w: .02 }); st.add(f.root); const P = {}, Q = {};
   const pool = Array.from({ length: 7 }, (_, i) => { return { on: false, art: ['b-white', 'b-coral', 'b-float'][i % 3] }; });
-  let mode = 'off', d = 0, v = 0, y = 0, vy = 0, air = 0, next = 9, best = store.get('lap', 0), gx = 1.6, t = 0, hold = false, land = 0, over = 0, ent = 0; $('#lap-best').textContent = best;
+  let ph = 0, mode = 'off', d = 0, v = 0, y = 0, vy = 0, air = 0, next = 9, best = store.get('lap', 0), gx = 1.6, t = 0, hold = false, land = 0, over = 0, ent = 0; $('#lap-best').textContent = best;
   const say = $('#lap-say'), num = $('#lap-n'); const fit = () => { const r = lapEl.getBoundingClientRect(); st.unit = clamp(r.height / 3.5, 80, 118); st.ox = clamp(r.width * .2, 70, 320); st.oy = r.height - 44; st.size(r.width, r.height); };
   const begin = () => { mode = 'run'; d = 0; v = 5.2; y = vy = 0; next = 8; pool.forEach((b) => { b.on = false; }); say.classList.add('off'); gx = 0; };
   const spawn = () => { const b = pool.find((q) => !q.on); if (!b) return; const k = Math.random(), hard = clamp(d / 260); b.w = k < .5 ? .5 : k < .8 ? 1.1 + hard * .6 : .4; b.h = k < .5 ? .55 + Math.random() * .3 : k < .8 ? .5 : .95 + hard * .25; b.x = d + st.w / st.unit + 1; b.on = true; next = d + st.w / st.unit * 0 + 5.4 + v * .5 + Math.random() * (5 - hard * 2.4); };
@@ -78,11 +78,11 @@ if (hasGL()) {
   };
   const up = loop(lapEl, (dt, n) => {
     t += dt; let busy = true; f.root.visible = mode !== 'off';
-    if (mode === 'ready') { ent = Math.min(1, ent + dt * 1.7); gait(n / 260, 0, P); P.lean += 10; P.kN += 16 + Math.sin(n / 260) * 5; P.kF += 14; P.hN += 12; P.aN = 30; P.aF = -30; P.eN = P.eF = 80; f.turn = 1; f.pose(P); f.place(0, (1 - ent) * (1 - ent) * 3, 'low'); }
+    if (mode === 'ready') { ent = Math.min(1, ent + dt * 1.7); const b = Math.sin(n / 210); blend(POSES.stand, POSES.soft, .42 + b * .12, P); P.aN = 26 + b * 5; P.aF = -22 - b * 5; P.eN = 82; P.eF = 74; P.head = 4; f.turn = 1; f.pose(P); f.place(0, (1 - ent) * (1 - ent) * 3, 'low'); }
     if (mode === 'run') {
       v = Math.min(10.6, v + dt * .115); d += v * dt; if (d > next) spawn();
-      if (y > 0) { air += dt; vy -= (hold && vy > 0 ? 11.5 : 19) * dt; y += vy * dt; if (y <= 0) { y = 0; vy = 0; land = .2; } const k = clamp(.5 - vy / 11); keys([[0, 'push'], [.3, 'fly'], [.55, 'tuck'], [.85, 'reach'], [1, 'soft']], k, P); } else { gait(d * 2.45, 1, P); if (land > 0) { land -= dt; blend(P, POSES.soft, clamp(land / .2) * .7, P); } }
-      f.turn = 1; f.pose(P); f.place(0, y, 'low', y ? 0 : Math.max(0, Math.sin(d * 4.9 + 1.1)) * .07); num.textContent = Math.floor(d);
+      if (y > 0) { air += dt; vy -= (hold && vy > 0 ? 11.5 : 19) * dt; y += vy * dt; if (y <= 0) { y = 0; vy = 0; land = .2; } const k = clamp(.5 - vy / 11); take('leap', mix(.09, .64, k), P); } else { gait(ph += v * dt * step(v), 1, P); if (land > 0) { land -= dt; blend(P, POSES.soft, clamp(land / .2) * .7, P); } }
+      f.turn = 1; f.pose(P); f.place(0, y, 'low'); num.textContent = Math.floor(d);
       for (const b of pool) if (b.on) { const l = b.x - d - b.w / 2, r = l + b.w; if (l < .17 && r > -.2) { if (y < b.h - .16) { mode = 'down'; over = 0; vy = 2.6; say.textContent = d < 25 ? 'Jump a little earlier. Tap to go again' : `${Math.floor(d)} metres. Tap to go again`; if (d > best) { best = Math.floor(d); store.set('lap', best); $('#lap-best').textContent = best; say.textContent = `${best} metres, your best yet. Tap to go again`; } say.classList.remove('off'); } } if (r < -st.ox / st.unit - 1) b.on = false; }
     }
     if (mode === 'down') { over += dt; v = Math.max(0, v - dt * 9); const s = clamp(over / .95); keys([[0, 'tuck'], [.3, 'ball'], [.62, 'ball'], [.8, 'crouch'], [1, 'sit']], s, P); P.lean += 360 * smooth(clamp((s - .12) / .55)); f.pose(P); y = Math.max(0, y + vy * dt); vy -= 12 * dt; f.place(0, y, 'low'); d += v * dt * .35; busy = over < 1.4; }
@@ -129,7 +129,7 @@ if (hasGL()) {
     f.root.visible = mode !== 'off'; f.turn = 1;
     if (mode === 'wait') { const w = gait(0, 0, P); w.spine += Math.sin(n / 600) * 2; x += (.7 - x) * .1; w.aN = 20 + Math.sin(n / 300) * 14; w.aF = 10 - Math.sin(n / 300) * 14; f.pose(w); f.place(x, DK, 'low'); if (auto && t > .9) { auto = false; go(); } busy = !reduced || busy; }
     if (mode === 'run') { // three steps, the end of the board, one turn in the air
-      busy = true; if (t < .52) { x = .7 + t * 2.1; gait(x * 2.9, .7, P); f.pose(P); f.place(x, DK - .04 - bend * .3, 'low'); if (t > .4 && !bendV) bendV = 5; fx = x; }
+      busy = true; if (t < .52) { x = .7 + t * 2.1; gait(x * step(2.6), .6, P); f.pose(P); f.place(x, DK - .04 - bend * .3, 'low'); if (t > .4 && !bendV) bendV = 5; fx = x; }
       else { const k = clamp((t - .52) / 1.02), land = Math.min(W - 1.1, EDGE + (W < 6 ? 2.1 : 3.6)); keys([[0, 'push2'], [.2, 'tuck'], [.66, 'tuck'], [.86, 'reach'], [1, 'reach']], k, P); P.lean += 360 * smooth(clamp((k - .1) / .68)) * -1; x = mix(fx, land, k); f.pose(P); f.place(x, 0, 'low'); const yy = mix(DK, SURF - .55, k * k * .55 + k * .45) + 1.25 * 4 * k * (1 - k); f.root.position.set(x, yy + .9, .1); f.root.updateMatrixWorld(true); if (k >= 1) { mode = 'in'; t = 0; boom(x, 7.6); sink = 1; } }
     }
     if (mode === 'in') { const r = smooth(clamp((t - .75) / .5)); keys([[0, 'reach'], [1, 'wave']], r, P); P.aN += r * Math.sin(n / 95) * 16; P.yaw = mix(22, 60, r); f.pose(P); f.place(x, 0, 'low'); f.root.position.set(x, mix(.85, 1.3, r), -1.25); f.root.updateMatrixWorld(true); busy = !reduced || t < 1.5; }

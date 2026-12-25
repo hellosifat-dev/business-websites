@@ -10,8 +10,9 @@ const reel = $('#reel'), box = $('#lb-stage'); let i = Math.max(0, MOVES.findInd
 reel.innerHTML = MOVES.map((m) => `<button type="button" data-m="${m.id}" aria-pressed="false"><canvas aria-hidden="true"></canvas>${m.name}</button>`).join('');
 const S = hasGL() ? strip(box, $('#lb'), { ghosts: 12, onU: (u) => box.setAttribute('aria-valuenow', Math.round(u * 100)) }) : null;
 const AT = { land: .74, kong: .5, cat: .52, roll: .68, speed: .5, wallrun: .4, lache: .36, hand: .5 };
+let sitter = null;
 function stills() { // one figure sits for all eight portraits
-  if (!S) return; const f = new Figure({ w: .03 });
+  if (!S) return; const f = sitter ||= new Figure(); if (!f.live) { f.loaded.then(stills); return; }
   $$('#reel button').forEach((b) => {
     const m = MOVES.find((x) => x.id === b.dataset.m), st = Object.assign(new Stage($('canvas', b)), { sync: true }), w = b.clientWidth - 10, h = w * .95; st.unit = w / 2.5; st.size(w, h); st.add(f.root);
     setMove(f, m, AT[m.id]); const p = f.root.position; st.ox = w / 2 - p.x * st.unit; st.oy = h * .5 + (p.y + .05) * st.unit; st.cast = [.06, .05, .3]; st.draw(); st.scene.remove(f.root);

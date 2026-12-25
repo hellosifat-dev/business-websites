@@ -1,5 +1,5 @@
 // The climbing wall. Tap a hold: the nearer hand goes for it, and both feet find something to stand on.
-import { Figure, Stage, POSES, gait, blend, clamp, mix, smooth, THREE } from './rig.js';
+import { Figure, Stage, POSES, gait, pace, step, blend, clamp, mix, smooth, THREE } from './rig.js';
 import { pic, shade } from './stuff.js';
 import { loop, reduced } from './core.js';
 
@@ -35,7 +35,7 @@ export function crag(box, canvas, holdsEl, say) {
   let squash = 0, squashV = 0;
   const pose = {};
   function body() { // from the hips out: arms and legs solve for their holds
-    fig.pose(blend(POSES.stand, POSES.stand, 0, pose)); const sway = clamp((hip.x - (L.hN.p.x + L.hF.p.x) / 2) * .8, -.5, .5);
+    blend(POSES.stand, POSES.stand, 0, pose); pose.tw = 78; pose.grip = 62; fig.pose(pose); const sway = clamp((hip.x - (L.hN.p.x + L.hF.p.x) / 2) * .8, -.5, .5);
     fig.root.rotation.set(0, Math.PI / 2, 0); fig.root.position.copy(hip); fig.pel.rotation.set(sway * .6, 0, -.1); fig.sp.rotation.set(-sway * .3, 0, -.12); fig.hd.rotation.set(0, clamp(((now.look?.x ?? hip.x) - hip.x) * -.9, -.7, .7), .3); fig.root.updateMatrixWorld(true);
     fig.reach('arm', 'N', L.hN.p, V(.9, -.7, .5)); fig.reach('arm', 'F', L.hF.p, V(-.9, -.7, .5)); fig.reach('leg', 'N', L.fN.p, V(.9, .4, .3)); fig.reach('leg', 'F', L.fF.p, V(-.9, .4, .3));
     for (const k of ['N', 'F']) fig.L[k].f.rotation.set(k === 'N' ? -.5 : .5, 0, -.55); fig.root.updateMatrixWorld(true);
@@ -43,7 +43,7 @@ export function crag(box, canvas, holdsEl, say) {
   const to = (k, x, y, z, hold) => { const q = L[k]; q.a.copy(q.p); q.b.set(x, y, z); q.t = 0; q.hold = hold; };
   function feet() { // each foot takes the best hold below the hips, or just the wall
     const cx = ht.x, cy = ht.y; let used = null; for (const [k, s] of [['fN', 1], ['fF', -1]]) {
-      const wx = cx + s * .2, wy = Math.max(.1, cy - .62); let best = null, bd = .42; for (const h of HOLDS) { if (h === used || h === L.hN.hold || h === L.hF.hold) continue; const d = Math.hypot(h.x - wx, (h.y - wy) * .9); if (d < bd && h.y < cy - .2) { bd = d; best = h; } }
+      const wx = cx + s * .2, wy = Math.max(.1, cy - .62); let best = null, bd = .42; for (const h of HOLDS) { if (h === used || h === L.hN.hold || h === L.hF.hold) continue; const d = Math.hypot(h.x - wx, (h.y - wy) * .9); if (d < bd && h.y < cy - .2 && (h.x - cx) * s > -.1) { bd = d; best = h; } }
       used = best; const x = best ? best.x : wx, y = best ? best.y + .12 : wy; if (Math.hypot(L[k].b.x - x, L[k].b.y - y) > .05) to(k, x, y, .12, best);
     }
   }
@@ -72,7 +72,7 @@ export function crag(box, canvas, holdsEl, say) {
     squashV += (-squash * 190 - squashV * 13) * dt; squash += squashV * dt; if (Math.abs(squash) + Math.abs(squashV) > .004) busy = true; else squash = squashV = 0;
     if (mode === 'walk') {
       if (drop > 0) { dv += 11 * dt; drop -= dv * dt; if (drop <= 0) { drop = 0; squashV = 6; stay = .3; } fig.turn = face; blend(POSES.reach, POSES.tuck, clamp(drop), pose); fig.pose(pose); fig.place(gx, drop, 'low'); busy = true; }
-      else { const d = goX - gx, v = clamp(d * 4, -1.6, 1.6); if (Math.abs(d) > .02) { gx += v * dt; ph += Math.abs(v) * dt * 3; face = Math.sign(v); busy = true; } stay = Math.max(0, stay - dt); fig.turn += (face - fig.turn) * .2; const p = gait(ph, clamp(Math.abs(v) / 3), pose); if (Math.abs(d) < .05) { p.aN = 8 + Math.sin(n * 2) * 4; p.head = 22; } if (stay) blend(p, POSES.crouch, smooth(stay / .3), p); fig.pose(p); fig.place(gx, -squash * .06, 'low'); if (queue && Math.abs(d) < .06) { const q = queue; queue = null; mount(); grab(q); } if (!reduced) busy = true; }
+      else { const d = goX - gx, v = clamp(d * 4, -1.6, 1.6); if (Math.abs(d) > .02) { gx += v * dt; ph += Math.abs(v) * dt * step(Math.abs(v)); face = Math.sign(v); busy = true; } stay = Math.max(0, stay - dt); fig.turn += (face - fig.turn) * .2; const p = gait(ph, Math.abs(d) > .02 ? pace(Math.abs(v)) : 0, pose); if (Math.abs(d) < .05) { p.aN = 8 + Math.sin(n * 2) * 4; p.head = 22; } if (stay) blend(p, POSES.crouch, smooth(stay / .3), p); fig.pose(p); fig.place(gx, -squash * .06, 'low'); if (queue && Math.abs(d) < .06) { const q = queue; queue = null; mount(); grab(q); } if (!reduced) busy = true; }
     } else if (mode === 'climb') {
       for (const k in L) { const q = L[k]; if (q.t < 1) { q.t = Math.min(1, q.t + dt / (k[0] === 'h' ? .3 : .36)); const e = smooth(q.t); q.p.lerpVectors(q.a, q.b, e); q.p.z += Math.sin(e * Math.PI) * .16; busy = true; } }
       for (const a of ['x', 'y', 'z']) { hv[a] += ((ht[a] - hip[a]) * 74 - hv[a] * 13) * dt; hip[a] += hv[a] * dt; } if (hv.length() > .01) busy = true;

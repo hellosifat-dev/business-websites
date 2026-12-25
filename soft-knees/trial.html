@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@500..700&display=swap">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
-<link rel="modulepreload" href="vendor/three.min.js">
+<link rel="modulepreload" href="vendor/three.min.js"><link rel="preload" href="model/woman.bin" as="fetch" crossorigin>
 <script>(function(d){d.classList.add('js');try{var s=sessionStorage;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(s.getItem('sk:wipe')){s.removeItem('sk:wipe');d.classList.add('full')}else if(!s.getItem('sk:wet'))d.classList.add('first')}catch(e){}})(document.documentElement)</script>
 </head>
 <body data-page="trial">
@@ -35,7 +35,7 @@
   <fieldset><legend>How do we reach you?</legend><div class="two"><label>Email<input name="email" type="email" required autocomplete="email" data-name="Your email"></label><label>Phone, for emergencies<input name="tel" type="tel" required autocomplete="tel" data-name="A phone number"></label></div><label class="tick"><input type="checkbox" name="ok" required data-name="The box about injuries" data-miss="needs a tick"><span>Nobody jumping has an injury we should know about, or I will tell the coach before we start.</span></label></fieldset>
   <p class="err" role="alert"></p><button class="btn" type="submit">Book this session</button>
 </form></div>
-<aside class="band" id="band" aria-label="Your wristband"><svg viewBox="0 -12 320 436" role="img" aria-label="A rubber locker band"><path d="M160 20c86 0 130 78 130 190s-44 190-130 190S30 322 30 210 74 20 160 20z" fill="none" stroke="#0B0B0C" stroke-width="58"/><path d="M160 20c86 0 130 78 130 190s-44 190-130 190S30 322 30 210 74 20 160 20z" fill="none" stroke="#FF5233" stroke-width="49" id="band-c"/><path d="M160 4c96 0 146 88 146 206" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/><g><rect x="84" y="318" width="152" height="92" rx="16" fill="#fff" stroke="#0B0B0C" stroke-width="5"/><text x="160" y="381" text-anchor="middle" font-family="Dela Gothic One" font-size="46" id="band-n">?</text></g></svg><p id="band-t">Your locker band. It fills in as you do.</p></aside></section>
+<aside class="band" id="band" aria-label="Your wristband"><svg viewBox="0 -12 320 436" role="img" aria-label="A rubber locker band"><image id="band-c" href="img/band2.webp" x="0" y="-12" width="320" height="436"/><g><text x="160" y="381" text-anchor="middle" font-family="Dela Gothic One" font-size="42" id="band-n" fill="#1b1c1e">?</text></g></svg><p id="band-t">Your locker band. It fills in as you do.</p></aside></section>
 </main>
 <footer class="foot">
   <div class="foot-g">

@@ -1,5 +1,5 @@
 // Eight moves. Each is a track of poses and a track of places, so it can be played, scrubbed or printed as a strip.
-import { keys, gait, clamp, mix, smooth, POSES } from './rig.js';
+import { keys, gait, step, take, clamp, mix, smooth, POSES } from './rig.js';
 // path nodes: [time, x, y, held by, arc]. An arc means the body flies to the next node.
 export const MOVES = [
   { id: 'land', name: 'Soft landing', depth: 0, len: 3.6, secs: 1.5, boxes: [[0, 0, 1.05, 1.15]],
@@ -16,11 +16,11 @@ export const MOVES = [
     path: [[0, .2, 0], [.27, 1.65, 0, 'low', .12], [.44, 2.47, 2.38, 'hands'], [.58, 2.5, 2.38, 'hands'], [.74, 2.74, 2.36, 'hands'], [.86, 2.95, 2.35], [1, 3.15, 2.35]] },
   { id: 'roll', name: 'Safety roll', depth: 0, len: 5.4, secs: 1.9, boxes: [[0, 0, 1, 1.5]],
     line: 'Shoulder to hip, never over your head.', tell: 'For when the drop is bigger than your knees. You land, tip over one shoulder and let the floor take it out of you along a diagonal, from the back of the shoulder to the opposite hip.', home: 'Start kneeling on grass. If your ears touch the ground, it was a forward roll, and that is a different sport.',
-    poses: [[0, 'stand'], [.12, 'soft'], [.2, 'push2'], [.32, 'tuck'], [.42, 'reach'], [.5, 'crouch'], [.58, 'ball'], [.78, 'ball'], [.86, 'crouch'], [1, 'run']],
-    path: [[0, .55, 1.5], [.2, .82, 1.5, 'low', .35], [.48, 2.15, 0], [.56, 2.35, 0], [.82, 4.0, 0], [1, 4.9, 0]], spin: (u) => 360 * smooth(clamp((u - .54) / .27)) },
+    poses: [[0, 'stand'], [.12, 'soft'], [.2, 'push2'], [.32, 'tuck'], [.42, 'reach'], [.49, 'crouch'], [.56, 'roll:0'], [.6, 'roll:.13'], [.64, 'roll:.27'], [.68, 'roll:.4'], [.73, 'roll:.55'], [.78, 'roll:.7'], [.84, 'roll:.85'], [.9, 'roll:1'], [1, 'run']],
+    path: [[0, .55, 1.5], [.2, .82, 1.5, 'low', .35], [.48, 2.15, 0], [.56, 2.35, 0], [.82, 4.0, 0], [1, 4.9, 0]] },
   { id: 'speed', name: 'Speed vault', depth: 1, len: 5, secs: 1.4, boxes: [[2.1, 0, .55, .9]],
     line: 'One hand, both feet to the side.', tell: 'The quickest way over anything waist high. You hardly touch it: one hand, a kick to the side, and you are running again before the wall has noticed.', home: 'Run along a low wall touching it with one hand. Bored yet? Now with a hop.',
-    poses: [[0, 'run'], [.3, 'run'], [.38, 'fly'], [.5, 'speed'], [.62, 'fly'], [.72, 'run'], [1, 'run']],
+    poses: [[0, 'run'], [.3, 'run'], [.38, 'fly'], [.5, 'speed'], [.62, 'reach'], [.72, 'run'], [1, 'run']],
     path: [[0, .2, 0], [.36, 1.6, 0, 'low', .55], [.66, 3.15, 0], [1, 4.75, 0]] },
   { id: 'wallrun', name: 'Wall run', depth: 1, len: 4.2, secs: 2.2, boxes: [[2.35, 0, 1.85, 2.85]],
     line: 'Turn forwards into upwards.', tell: 'Two steps up a wall that is far too tall for you. The trick is to run at it without slowing down, which is a trick about trust and not about legs.', home: 'Find a wall, stand a step away, and put one foot flat on it at hip height. Push until you float.',
@@ -37,9 +37,9 @@ export const MOVES = [
 ];
 export const move = (id) => MOVES.find((m) => m.id === id);
 
-const P = {}, Q = {}, R = {};
+const P = {}, Q = {}, R = {}, STEP = step(3.9);
 export function poseAt(m, u, out = P) {
-  const x = placeX(m, u); const list = m.poses.map(([t, p]) => [t, p === 'run' ? gait(x * 2.7, .9, {}) : p]);
+  const x = placeX(m, u); let past = false; const list = m.poses.map(([t, p]) => { if (p === 'run') { p = gait(x * STEP, 1, {}); if (past) p.lean += 360; } else if (typeof p === 'string' && p.includes(':')) { const [n, v] = p.split(':'); past = true; p = take(n, +v, {}); } return [t, p]; });
   keys(list, u, out); if (m.spin) out.lean += m.spin(u); return out;
 }
 function seg(m, u) { const p = m.path; let i = 0; while (i < p.length - 2 && u > p[i + 1][0]) i++; return i; }

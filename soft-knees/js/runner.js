@@ -1,6 +1,6 @@
 // The page is the course. Anything marked data-plat is something to run along; scrolling says how far we have got.
 // data-plat="group" joins several into one stretch. data-solo hands the runner over to a stage inside that section.
-import { Figure, Stage, POSES, gait, blend, keys, clamp, mix, smooth, hasGL } from './rig.js';
+import { Figure, Stage, POSES, gait, pace, step, take, blend, keys, clamp, mix, smooth, hasGL } from './rig.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const IDLES = { sit: [[0, 'stand'], [.14, 'crouch'], [.24, 'sit'], [.82, 'sit'], [.92, 'crouch'], [1, 'stand']], wave: [[0, 'stand'], [.2, 'wave'], [.8, 'wave'], [1, 'stand']], hand: [[0, 'stand'], [.16, 'crouch'], [.34, 'hand'], [.7, 'hand'], [.88, 'crouch'], [1, 'stand']] };
@@ -21,15 +21,29 @@ function measure() {
     by.get(k).push({ el, x0: Math.max(6, r.left + cut), x1: Math.min(innerWidth - 6, r.right - cut), y: docTop(r) + (+el.dataset.in || 0) });
   }
   groups = [...by.values()].map((ps) => { ps = ps.filter((p) => p.x1 - p.x0 > 30).sort((a, b) => a.x0 - b.x0); const e = ps[0]?.el; return ps.length && { ps, y: Math.min(...ps.map((p) => p.y)), dir: e.dataset.dir === 'l' ? -1 : 1, solo: e.dataset.solo || '', stop: +e.dataset.stop || 0 }; }).filter(Boolean).sort((a, b) => a.y - b.y);
+  clear();
   if (stage) { stage.unit = unit; stage.ox = unit * 1.75; stage.oy = unit * 2.35; stage.size(unit * 3.5, unit * 3.2); }
   s.put = null; if (s.ready && s.mode !== 'air') { const g = groups[s.g]; if (g) { const p = g.ps[Math.min(s.p, g.ps.length - 1)]; s.y = p.y; s.x = clamp(s.x, p.x0, p.x1); } }
+}
+/** Where to stand: as near as possible to the place the page asks for, with no words behind. */
+function clear() {
+  const T = [], w = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT), q = document.createRange();
+  while (w.nextNode()) { const n = w.currentNode; if (!n.data.trim()) continue; const b = n.parentElement.closest('.btn,button'), hv = b ? 3 : n.parentElement.closest('h1') ? .08 : 1; q.selectNodeContents(n); for (const r of b ? [b.getBoundingClientRect()] : q.getClientRects()) if (r.width) T.push([r.left, docTop(r), r.right, docTop(r) + r.height, hv]); }
+  for (const e of document.querySelectorAll('main input,main select')) { const r = e.getBoundingClientRect(); if (r.width) T.push([r.left, docTop(r), r.right, docTop(r) + r.height, 3]); }
+  groups.forEach((G, i) => { const a = G.ps[0].x0 + H * .22, z = G.ps[G.ps.length - 1].x1 - H * .22, want = G.stop || (i ? .9 : .86); let best = 1e9, at = want; G.spots = [];
+    for (let k = .04; k <= .97; k += .03) { const x = G.dir > 0 ? mix(a, z, k) : mix(z, a, k), P = G.ps[platAt(G, x)]; if (x < P.x0 + H * .2 || x > P.x1 - H * .2) continue; let c = Math.abs(k - want) * .12;
+      for (const t of T) { const ox = Math.min(t[2], x + H * .25) - Math.max(t[0], x - H * .25), oy = Math.min(t[3], P.y - 3) - Math.max(t[1], P.y - H * 1.03); if (ox > 0 && oy > 0) c += (.2 + ox * oy / (H * H)) * t[4]; }
+      G.spots.push([x, c - Math.abs(k - want) * .12]); if (c < best) { best = c; at = k; } }
+    G.stop = at; });
 }
 /** Which stretch, and how far along it. */
 function goal() {
   const line = scrollY + innerHeight * .74; let g = 0; while (g < groups.length - 1 && groups[g + 1].y < line) g++;
   const G = groups[g], next = groups[g + 1]?.y ?? G.y + innerHeight, a = G.y, b = Math.min(next, a + innerHeight * .62), t = g === 0 && scrollY < 40 ? (G.stop || .86) : clamp((line - a) / (b - a || 1));
-  const x0 = G.ps[0].x0 + H * .22, x1 = G.ps[G.ps.length - 1].x1 - H * .22, k = g === 0 ? mix(G.stop || .86, 1, clamp(scrollY / 260)) : mix(.08, G.stop || .9, smooth(t)); return { g, x: G.dir > 0 ? mix(x0, x1, k) : mix(x1, x0, k) };
+  const x0 = G.ps[0].x0 + H * .22, x1 = G.ps[G.ps.length - 1].x1 - H * .22, k = g === 0 ? mix(G.stop || .86, 1, clamp(scrollY / 260)) : mix(.08, G.stop || .9, smooth(t)); return { g, x: beside(G, G.dir > 0 ? mix(x0, x1, k) : mix(x1, x0, k)) };
 }
+/** Passing in front of words is fine, stopping there is not: the nearest clear spot instead. */
+function beside(G, x) { let near = null, free = null; for (const q of G.spots || []) { const d = Math.abs(q[0] - x); if (!near || d < Math.abs(near[0] - x)) near = q; if (q[1] < .19 && (!free || d < Math.abs(free[0] - x))) free = q; } return near && near[1] >= .19 && free ? free[0] : x; }
 const platAt = (G, x) => { let b = 0, d = 1e9; G.ps.forEach((p, i) => { const q = x < p.x0 ? p.x0 - x : x > p.x1 ? x - p.x1 : 0; if (q < d) { d = q; b = i; } }); return b; };
 const air = { t: 0, dur: 1, x0: 0, y0: 0, x1: 0, y1: 0, arc: 0, kind: 'leap', g: 0, p: 0 };
 const TRACK = {
@@ -43,7 +57,12 @@ function jump(g, p, x) {
   Object.assign(air, { t: 0, x0: s.x, y0: s.y, x1: x, y1: P.y, g, p, kind: dy < -H * .55 ? 'up' : dy > H * .6 ? 'drop' : 'leap', arc: clamp(d * .16, H * .16, H * .6), dur: clamp(.42 + d / 1500, .42, 1.05) });
   if (air.kind === 'up') air.dur = clamp(.8 + -dy / 1400, .8, 1.3); if (Math.abs(dx) > 4) fig.face = Math.sign(dx); s.mode = 'air'; s.act = null; s.v = 0;
 }
-const cP = {}, cQ = {};
+const cP = {}, cQ = {}, cR = {}, was = {}, sum = {}; let soft = 0, kindWas = '';
+/** One movement runs into the next: the last pose of the old one fades out over a tenth of a second. */
+function ease(p, dt) {
+  const k = s.mode === 'air' ? air.kind : s.roll ? 'roll' : s.act || 'run'; if (k !== kindWas) { if (kindWas) { blend(sum, sum, 0, was); while (was.lean - p.lean > 180) was.lean -= 360; while (was.lean - p.lean < -180) was.lean += 360; soft = 1; } kindWas = k; }
+  soft = Math.max(0, soft - dt / .16); return blend(p, soft ? was : p, smooth(soft), sum);
+}
 const D = { x: 0, y: 0 };
 /** One frame. Returns true while something moves. */
 function tick(dt, now) {
@@ -62,12 +81,16 @@ function tick(dt, now) {
   if (far && s.mode !== 'air' && tgt.g !== s.g) { // lost sight of each other: arrive from above
     const T = groups[tgt.g], p = platAt(T, tgt.x); s.x = clamp(tgt.x - T.dir * H * 1.5, T.ps[p].x0 + 20, T.ps[p].x1 - 20); s.y = Math.max(scrollY - H * .6, T.ps[p].y - innerHeight * .7); jump(tgt.g, p, tgt.x);
   }
+  if (s.roll) { // a big drop is rolled out, shoulder to hip
+    s.roll += dt / 1.15; const u = clamp(s.roll); s.x += fig.face * H * 1.25 * dt / 1.15; fig.turn = fig.face; const p = take('roll', u, cR); if (u >= 1) { s.roll = 0; s.v = fig.face * H; s.land = 0; }
+    fig.pose(ease(p, dt)); fig.place(0, 0, 'low'); show(s.x, s.y); return true;
+  }
   if (s.mode === 'run') {
     const P = G.ps[s.p];
     if (tgt.g !== s.g) { const T = groups[tgt.g]; jump(tgt.g, platAt(T, T.solo ? tgt.x : mix(s.x, tgt.x, .35)), T.solo ? tgt.x : mix(s.x, tgt.x, .35)); }
     else {
-      const np = platAt(G, tgt.x), want = np === s.p ? clamp(tgt.x, P.x0 + 8, P.x1 - 8) : np > s.p ? P.x1 - 10 : P.x0 + 10, dx = want - s.x, vmax = H * 4.2;
-      const v = clamp(dx * 5, -vmax, vmax); s.v += (v - s.v) * (1 - Math.exp(-dt * 11)); if (Math.abs(dx) < 2.5 && Math.abs(s.v) < 26) s.v = 0; s.x += s.v * dt; s.ph += Math.abs(s.v) * dt / unit * 2.7;
+      const np = platAt(G, tgt.x), want = np === s.p ? clamp(tgt.x, P.x0 + 8, P.x1 - 8) : np > s.p ? P.x1 - 10 : P.x0 + 10, dx = want - s.x, vmax = H * 3.5;
+      const v = clamp(dx * 5, -vmax, vmax); s.v += (v - s.v) * (1 - Math.exp(-dt * 11)); if (Math.abs(dx) < 2.5 && Math.abs(s.v) < 26) s.v = 0; s.x += s.v * dt; s.ph += Math.abs(s.v) * dt / unit * step(Math.abs(s.v) / unit);
       if (Math.abs(s.v) > 12) { fig.face = Math.sign(s.v); s.idle = 0; s.act = null; }
       if (np !== s.p && Math.abs(want - s.x) < 26) { const Q = G.ps[np > s.p ? s.p + 1 : s.p - 1]; jump(s.g, np > s.p ? s.p + 1 : s.p - 1, np > s.p ? Q.x0 + H * .24 : Q.x1 - H * .24); }
       else {
@@ -80,8 +103,8 @@ function tick(dt, now) {
   fig.turn += (fig.face - fig.turn) * (1 - Math.exp(-dt * 13));
   if (s.mode === 'air') {
     air.t += dt / air.dur; const t = clamp(air.t), e = air.kind === 'drop' ? t : t;
-    if (t >= 1) { s.mode = 'run'; s.x = air.x1; s.y = air.y1; s.g = air.g; s.p = air.p; s.land = .34; s.v = fig.face * (air.kind === 'leap' || air.kind === 'vault' ? H * 1.6 : 0); if (groups[s.g].solo && on[groups[s.g].solo]) { s.mode = 'hide'; canvas.style.visibility = 'hidden'; on[groups[s.g].solo].enter(s.x, fig.face); return true; } }
-    fig.pose(keys(TRACK[air.kind], t, cP));
+    if (t >= 1) { s.mode = 'run'; s.x = air.x1; s.y = air.y1; s.g = air.g; s.p = air.p; s.land = .34; const G1 = groups[air.g]; if (air.kind === 'drop' && !G1.solo && (goal().x - air.x1) * fig.face > H * 1.5 && G1.ps[air.p].x1 - G1.ps[air.p].x0 > H * 2) { s.roll = .001; s.land = 0; } s.v = fig.face * (air.kind === 'leap' || air.kind === 'vault' ? H * 1.6 : 0); if (groups[s.g].solo && on[groups[s.g].solo]) { s.mode = 'hide'; canvas.style.visibility = 'hidden'; on[groups[s.g].solo].enter(s.x, fig.face); return true; } }
+    fig.pose(ease(air.kind === 'leap' ? take('leap', mix(.09, .64, t), cP) : keys(TRACK[air.kind], t, cP), dt));
     if (air.kind === 'up') { // catch the edge, then over it
       const c = .42, wall = air.x1 - fig.face * H * .16; D.y = t < c ? mix(air.y0, air.y1, 1 - (1 - t / c) ** 2) : air.y1; D.x = t < c ? mix(air.x0, wall, t / c) : mix(wall, air.x1, smooth((t - c) / (1 - c)));
       fig.place(0, 0, 'low'); const lx = fig.root.position.x, ly = fig.root.position.y; fig.place(0, 0, 'hands'); const k = t < c ? smooth(clamp(t / c * 1.4)) : 1 - smooth(clamp((t - .62) / .3)); fig.root.position.x = mix(lx, fig.root.position.x, k); fig.root.position.y = mix(ly, fig.root.position.y, k); fig.root.updateMatrixWorld(true);
@@ -92,14 +115,14 @@ function tick(dt, now) {
     }
     show(D.x, D.y); return true;
   }
-  const amt = clamp(Math.abs(s.v) / (H * 3.6)); let p = gait(s.ph, amt, cP), busy = amt > 0; let by = 'low';
+  const amt = Math.abs(s.v) > 3 ? pace(Math.abs(s.v) / unit) : 0; let p = gait(s.ph, amt, cP), busy = amt > 0; let by = 'low';
   if (s.land > 0) { s.land -= dt; const k = clamp(s.land / .34); blend(p, POSES.crouch, smooth(k) * .9, p); busy = true; }
   if (!amt && !still) {
     s.idle += dt; const br = Math.sin(now / 620); p.spine += br * 1.6; p.aN += br * 2; p.aF += br * 2; p.kN += 2 + br * 1.5; p.kF += 2 + br * 1.5; p.head += Math.sin(now / 2300) * 7;
     if (s.idle > 5 && !s.act) { s.act = s.next || ['sit', 'hand', 'wave'][Math.random() * 3 | 0]; s.next = null; s.actT = 0; }
     if (s.act) { s.actT += dt / (s.act === 'sit' ? 7 : 3.2); keys(IDLES[s.act], clamp(s.actT), cQ); if (s.act === 'wave' && s.actT > .18 && s.actT < .82) cQ.aN += Math.sin(now / 95) * 16; if (s.act === 'hand') { cQ.hN += Math.sin(now / 300) * 5; cQ.hF -= Math.sin(now / 340) * 6; } p = cQ; if (s.actT >= 1) { s.act = null; s.idle = 0; } busy = true; }
   }
-  fig.pose(p); fig.place(0, 0, by, amt > .3 ? Math.max(0, Math.sin(s.ph * 2 + 1.1)) * .06 * amt : 0); show(D.x, D.y); return busy || Math.abs(fig.face - fig.turn) > .01;
+  fig.pose(ease(p, dt)); fig.place(0, 0, by); show(D.x, D.y); return busy || Math.abs(fig.face - fig.turn) > .01;
 }
 let seen = -1;
 function show(x, y) { canvas.style.transform = `translate3d(${(x - stage.ox).toFixed(1)}px,${(y - stage.oy).toFixed(1)}px,0)`; stage.draw(); }
