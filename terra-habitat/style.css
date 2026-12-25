@@ -828,3 +828,9 @@ input[type="range"] { width: 100%; accent-color: var(--green); min-height: 44px;
   @view-transition { navigation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* smallest phones: the filters wrap */
+@media (max-width: 345px) {
+  .filters select { min-width: 0; max-width: 100%; }
+  .filter-pair > * { flex-wrap: wrap; }
+}

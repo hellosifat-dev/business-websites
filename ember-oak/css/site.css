@@ -363,7 +363,7 @@ select.input option { background: var(--soot); color: var(--cream); }
   .burger { display: inline-flex; }
 }
 @media (max-width: 600px) {
-  .foot-grid { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: minmax(0, 1fr); }
   .logo { font-size: 22px; }
   .page-hero h1 { font-size: clamp(54px, 16vw, 80px); }
 }

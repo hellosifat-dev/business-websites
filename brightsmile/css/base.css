@@ -287,3 +287,11 @@ span.reveal { display: block; }
   .reveal-img img { transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* small phones: the whole menu button stays on screen */
+@media (max-width: 389px) {
+  .head-in { gap: 10px; }
+  .head-right { gap: 8px; }
+  .head-right .btn { padding-inline: 14px; }
+}
+@media (max-width: 345px) { .logo-mark { display: none; } }

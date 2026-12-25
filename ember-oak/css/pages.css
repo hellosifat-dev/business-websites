@@ -260,7 +260,7 @@
 .menu-meta b { display: block; color: var(--cream); font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.1; }
 .toolbar { position: sticky; top: 0; z-index: 50; background: rgba(23, 18, 15, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-block: 1px solid var(--line); transition: top var(--d-m) var(--ease-out); }
 body:has(.site-head:not(.hide)) .toolbar { top: var(--header-h); }
-.toolbar .wrap { display: grid; gap: 12px; padding-block: 14px; }
+.toolbar .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-block: 14px; }
 .tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab { position: relative; z-index: 1; min-height: 46px; padding: 0 18px; border-radius: 999px; font-size: 16px; color: var(--cream-2); white-space: nowrap; transition: color var(--d-s); }
@@ -378,6 +378,7 @@ body:has(.site-head:not(.hide)) .toolbar { top: var(--header-h); }
   .plan-fab { left: var(--pad); right: var(--pad); justify-content: center; }
   .sort .input { padding-right: 36px; background-position: right 14px center; }
 }
+@media (max-width: 400px) { .sort .input { max-width: 138px; padding-left: 14px; } }
 
 /* =========================================================
    DISH DETAIL

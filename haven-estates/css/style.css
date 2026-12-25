@@ -1082,3 +1082,13 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid var
   .site-footer * { color: #000 !important; }
   a[href^="tel:"]::after, a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-size: 12px; }
 }
+
+/* smallest phones: the menu button stays on screen */
+@media (max-width: 345px) {
+  .hdr { gap: 10px; }
+  .hdr-end { gap: 8px; }
+  .logo { font-size: 21px; }
+}
+
+/* phones: the sort menu and the map button take two lines */
+@media (max-width: 410px) { .lx-tools { flex-wrap: wrap; } }

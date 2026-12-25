@@ -207,3 +207,6 @@ input[type=range].rail { width: 100%; height: 44px; accent-color: var(--red); ma
 /* reading and touch */
 ::selection { background: #ffd23c; color: #14202b; }
 @media (max-width: 800px) { a[href^="tel:"], a[href^="mailto:"] { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; } }
+
+/* smallest phones: the footer columns share the width */
+@media (max-width: 345px) { .foot { grid-template-columns: 100px minmax(0, 1fr); column-gap: 8px; } .foot a { overflow-wrap: anywhere; } }

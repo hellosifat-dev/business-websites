@@ -209,3 +209,6 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#C93524;border
 /* reading and touch */
 ::selection { background: #FFC83A; color: #1B1430; }
 @media (max-width: 800px) { .foot li a, .foot nav a, .foot p a, .foot-end a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; } }
+
+/* small phones: the address has its own line, so the opening hours get room */
+@media (max-width:400px){.foot-in{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:240px}.foot-big+div{grid-column:1/-1}}
